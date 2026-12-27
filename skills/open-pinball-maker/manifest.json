@@ -177,8 +177,8 @@
     },
     {
       "path": "assets/reference/play/cabinet.css",
-      "size": 2929,
-      "sha256": "a257bf3d24c12d1e8657c52a2bbd1061fb1e5cea3406a02a1f5eee71fc562ad0"
+      "size": 2921,
+      "sha256": "851cf8cd556b3713e00e0c5fd9af94215d13f1076660fcf2b419aa0e0767fca1"
     },
     {
       "path": "assets/reference/play/carpet.jpg",
@@ -257,8 +257,8 @@
     },
     {
       "path": "assets/reference/play/source.zip",
-      "size": 4512396,
-      "sha256": "fb70017029c17750eba46031967fe1a576f29329389470cfeef1298e19fc2d2d"
+      "size": 4512390,
+      "sha256": "2a77ac28c146a357c917f973396eba53e2a04dca811051c438c9745be8a87454"
     },
     {
       "path": "assets/reference/play/SPACECADET-MIT-LICENSE.txt",
@@ -547,8 +547,8 @@
     },
     {
       "path": "assets/reference/source/table.css",
-      "size": 2929,
-      "sha256": "a257bf3d24c12d1e8657c52a2bbd1061fb1e5cea3406a02a1f5eee71fc562ad0"
+      "size": 2921,
+      "sha256": "851cf8cd556b3713e00e0c5fd9af94215d13f1076660fcf2b419aa0e0767fca1"
     },
     {
       "path": "assets/reference/source/test/agency-model.mjs",
@@ -4607,13 +4607,18 @@
     },
     {
       "path": "references/field-guide.md",
-      "size": 5164,
-      "sha256": "c3140857806f9c0ee8b6fef8c22667147dcfaa01772fa60de437916900742737"
+      "size": 5732,
+      "sha256": "2c3e17a948e54adfdc929ee1368db84f4c19e8aee4717d178a358cb9b93f29a5"
     },
     {
       "path": "references/master-prompt.md",
       "size": 61790,
       "sha256": "3e8e1bafaf51888c7e1c1787ea002ae534d2c8e5ab3ada78bd18f1e8f56530ff"
+    },
+    {
+      "path": "scripts/check-view.mjs",
+      "size": 2365,
+      "sha256": "843af554af19928166f30f6ccafc4409b00ebcc2145fa11273364cc47959bf49"
     },
     {
       "path": "scripts/contract.mjs",

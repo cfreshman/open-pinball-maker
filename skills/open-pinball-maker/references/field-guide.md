@@ -42,3 +42,7 @@ Use `python scripts/package.py` from the assignment root. It checks the shared f
 
 The kit contains code and artwork under different terms. See [Credits](credits.md).
 
+
+## Optional browser check
+
+With Playwright and its Chromium browser available in your test environment, run `node scripts/check-view.mjs` against the bundled reference or `node scripts/check-view.mjs release/game` against a packaged standalone build. Set `OPM_PLAYWRIGHT` to an absolute Playwright module directory and `OPM_CHROMIUM` to a Chromium executable when using an external installation. It checks the whole cabinet fits before and after credit on phone and desktop with motion preferences on and off. Still inspect the actual screenshots and play the game.

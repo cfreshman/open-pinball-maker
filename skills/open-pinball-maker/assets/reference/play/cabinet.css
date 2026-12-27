@@ -3,7 +3,7 @@
 html,body{overflow:hidden;margin:0;width:100%;height:100%;overscroll-behavior:none}
 body{height:100vh;height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 #arcade{position:relative;overflow:hidden;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;perspective:1850px;background:radial-gradient(ellipse at 50% 4%,#1b2533,#060911 67%,#0d1320 90%,#0a1019)}
-.machine{position:absolute;left:50%;top:0;width:min(60dvh,57vw);height:100%;transform:translate3d(calc(-50% + var(--dx,0px)),0,0) rotateY(var(--tilt,0deg)) scale(var(--size,1));isolation:isolate;outline:none;background:transparent;box-shadow:none;opacity:1}
+.machine{position:absolute;left:50%;top:50%;width:min(60dvh,57vw);height:100%;transform:translate3d(calc(-50% + var(--dx,0px)),-50%,0) rotateY(var(--tilt,0deg)) scale(var(--size,1));isolation:isolate;outline:none;background:transparent;box-shadow:none;opacity:1}
 .machine.edge{pointer-events:none}
 
 #cabinet{opacity:1;z-index:2}
@@ -42,7 +42,6 @@ canvas.rug{top:45%;left:50%;bottom:auto;right:auto;transform-origin:50% 0;opacit
  #room{container-type:size}
  #room .machine canvas.chassis{display:none}
  #room .machine {
-    top:50%;
     width:min(100%,calc(100cqh * 9 / 17));
     height:auto;aspect-ratio:9/17;
     transform:translate3d(-50%,-50%,0);
