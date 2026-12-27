@@ -30,6 +30,16 @@ For additional direction, pass a UTF-8 text file as the final argument to the se
 
 In the new folder, check the artwork choice with `node scripts/image-tool.mjs`. If the maker has answered, save the answer there. On a later explicit correction use `node scripts/image-tool.mjs --change "new choice"`. Read `PROMPT.md` in full. This is the populated version of [the master prompt](references/master-prompt.md). Study [the evidence guide](references/field-guide.md) and [the cartridge interface](references/cartridge-api.md). Run `node scripts/serve.mjs` to play the example. Use `node scripts/workspace.mjs` to create the private project once. Resume that directory on later iterations.
 
+## You own all five reviews
+
+The same builder designs, plays, criticizes, fixes and retests the game. Do not rely on a parent agent, another builder or the maker to rescue the layout. No outside approvals are needed for self-review. Read `references/self-review.md` before choosing a layout. Start `node scripts/review.mjs next` at each checkpoint. Try to disprove your strongest claims. Open the actual maps and player views alongside Deep Space. Record the strongest objection and the observed counterevidence. Submit `rework` or `pass` with `node scripts/review.mjs submit`. A failed checkpoint requires a correction and a retest before proceeding. Packaging requires the five recorded reviews. A script can verify evidence files, never the quality of your judgment.
+
+1. **Map.** Before implementation, compare competing bare plans at the same ball scale. Draw the ordinary plunge and both returns. Reject a bare playfield or a perimeter ride that routinely skips it.
+2. **Whitewood.** Test the complete neutral machine. Compare the actual ball paths across launch strengths, opposing flippers, misses and recoveries. Reopen the map if the physical game falls short.
+3. **Rules.** Try to beat the game with a single routine. Show how deliberate choices alter later play, and verify cues, switches, rewards and meaningful access in real credits. Run `node scripts/review.mjs before-art` before generating any image. Finish all three passes and record the maker’s tool choice first.
+4. **Craft.** Compare the playable object in the same camera with and without the print. Reject an illustration doing the work of the models, or an attractive assembly that gets in the way of play.
+5. **Release.** Judge a cold start, a whole game and replay. Revisit the weakest experience, both viewports and both motion preferences. Resolve serious issues before handoff.
+
 ## Build and critique
 
 1. Start with a physical shot diagram, switch ledger and scoring loop. Build the whitewood in the shipping camera. Prove entrances, misses, returns, catches, countershots and recoveries using actual flipper inputs. From the same starting position, show two deliberate shots that change the next decision. Test what players can choose early and how those choices change later opportunities. Change the geometry before investing in art.

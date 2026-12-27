@@ -11,6 +11,11 @@
       "sha256": "3945a41dd37e026b180be6d4f26082e1bbff80aaa303b71126ef484bf78594ed"
     },
     {
+      "path": "assets/engineering/board.svg",
+      "size": 32221,
+      "sha256": "fafa40d95a2714cd493543a13af81645c45675b31f2aa8032f1d7752a64bc947"
+    },
+    {
       "path": "assets/engineering/desktop-lamps.json",
       "size": 2745,
       "sha256": "9bac28dad8cbf73ae47b298f2989b8b72cac595ac6fc70e43b71d0d7916dd6e2"
@@ -4607,18 +4612,28 @@
     },
     {
       "path": "references/field-guide.md",
-      "size": 6065,
-      "sha256": "1de44c24fa2b2549b407af4ba325020e08bd26bfdc5da544a51a4565d422e247"
+      "size": 6563,
+      "sha256": "03a0702540614a2cab98f064390738fbbb6f03c2cb4d6cc36f04e13f1725fcf6"
     },
     {
       "path": "references/master-prompt.md",
-      "size": 65565,
-      "sha256": "f4e01628088c2adadcb75c95bf83d240f3e8e176251eda749afbeba2e4079406"
+      "size": 68563,
+      "sha256": "c3c7da9b11f69a0053b2e37d0504c41096d89a5ffb9dd5db9c9192650283a03e"
+    },
+    {
+      "path": "references/self-review.md",
+      "size": 11580,
+      "sha256": "83b77ff24a25de4282ceeeb74c49c307eaf3862ce10d1b7208fa0939be671d65"
     },
     {
       "path": "scripts/check-view.mjs",
       "size": 3067,
       "sha256": "fbb17252d49bb1f159f2b92493d6c97bb2e81a59c4c0aee1a2514a14e0059226"
+    },
+    {
+      "path": "scripts/compare.mjs",
+      "size": 8086,
+      "sha256": "bd93de587ae0a9ce22e9af55d6aaa004855c3f0f07ed95437a026d028e684533"
     },
     {
       "path": "scripts/contract.mjs",
@@ -4627,18 +4642,28 @@
     },
     {
       "path": "scripts/image-tool.mjs",
-      "size": 1530,
-      "sha256": "688b8921f04adefa9fb0a1da03aacdb329bc47f4e20fb098f4933a9a6b87869a"
+      "size": 1613,
+      "sha256": "d8f3f509b770b84b15b04e1a5468c40fbb3fa46194b1681f537ed0c1b7afce25"
     },
     {
       "path": "scripts/package.py",
-      "size": 4450,
-      "sha256": "bcc0e8a35b0cd72102853578d1bb8088e2b4145aa73eed968cbedecd7dd4070e"
+      "size": 4623,
+      "sha256": "73642b358d66ad17db668042a9a008c5dcb03e08d3af01d7b4030674267f7446"
+    },
+    {
+      "path": "scripts/plan-sheet.mjs",
+      "size": 2150,
+      "sha256": "f2133df6a4160e93cc4fd86c6f030fcad0de27d4cdecbdbcf64f33db902afa49"
     },
     {
       "path": "scripts/prepare.mjs",
-      "size": 2677,
-      "sha256": "b96f9bd2dc7b3c80312440d22f27ab4e19e9f6c5aa99b75672a7350190344fc5"
+      "size": 2767,
+      "sha256": "a8008a485e4d2384ea64b2b48db4e310287953a16d61346c60af63c56deb9839"
+    },
+    {
+      "path": "scripts/review.mjs",
+      "size": 12642,
+      "sha256": "f78da5c105724c8bbef60b29e535c98d660437336cb0fbe1678eda2b4458914c"
     },
     {
       "path": "scripts/serve.mjs",
@@ -4652,13 +4677,13 @@
     },
     {
       "path": "scripts/workspace.mjs",
-      "size": 2355,
-      "sha256": "b88b106086d70bea80407f90c035869517e57ee2aed49d3e1b93dc0896971b07"
+      "size": 2483,
+      "sha256": "4afaa2ac6a441a031aa52041b8f9a85b8bd99316eb1105445ef8304a8618deb7"
     },
     {
       "path": "SKILL.md",
-      "size": 5310,
-      "sha256": "72def5ea9b15c5832990f2ce7404029e22a9165ac16fb64c9a321354a7ba0cdb"
+      "size": 7171,
+      "sha256": "e24ed994eb8d87ef1b29b5468ebe9ff0127dad8d56b01a8f0473193e6c3c6813"
     }
   ]
 }

@@ -8,6 +8,16 @@ The name is your entire creative brief. Decide what it means. Derive the subject
 
 Work independently, all the way from the initial design to a tested release candidate, in this assignment. Deliver the game. A plan, design document, screenshot, static render, rules list, or populated code scaffold alone leaves the job unfinished. One assignment allows as many local iterations, rejected layouts and corrections as you need. Spend effort on the places where player control, visual clarity or delight will actually change. If an idea fails a test, fix its cause, test it again and keep going.
 
+## You own all five reviews
+
+The same builder designs, plays, criticizes, fixes and retests the game. Do not rely on a parent agent, another builder or the maker to rescue the layout. No outside approvals are needed for self-review. Read `references/self-review.md` before choosing a layout. Start `node scripts/review.mjs next` at each checkpoint. Try to disprove your strongest claims. Open the actual maps and player views alongside Deep Space. Record the strongest objection and the observed counterevidence. Submit `rework` or `pass` with `node scripts/review.mjs submit`. A failed checkpoint requires a correction and a retest before proceeding. Packaging requires the five recorded reviews. A script can verify evidence files, never the quality of your judgment.
+
+1. **Map.** Before implementation, compare competing bare plans at the same ball scale. Draw the ordinary plunge and both returns. Reject a bare playfield or a perimeter ride that routinely skips it.
+2. **Whitewood.** Test the complete neutral machine. Compare the actual ball paths across launch strengths, opposing flippers, misses and recoveries. Reopen the map if the physical game falls short.
+3. **Rules.** Try to beat the game with a single routine. Show how deliberate choices alter later play, and verify cues, switches, rewards and meaningful access in real credits. Run `node scripts/review.mjs before-art` before generating any image. Finish all three passes and record the maker’s tool choice first.
+4. **Craft.** Compare the playable object in the same camera with and without the print. Reject an illustration doing the work of the models, or an attractive assembly that gets in the way of play.
+5. **Release.** Judge a cold start, a whole game and replay. Revisit the weakest experience, both viewports and both motion preferences. Resolve serious issues before handoff.
+
 ## The maker chooses the image tool
 
 The image tool is the maker’s decision. A title alone is enough for the creative brief. Keep the tool decision separate. At the start of each new project check for a choice the maker explicitly gave for this work. If none, ask in chat, **“Which image generation tool would you like to use for this table’s artwork?”** Show the options actually available here, including using supplied art or proceeding without generated images. Never preselect a tool, silently inherit the computer’s default, or infer a choice from the example. Ask once and continue the physical layout, rules and tests while awaiting an answer. No answer means no image-generation call.
@@ -71,6 +81,10 @@ Draw a shot graph and a scaled plan in code. Think as a playfield designer and a
 - Allocate space for real hardware, including the back of each target, the thickness of a gate, anchor posts, return guides and the swept area of moving pieces. Check the plan with every bank upright and all independently reachable gate states. A target behind an always-standing bank is usually a blocked shot.
 
 Before committing to a map, write a switch and route ledger. Each row needs a stable identifier, purpose, coordinates, entry direction, collision shape, layer or elevation, clearance, trigger condition, visible counterpart, return or release behavior, associated lamps, scoring, sound, reset and a way to test it. A printed graphic has no collision. A pass-through sensor has a detection interval. A solid has a real normal and contact surface. A moving mechanism has travel, a constraint and a return. Keep these distinctions explicit in data and code.
+
+**CHECKPOINT · MAP**
+
+Open the proposed and alternative bare plans beside the measured reference at identical scale. Try to reject the plan using the no-input launch, physical density and return checks in the review guide. Only a map pass permits building this layout.
 
 ## 4. Start from the working engineering
 
@@ -154,6 +168,10 @@ Produce three useful views of this stage.
 
 Walk the playfield with an actual ball. Trace each route from an entry a player can reach to the exact switch, then follow the exit to the next decision. Look at the upper corners, lower pockets, shooter wall and drain where defects hide in projection. Look for a lane that appears blocked but is playable, or appears clear but hits invisible material. Check occlusion using the drawn ball and its shadow, not just coordinates. Correct the map first. Do not let a beautiful illustrative mistake dictate physics.
 
+**CHECKPOINT · WHITEWOOD · TEST**
+
+Start the whitewood challenge now. Inspect and test the working geometry before proceeding to rules review.
+
 ### Prove that a person can aim
 
 Use a range of real controlled initial conditions. A useful repeatable family begins with a ball rolling down an inlane, then drives the actual flipper using the ordinary press and release path. Vary the timing on either side of each hit, feed speeds and angles, release duration and lateral position. Use each flipper. Preserve the raw contact, launch vector, switches, layer transitions, route exit, final position and whether control was regained. Use deterministic seeds where randomness is involved. Sweep finely near changes in outcome. Keep old seeds for regressions. Do not place a ball just in front of a destination and report it as a successful flipper shot.
@@ -167,6 +185,10 @@ Run three complementary kinds of test and keep the results separate.
 3. Whole games start from a normal credit and plunge and use player inputs. Test varied launch strength, timing error, missed contacts, passive drains, saved balls, repeated tries and late play. Track meaningful contacts and choices per minute, which goals are actually offered and attained, stuck time, loops with no choice, repeated immediate drains and the longest gap between useful decisions. Also play it yourself through the real entry page. The metrics help interpret the experience. A bad-feeling game still needs work.
 
 For long or rare paths, use a persistent game state with controlled physical feeds at each step. Do not assign the success flag. Test every branch at the switch level too. Distinguish a seeded chain from an unbroken game. Prove that wrong shots do not give credit, repeats do not double-count, the correct shot works with lights on, and that the player can reach the subsequent task. A mission requiring a target masked by another device is a layout bug. A physically hit target that does not advance its own lit task is a rule bug. A cue pointing to the wrong opening is a communication bug. Fix the correct one.
+
+**CHECKPOINT · WHITEWOOD AND RULES · DECISION**
+
+Submit the whitewood verdict. Then run and record the rules challenge against the working game. Fix failures at the earliest stage responsible. A credible drawing and isolated working shots cannot earn either pass. Verify both passes before beginning the art workflow.
 
 ## 7. Art direction and concept work
 
@@ -253,6 +275,10 @@ Make the noises belong to the materials. The spring should sound for the full pu
 
 Use requestAnimationFrame for presentation and independent fixed simulation ticks. Keep input responsive while the renderer is busy. Measure first-load compilation, warmed-up play, idle, fast volleys, pause and heavy effects. Aim for smooth native refresh on a modern phone and desktop. Do not enforce an arbitrary low cap, skip game time to improve a metric, or make the image illegible by wrecking pixel density. Merge static geometry by material. Cache static color and depth with the actual camera. Keep truly moving assemblies dynamic. Redraw both the previous and current projected bounds, including glow and shadow coverage. Avoid allocations, readbacks, media decoding, per-frame mesh reconstruction and texture uploads on the collision path. Validate visual quality and responsiveness again after every optimization.
 
+**CHECKPOINT · CRAFT**
+
+Review the complete interactive machine. Submit the craft verdict with real views and a close inspection of a working mechanism.
+
 ## 10. Review the real player experience
 
 Work through reversible blockers yourself. If your first attempt is weak, change the design, implement the change and compare again. Use the same scale, camera, game state and lighting for like-for-like comparisons. Keep the best working version recoverable. Do not destroy a successful art pass while correcting a small seam, a single object, a touch target or a misleading lamp.
@@ -275,6 +301,10 @@ For a lamp audit, capture the same rendered frame with mapped inserts off and on
 For a difficult sequence, recreate a known near miss with the same feed, input timing and seed. Trace the outcome before and after the correction through the collision, rule and presentation layers. Exercise adjacent timings and unrelated shots too. Avoid making a button more generous by letting it trigger an unintended action. Do not lower a test threshold, hide a failing seed or rewrite the expected result to declare success. An intentional change should have a recorded reason and a test of the new behavior. The supplied tables of measurements are baseline evidence for Deep Space. Build a baseline for this game.
 
 Look at your final player views yourself, including the bad ones. Does the real interactive machine look as carefully composed as the best concept? Is the title legible? Can the eye pick out the ball, the important open lanes and the current task within a second? Do the props have understandable scale, weight and a place in the world? Does any cable end in thin air? Does an upper corner have a reason to exist? Is the worst normal shot still fair? Are the first thirty seconds interesting and are there choices after several minutes? Can someone learn a repeatable aiming trick? If a picture, a playthrough or an input trace reveals a defect, return to the right step. Keep going until you would be proud to put this next to Deep Space.
+
+**CHECKPOINT · RELEASE**
+
+Play the clean release candidate, compare the weakest stretch against the baseline and record the verdict. Run `node scripts/review.mjs verify` before packaging. Reopen the earliest affected stage for a late defect.
 
 ## 11. Deliver one complete, independent game
 

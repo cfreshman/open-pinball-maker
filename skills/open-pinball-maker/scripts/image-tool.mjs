@@ -16,6 +16,6 @@ if(args.length){
 }
 const choice=existsSync(file)?JSON.parse(readFileSync(file,'utf8')).choice:null
 console.log(JSON.stringify(choice?
- {status:'selected',choice,next:'Use only the explicit choice. Check availability and permission first. If unavailable, stop generation and ask. Never substitute.'}:
+ {status:'selected',choice,next:'Record the answer now. Before any generation, run node scripts/review.mjs before-art and check availability and permission. Use only the explicit choice. If unavailable, stop generation and ask. Never substitute.'}:
  {status:'awaiting-maker',question,next:'Ask the maker in chat. Continue engineering without generating images.'}))
 

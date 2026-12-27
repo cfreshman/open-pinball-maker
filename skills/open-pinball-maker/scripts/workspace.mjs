@@ -39,5 +39,6 @@ test('full plunge moves the served ball and leaves the other instance at rest',(
 })
 `)
 for(const name of ['design','rules','evidence'])mkdirSync(join(root,name),{recursive:true})
+console.log('First checkpoint: run node scripts/review.mjs next and compare bare physical maps before implementing the table.')
 console.log('Ready:',dest,'\nAuthor cartridge/index.ts, cartridge/credits.html, art in cartridge/assets/ and tests in test/*.test.mjs.')
 

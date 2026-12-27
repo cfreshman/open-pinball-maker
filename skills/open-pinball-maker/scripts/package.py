@@ -41,6 +41,7 @@ def main():
     run([node,'scripts/verify.mjs'],cwd=root,check=True)
     check(src.is_dir() and (root/'assignment.json').is_file(),'Use prepare.mjs and workspace.mjs before packaging.')
     check(not src.is_symlink() and src.resolve().parent==root,'Use the private project folder.')
+    run([node,'scripts/review.mjs','verify'],cwd=root,check=True)
     release=root/(sys.argv[1] if len(sys.argv)>1 else 'release')
     check(release.parent==root and not release.exists() and not release.with_suffix('.zip').exists() and release.suffix=='','Choose a new simple release folder name, e.g. release-2.')
     check(json.loads((src/'title.json').read_text())==json.loads((root/'assignment.json').read_text()),'The assigned title changed.')
@@ -73,6 +74,8 @@ def main():
         copy(game/'cartridges/main',out/'cartridge')
         pack(out/'cartridge',out/'cartridge.zip')
         for name in ('design','rules','evidence','HANDOFF.md'): copy(root/name,out/name)
+        for item in (root/'reviews').glob('[0-9]*-*.json'):
+            copy(item,out/'reviews'/item.name)
         pack(out,work/'portable.zip')
         out.rename(release)
         (work/'portable.zip').rename(release.with_suffix('.zip'))

@@ -43,7 +43,9 @@ node scripts/image-tool.mjs
 
 The last command shows the current artwork question or saved choice. Record your answer with `node scripts/image-tool.mjs "your choice"`. Use `--change "new choice"` to revise it. This command only records the choice. It never starts a render.
 
-Read `PROMPT.md`. Implement the game in `project/cartridge/`. The project includes the shared renderer, ball and flipper mechanics, cabinet, sound mixer, controls, source licenses and simulator. The cartridge owns the new geometry, collision events, rules, art, hardware, lamps and animated display. It is executable code. Only load cartridges from sources you trust.
+Read `PROMPT.md` and the [adversarial self-review guide](skills/open-pinball-maker/references/self-review.md). Begin with `node scripts/review.mjs next`. The builder compares competing physical plans, tests the bare machine, challenges the rules, inspects the finished hardware and plays a complete release candidate. Each checkpoint needs a reasoned verdict and observed evidence. A failed review returns to the design, and the package command checks that all five passed.
+
+Implement the game in `project/cartridge/`. The project includes the shared renderer, ball and flipper mechanics, cabinet, sound mixer, controls, source licenses and simulator. The cartridge owns the new geometry, collision events, rules, art, hardware, lamps and animated display. It is executable code. Only load cartridges from sources you trust.
 
 Building uses npm and the pinned dependencies. Packaging also uses Python 3.10+. Read the [field guide](skills/open-pinball-maker/references/field-guide.md) and [cartridge interface](skills/open-pinball-maker/references/cartridge-api.md) for the exact workflow and evidence files.
 
@@ -54,11 +56,22 @@ npm test
 npm run serve
 # After playing and documenting the finished table, stop the server.
 cd ..
+node scripts/review.mjs verify
 python scripts/package.py
 node scripts/serve.mjs release/game
 ```
 
 The standalone game contains exactly the same payload as `release/cartridge.zip`. The full archive includes editable source, credits, rules, a design record and playtest evidence. Use a fresh folder for each independent design. Keep private briefs and builds out of this repository.
+
+## Compare two designs
+
+From the prepared assignment run `node scripts/plan-sheet.mjs design/proposal.svg design/alternative.svg` to compare the two diagrams with the physical reference. After the prototype plays, `node scripts/compare.mjs project/dist evidence/first-layout` renders the actual cabinets side by side, with and without playfield printing, and plots three launch strengths. The runtime comparison uses Playwright and Chromium. Both tools supply evidence for the builder to inspect. Neither gives an automatic quality score.
+
+## Check the review workflow
+
+From the repository root, run `node --test test/reviews.test.mjs` with Node 24. This uses disposable synthetic review records to exercise an out-of-order submission, an unresolved defect, a rejected plan resubmitted unchanged, a revision, a missing image-tool choice, stale evidence, a changed cartridge and reopening an earlier decision. For the clean build and package checks, set `OPM_TEST_PACKAGE=1` before running the same test. That variant needs npm, Python 3.10+ and access to the locked dependencies. Set `OPM_PYTHON` if the interpreter command differs from `python`.
+
+The self-review process belongs to the builder. The journal checks order, presence of evidence, recorded objections and consistency. It cannot determine whether a criticism is honest, a map is interesting or a screenshot was inspected. Those are design judgments. The pre-art check runs when the builder invokes it. The tool does not intercept external services. Packaging verifies the five local reviews.
 
 ## Study the example
 
