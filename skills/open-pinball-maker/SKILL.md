@@ -1,0 +1,35 @@
+---
+name: open-pinball-maker
+description: Build, test, or revise an original playable 3D browser pinball table and portable cartridge from a title or a creative brief. Use for new pinball games, custom playfield design, physical shot tuning, mission logic, lamp choreography, and Open Pinball Maker cartridge packaging.
+---
+
+# Open Pinball Maker
+
+Turn a name into a game with a physical identity and a shot a player will want to repeat. Deliver an independently playable build, the matching API 1 cartridge, editable source and evidence from real play.
+
+## Start from the maker's words
+
+A title alone is sufficient. Do not ask for ideas, art, a palette or a list of features. If the maker supplies direction, keep it. Preserve the distinction between a requirement, an example and a suggestion. For work on an existing cartridge, read its source and preserve its intent. For a new title, use only the materials provided here and any explicitly supplied by the maker. Leave unrelated projects alone.
+
+## Create a private workspace
+
+Resolve the skill root from this file. Use absolute paths for the destination and any optional brief. Run the following from the skill root. A parent directory for the new assignment must already exist. Use Node 24 with npm and Python 3.10 or newer. Serving the reference needs only Node.
+
+```sh
+node scripts/verify.mjs
+node scripts/prepare.mjs "EXACT TITLE" "/path/to/new-assignment"
+```
+
+For additional direction, pass a UTF-8 text file as the final argument to the second command. Put only the supplied creative direction in that file. The script creates a portable assignment without copying the skill wrapper or other projects. Never edit the installed skill when building a table.
+
+In the new folder read `PROMPT.md` in full. This is the populated version of [the master prompt](references/master-prompt.md). Study [the evidence guide](references/field-guide.md) and [the cartridge interface](references/cartridge-api.md). Run `node scripts/serve.mjs` to play the example. Use `node scripts/workspace.mjs` to create the private project once. Resume that directory on later iterations.
+
+## Build and critique
+
+1. Start with a physical shot diagram, switch ledger and scoring loop. Build the whitewood in the shipping camera. Prove entrances, misses, returns, catches, countershots and recoveries using actual flipper inputs. Change the geometry before investing in art.
+2. Author table-specific mechanisms, print, lamps, sound cues, rules, displays, and fallback inside `project/cartridge/`. Keep the host intact. Build each playfield around its own geometry. Preserve the maker's tool, cost and media constraints. Use original or authorized materials. Keep attribution with the source.
+3. Run `npm ci` and `npm test` inside the project. Add table-specific tests. Play through credit, launch, scoring, a complete objective, drain, pause, replay, and a second instance. Inspect actual desktop and 393 × 793 CSS pixel, 3× player views. Verify full motion with both OS motion preferences. Check that lamps guide the shot you can physically make.
+4. Save a map, rules, reviewed player views, reproducible cases and `HANDOFF.md` in the assignment folder. From there run `python scripts/package.py` and `node scripts/serve.mjs release/game`. Test the packaged result. Deliver the preview, a first-shot tip, source, cartridge, test scope and any unresolved issue. Publish only when the maker authorizes it.
+
+For a focused repair, reproduce it first, patch the cartridge in its private workspace and test neighboring behavior. Keep earlier creative choices intact unless the requested change requires revising them.
+

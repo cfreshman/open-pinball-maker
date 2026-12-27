@@ -1,0 +1,20 @@
+{
+  "name": "open-pinball-maker",
+  "description": "Shared pinball cabinet and independent cartridge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "GPL-2.0-only",
+  "scripts": {
+    "build": "node build.mjs",
+    "engine": "node build.mjs engine",
+    "cartridge": "node build.mjs cartridge",
+    "serve": "node serve.mjs dist",
+    "test": "node build.mjs && node test/native-ramp-narrow.mjs && node test/native-mission.mjs && node test/native-table-windows.mjs space && node test/handoff-checks.mjs && node test/rules-audit.mjs space && node test/kick-return.mjs space"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

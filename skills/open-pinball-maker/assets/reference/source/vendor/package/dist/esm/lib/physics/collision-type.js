@@ -1,0 +1,25 @@
+export var CollisionType;
+(function (CollisionType) {
+    CollisionType["Null"] = "eNull";
+    CollisionType["Point"] = "ePoint";
+    CollisionType["LineSeg"] = "eLineSeg";
+    CollisionType["LineSegSlingshot"] = "eLineSegSlingshot";
+    CollisionType["Joint"] = "eJoint";
+    CollisionType["Circle"] = "eCircle";
+    CollisionType["Flipper"] = "eFlipper";
+    CollisionType["Plunger"] = "ePlunger";
+    CollisionType["Spinner"] = "eSpinner";
+    CollisionType["Ball"] = "eBall";
+    CollisionType["Poly"] = "e3DPoly";
+    CollisionType["Triangle"] = "eTriangle";
+    CollisionType["Plane"] = "ePlane";
+    CollisionType["Line"] = "e3DLine";
+    CollisionType["Gate"] = "eGate";
+    CollisionType["Textbox"] = "eTextbox";
+    CollisionType["DispReel"] = "eDispReel";
+    CollisionType["LightSeq"] = "eLightSeq";
+    CollisionType["Primitive"] = "ePrimitive";
+    CollisionType["HitTarget"] = "eHitTarget";
+    CollisionType["Trigger"] = "eTrigger";
+    CollisionType["Kicker"] = "eKicker";
+})(CollisionType || (CollisionType = {}));

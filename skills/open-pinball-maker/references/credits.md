@@ -1,0 +1,11 @@
+# Credits and source
+
+Open Pinball Maker and Deep Space Pinball by Cyrus Freshman. The program, build tools and accompanying skill text are provided under GNU GPL version 2 only. See [the license](../assets/reference/source/LICENSE). The game comes without warranty. Preserve upstream copyright and license notices when redistributing. The example includes its matching source, including the inputs to the bundled collision helper.
+
+- [VPDB / VPX-JS 1.3.4](https://github.com/vpdb/vpx-js/tree/e8a6d6fa52262a757d38b2317d845043e5fe1c95), © 2019 freezy and contributors, based on Visual Pinball. Selected ball, flipper and math modules are bundled in `vendor/physics.js`. See `vendor/VPX-LICENSE`, `vendor/package/`, `vendor/upstream.json` and `vendor/upstream-build.cjs` under `assets/reference/source/`.
+- [SpaceCadetPinball](https://github.com/k4zmu2a/SpaceCadetPinball/tree/cb9b7b886244a27773f66b0b19fdc2998392565e), © 2020–2021 Andrey Muzychenko, MIT. Tapered flipper contacts, collision response and mission behavior were adapted for this TypeScript simulation. See [the MIT notice](../assets/reference/source/vendor/SPACECADET-MIT-LICENSE). No outside game runtime is required.
+- [Open Cadet](https://github.com/andrewnakas/open-cadet) supplied CC0 functional geometry and numerical layout data. The reference retains measured features and switch positions. The original commercial game's media are excluded.
+- [Three.js r188](https://github.com/mrdoob/three.js/tree/r188), © 2010–2026 three.js authors, [MIT](../assets/reference/source/vendor/THREE-LICENSE). [Phosphor Icons 2.1.1](https://github.com/phosphor-icons/core), © 2023 Phosphor Icons, [MIT](../assets/reference/source/vendor/PHOSPHOR-LICENSE). esbuild is a build tool pinned in the lockfile.
+
+Deep Space's new printed playfield was generated for the project with ChatGPT. The physical models, original mechanical effects, cabinet assets, design studies and captures document this implementation. Media and artwork are separate from the software license. They accompany this example for reference. Use original or expressly licensed artwork and audio for your own release. Keep an asset ledger recording creators, provenance, permissions and changes.
+

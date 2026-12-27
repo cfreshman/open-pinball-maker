@@ -1,0 +1,88 @@
+{
+  "selections": 36,
+  "missions": 17,
+  "states": 29,
+  "shots": [
+    {
+      "side": 0,
+      "speed": 4.8,
+      "press": 1070,
+      "at": 1513,
+      "flip": 1076,
+      "sensor": 448,
+      "objective": 1,
+      "hint": "RAMP TO START BUG HUNT"
+    },
+    {
+      "side": 0,
+      "speed": 4.8,
+      "press": 1092,
+      "at": 2456,
+      "flip": 1097,
+      "sensor": 450,
+      "objective": 1,
+      "hint": "RAMP TO START RESCUE"
+    },
+    {
+      "side": 0,
+      "speed": 4.8,
+      "press": 1242,
+      "at": 1697,
+      "flip": 1243,
+      "sensor": 452,
+      "objective": 1,
+      "hint": "RAMP TO START SECRET MISSION"
+    },
+    {
+      "side": 0,
+      "speed": 7.2,
+      "press": 916,
+      "at": 1256,
+      "flip": 917,
+      "sensor": 101,
+      "objective": 16,
+      "hint": "HIT YELLOW WORMHOLE"
+    },
+    {
+      "side": 0,
+      "speed": 4.8,
+      "press": 1056,
+      "at": 4065,
+      "flip": 1062,
+      "sensor": 342,
+      "objective": 22,
+      "hint": "HIT RED WORMHOLE"
+    },
+    {
+      "side": 0,
+      "speed": 4.8,
+      "press": 1150,
+      "at": 1914,
+      "flip": 1153,
+      "sensor": 512,
+      "objective": 22,
+      "hint": "HIT RED WORMHOLE"
+    },
+    {
+      "side": 1,
+      "speed": 7.2,
+      "press": 900,
+      "at": 1349,
+      "flip": 901,
+      "sensor": 338,
+      "objective": 23,
+      "hint": "HIT GREEN WORMHOLE"
+    },
+    {
+      "side": 1,
+      "speed": 4.8,
+      "press": 1206,
+      "at": 2384,
+      "flip": 1212,
+      "sensor": 340,
+      "objective": 1,
+      "hint": "HIT MISSION TARGETS"
+    }
+  ],
+  "completed": 1
+}

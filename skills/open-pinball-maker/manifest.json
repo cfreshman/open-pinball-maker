@@ -1,0 +1,4654 @@
+{
+  "files": [
+    {
+      "path": "agents/openai.yaml",
+      "size": 233,
+      "sha256": "2916f7d3472e88e489039b6789752523dddddee9b4de2a431e0f2cbe0b3ede31"
+    },
+    {
+      "path": "assets/engineering/approach-trials.json",
+      "size": 238289,
+      "sha256": "3945a41dd37e026b180be6d4f26082e1bbff80aaa303b71126ef484bf78594ed"
+    },
+    {
+      "path": "assets/engineering/desktop-lamps.json",
+      "size": 2745,
+      "sha256": "9bac28dad8cbf73ae47b298f2989b8b72cac595ac6fc70e43b71d0d7916dd6e2"
+    },
+    {
+      "path": "assets/engineering/games.json",
+      "size": 95144,
+      "sha256": "6680f01da6ca7071d95008df00a99e399298509eee9799b0d8faedb0378959b6"
+    },
+    {
+      "path": "assets/engineering/lane-outcomes.png",
+      "size": 966881,
+      "sha256": "ecbfc127b967e7e0d73fa98aa44e07d3d053bf88969788d2267382127ebcb5f8"
+    },
+    {
+      "path": "assets/engineering/phone-lamps.json",
+      "size": 2764,
+      "sha256": "6a65895def566770ade96ed21b25c827f342603e2d5e54ec1332b75552c32dec"
+    },
+    {
+      "path": "assets/engineering/physical-map.pdf",
+      "size": 94436,
+      "sha256": "e2d1c1f89c3ded5b687f929745577db5d79a16b36f70ecbc50c51090c846877a"
+    },
+    {
+      "path": "assets/engineering/physical-map.png",
+      "size": 975809,
+      "sha256": "d8084807d65bb5192f17fd1b0d27170ec7dfe4b18d906c0089aa0832aba9d355"
+    },
+    {
+      "path": "assets/engineering/raised-deck-trials.json",
+      "size": 342707,
+      "sha256": "e9b3063d7b90c97e27e3ef91583253288982d4c1c9f7f880a4a8ed578742646a"
+    },
+    {
+      "path": "assets/engineering/shot-tests.json",
+      "size": 1601,
+      "sha256": "3845e759cbbe1260fdb9fffd9e205575a33270467d54233031369e6956d013be"
+    },
+    {
+      "path": "assets/engineering/timing-sweep.json",
+      "size": 357264,
+      "sha256": "b56327f8ace83e64197e2790a8c26ea480bcd160eb04f3fa23f6c05e5c45668c"
+    },
+    {
+      "path": "assets/engineering/timing-windows.pdf",
+      "size": 75374,
+      "sha256": "3457160da03fbed489ee34974c1338cc1c088cbfac69442e1cfda2c553f928c6"
+    },
+    {
+      "path": "assets/engineering/timing-windows.png",
+      "size": 319532,
+      "sha256": "96ea1193b3dbc9d86986888dbc377ad794a0de451af70abe8e969c32ff92f68e"
+    },
+    {
+      "path": "assets/player/after-credit.png",
+      "size": 520416,
+      "sha256": "a997052d679d0a38778cd14c6ae1ac81d9c65778dd3eb2989e34278f7bc2a8a1"
+    },
+    {
+      "path": "assets/player/all-lamps-diagnostic.png",
+      "size": 529379,
+      "sha256": "167f64e278d7e50926df64c2f6cc4a1365ca477f7ad55ec1a059ff925c48b4b7"
+    },
+    {
+      "path": "assets/player/coin.wav",
+      "size": 56204,
+      "sha256": "05b8eccf2fa1f35d1d24e8b8b2befc17307424108dcbe8ead6574216a01a29c7"
+    },
+    {
+      "path": "assets/player/desktop.png",
+      "size": 2571236,
+      "sha256": "08bdb17969a6268052387ede54fd9eb99e196c3a4b66c25ebd79198af695ddfa"
+    },
+    {
+      "path": "assets/player/final-ball.wav",
+      "size": 120078,
+      "sha256": "19b35d158640055134b7dab42c1e08ff9d043f2fd1f7dba197e0f7b6401a321e"
+    },
+    {
+      "path": "assets/player/green-objective.png",
+      "size": 578496,
+      "sha256": "52e298461b4f9c6bb6312e654cb8937c5aa567d16c72b536f189862584121afb"
+    },
+    {
+      "path": "assets/player/greenhouse-detail.png",
+      "size": 1790759,
+      "sha256": "84341fad19ffe993a860107950f84c99590d7f5e76761dfea6e6d3109bb64f58"
+    },
+    {
+      "path": "assets/player/mission-selection.png",
+      "size": 520079,
+      "sha256": "43c5afc7bca49d000ed060ce7154fa298b9ec21e78756bd86ac149ba52634347"
+    },
+    {
+      "path": "assets/player/phone-3x.png",
+      "size": 3201447,
+      "sha256": "f45fe8e1188289a045cec7e2ffcbf26b789b9cfeaa7fd874b795266b55ab24d8"
+    },
+    {
+      "path": "assets/player/phone-css.png",
+      "size": 525821,
+      "sha256": "87d0747d28dbe89d9380495a3a2cea8f05df002c402b6b1bbdfa8c0c01c78da1"
+    },
+    {
+      "path": "assets/player/plunger-and-buttons.png",
+      "size": 518902,
+      "sha256": "56f7415defc80bb8f8ffcf3b614be24a4f95ef9b407170701a4e60623d7635b6"
+    },
+    {
+      "path": "assets/process/01-structure.png",
+      "size": 197579,
+      "sha256": "fc342505f512b6a24aec5da88227c6cdcb2bfd5cd0f5faa153c3b1ca60529c67"
+    },
+    {
+      "path": "assets/process/01-working-prompt-archive.txt",
+      "size": 19246,
+      "sha256": "a29ce161dd52b802490131b7d940af7146a91ca8d12274a638a46f1d7f997a2e"
+    },
+    {
+      "path": "assets/process/02-instrumented-blockout.png",
+      "size": 331846,
+      "sha256": "6f61f351f01b35c66057fb6f3041783e6c0d45e6b383a5d5b6408682a1a3c026"
+    },
+    {
+      "path": "assets/process/03-real-player-blockout.png",
+      "size": 365857,
+      "sha256": "8c6e8080753dc688484edea72ff8aac2a71124c3007f9999e223962d110c8441"
+    },
+    {
+      "path": "assets/process/04-art-directions.png",
+      "size": 2166955,
+      "sha256": "71ec166f356497fffd327b6b2518202d0c3ecb9341c7b9c6a8dfc7b321232ecb"
+    },
+    {
+      "path": "assets/process/05-selected-direction.png",
+      "size": 3059769,
+      "sha256": "bea9220e9ad99d801c38ef13869d1938443ca1da06b5b7b6e0457b2a3f81623c"
+    },
+    {
+      "path": "assets/process/06-print-only.png",
+      "size": 2658753,
+      "sha256": "c3ed4313cedd6ff0d52bce9e26deb63474fb35f7989f065b0843a7ace2c31304"
+    },
+    {
+      "path": "assets/process/failed-visual-interpretation.png",
+      "size": 411342,
+      "sha256": "d39e9cd454283fc3fff4a580d8cf0af4ad17b0a2c4dce91d8f0e570801c3ce73"
+    },
+    {
+      "path": "assets/process/geometry-before-art.png",
+      "size": 1108222,
+      "sha256": "f6adab254fd04c3ae5123fb75df6d3bf60dc0fa12ca38e63b792a1e653093e3d"
+    },
+    {
+      "path": "assets/process/spinner-occlusion.png",
+      "size": 542647,
+      "sha256": "e073877387ab521951b7ac0a813f1baba584e96886563fda330f286a64c05e7c"
+    },
+    {
+      "path": "assets/reference/play/apple-touch-icon.png",
+      "size": 44781,
+      "sha256": "4bf881df1be1b268b811410b433fa919727d02c0d76f74c548835b6bef78ab44"
+    },
+    {
+      "path": "assets/reference/play/cabinet.css",
+      "size": 2929,
+      "sha256": "a257bf3d24c12d1e8657c52a2bbd1061fb1e5cea3406a02a1f5eee71fc562ad0"
+    },
+    {
+      "path": "assets/reference/play/carpet.jpg",
+      "size": 74827,
+      "sha256": "f0877e55c480bebfd4d4ce915afd85567bc3dc9f10e8555aa10de2151568a037"
+    },
+    {
+      "path": "assets/reference/play/cartridges/main/assets/print.png",
+      "size": 2658753,
+      "sha256": "c3ed4313cedd6ff0d52bce9e26deb63474fb35f7989f065b0843a7ace2c31304"
+    },
+    {
+      "path": "assets/reference/play/cartridges/main/credits.html",
+      "size": 2364,
+      "sha256": "c1b9afd0318fe2e79656915f58426c3c92cb69255a32dfd87e4c262f634945f0"
+    },
+    {
+      "path": "assets/reference/play/cartridges/main/index.js",
+      "size": 103257,
+      "sha256": "a1edea386ddafc97909ab892208fb5a3e3b44aaf73599952e2d89396d8afd0ad"
+    },
+    {
+      "path": "assets/reference/play/cartridges/main/manifest.json",
+      "size": 116,
+      "sha256": "4e72944dcdf70d17932ec571c46e95acf910a608ccfb8efa570963c8a2eb8765"
+    },
+    {
+      "path": "assets/reference/play/engine/physics.js",
+      "size": 47696,
+      "sha256": "737c221c88489824a7e3735dd62ebb813e587f44a4d160a013b5ac02e8292198"
+    },
+    {
+      "path": "assets/reference/play/engine/room.js",
+      "size": 26095,
+      "sha256": "2f5d9952ca000b46822ed1b9e21c7a0ba1164f3cd4c134803faf8d2e6b7e2f14"
+    },
+    {
+      "path": "assets/reference/play/engine/sdk.js",
+      "size": 780660,
+      "sha256": "73b9c416557962cf8bfefa552695e6431b1932aba8b7aa63ea130c4f19009d0f"
+    },
+    {
+      "path": "assets/reference/play/engine/seat.js",
+      "size": 59784,
+      "sha256": "642a06776f9ac19ee88d342e4c64b651c2460eb6cb2636203896f6badb824099"
+    },
+    {
+      "path": "assets/reference/play/favicon.png",
+      "size": 2577,
+      "sha256": "0e7cd690fb36e64da4a5cacb7243755abdcbd1d31017ada121a17b2825e61f74"
+    },
+    {
+      "path": "assets/reference/play/index.html",
+      "size": 1167,
+      "sha256": "f5adde2aa1bbfcbb218b9f13279c19e9dd593783454c1bc667ca9437af99dbc4"
+    },
+    {
+      "path": "assets/reference/play/license.txt",
+      "size": 18090,
+      "sha256": "67afd3eb2e06ca160f6f10ed88d849efef23798dcfd5139c991f14428e3c84cb"
+    },
+    {
+      "path": "assets/reference/play/lineup.json",
+      "size": 19,
+      "sha256": "576522b844df6d827a63134a4c2e4b5da02614b21e1c70fad81dcb2c39810c7b"
+    },
+    {
+      "path": "assets/reference/play/phosphor-license.txt",
+      "size": 1092,
+      "sha256": "ddbe6082ec3cf979db47e5af549d2849c5d6182b3e005ef91ce1dbb9eb122f11"
+    },
+    {
+      "path": "assets/reference/play/pinball-64.png",
+      "size": 7895,
+      "sha256": "a7af4c27fe9e96fb658279c7117971fccf9401f32e76487d3f744d027bcd3298"
+    },
+    {
+      "path": "assets/reference/play/source.zip",
+      "size": 4512396,
+      "sha256": "fb70017029c17750eba46031967fe1a576f29329389470cfeef1298e19fc2d2d"
+    },
+    {
+      "path": "assets/reference/play/SPACECADET-MIT-LICENSE.txt",
+      "size": 1079,
+      "sha256": "db6fc129469da7e295ddcd27bb4b7cc05b35d1bb89c460a33250e23bf004dc96"
+    },
+    {
+      "path": "assets/reference/play/three-license.txt",
+      "size": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "assets/reference/source/assets/carpet.jpg",
+      "size": 74827,
+      "sha256": "f0877e55c480bebfd4d4ce915afd85567bc3dc9f10e8555aa10de2151568a037"
+    },
+    {
+      "path": "assets/reference/source/assets/pinball-180.png",
+      "size": 44781,
+      "sha256": "4bf881df1be1b268b811410b433fa919727d02c0d76f74c548835b6bef78ab44"
+    },
+    {
+      "path": "assets/reference/source/assets/pinball-32.png",
+      "size": 2577,
+      "sha256": "0e7cd690fb36e64da4a5cacb7243755abdcbd1d31017ada121a17b2825e61f74"
+    },
+    {
+      "path": "assets/reference/source/assets/pinball-64.png",
+      "size": 7895,
+      "sha256": "a7af4c27fe9e96fb658279c7117971fccf9401f32e76487d3f744d027bcd3298"
+    },
+    {
+      "path": "assets/reference/source/build.mjs",
+      "size": 3397,
+      "sha256": "c310d38a6b9c13d1fb9226593d4bccf9c8b4a827f915ce75a3b3b13f3c39c613"
+    },
+    {
+      "path": "assets/reference/source/cartridge/assets/print.png",
+      "size": 2658753,
+      "sha256": "c3ed4313cedd6ff0d52bce9e26deb63474fb35f7989f065b0843a7ace2c31304"
+    },
+    {
+      "path": "assets/reference/source/cartridge/attract.ts",
+      "size": 5938,
+      "sha256": "25012e5a5fc374d1e88c5bba106535d2b9f0ec8841e58fbc21e89599ada3cb30"
+    },
+    {
+      "path": "assets/reference/source/cartridge/cadet-lamps.ts",
+      "size": 3657,
+      "sha256": "a6afe3800e9dce028523b823348f9f71ff176b99be0109a2bd89ed15e21f9f4c"
+    },
+    {
+      "path": "assets/reference/source/cartridge/credits.html",
+      "size": 2364,
+      "sha256": "c1b9afd0318fe2e79656915f58426c3c92cb69255a32dfd87e4c262f634945f0"
+    },
+    {
+      "path": "assets/reference/source/cartridge/field.ts",
+      "size": 16286,
+      "sha256": "131d804bd1df05f9e340ef3c6dcb478f0291c70698967247600d60e79f01245a"
+    },
+    {
+      "path": "assets/reference/source/cartridge/flight-print.ts",
+      "size": 4089,
+      "sha256": "8e948248a0016ba2f68541e364957fe3644fbea123caefd1dac9093cc9f99a5f"
+    },
+    {
+      "path": "assets/reference/source/cartridge/flight-rules.ts",
+      "size": 13595,
+      "sha256": "aa6c63b96ca9429571ac5bcc58917280584b3e71cb78be3bac1dcb45dab5587c"
+    },
+    {
+      "path": "assets/reference/source/cartridge/index.ts",
+      "size": 939,
+      "sha256": "bbe2be4b49e37006dc8253d6186bc99a2d8d9ad1370707960e7d7a672f924544"
+    },
+    {
+      "path": "assets/reference/source/cartridge/layouts/cadet-functional-geometry.ts",
+      "size": 31999,
+      "sha256": "2f133414c1869cc2681af0ce969b5b8e8e52f24f54571db9ad5c258b59c9f203"
+    },
+    {
+      "path": "assets/reference/source/cartridge/layouts/space.ts",
+      "size": 980,
+      "sha256": "5d2fe239550085813c134bc6af8ffb812e7bc9ad1f3027d8d60808b1468f6d66"
+    },
+    {
+      "path": "assets/reference/source/cartridge/orbital-hardware.ts",
+      "size": 47393,
+      "sha256": "639a7e5bd38b914ade22e16bcadca3c22f40d8b61cdee2cfd2742bbe3507dd29"
+    },
+    {
+      "path": "assets/reference/source/cartridge/paint.ts",
+      "size": 2773,
+      "sha256": "c21852df582ffa412a320b691c39f3daa8e8e3ee47c644315b603f70cd99aa67"
+    },
+    {
+      "path": "assets/reference/source/cartridge/rules.ts",
+      "size": 950,
+      "sha256": "a6a4ed795ed97e6e9cee420937cac1e4f87202b636747842cdda7eaa705f30ce"
+    },
+    {
+      "path": "assets/reference/source/cartridge/signals.ts",
+      "size": 3593,
+      "sha256": "875bc25803da8f36faafd01c7aa8ff9e0a98b8edf5d876c2f749b8994babb5b5"
+    },
+    {
+      "path": "assets/reference/source/cartridge/space-missions.ts",
+      "size": 4043,
+      "sha256": "25344b4576a20b05daeea4f87fca06db22270205388e4b7295e73d781e7d0350"
+    },
+    {
+      "path": "assets/reference/source/cartridge/table.ts",
+      "size": 2908,
+      "sha256": "d6605ac9dab57c6d2128acdd2ecb9a54f7bcfd68e43a8ad501849fe95b99d95a"
+    },
+    {
+      "path": "assets/reference/source/configure.mjs",
+      "size": 765,
+      "sha256": "00d4266bd7dd1ed653e3d27b666a1b174bd3b142ebd099d90025d47fd0d5f977"
+    },
+    {
+      "path": "assets/reference/source/engine/alloy.ts",
+      "size": 4277,
+      "sha256": "215c28206723213a03c035167bb612ebffe1a3114ec9f449a112d071e9ed54b0"
+    },
+    {
+      "path": "assets/reference/source/engine/attract.ts",
+      "size": 2430,
+      "sha256": "a242eef63ae11694e6fe3a2458eb850a4fa99b3650efe7e04bd5b4d05bb175c2"
+    },
+    {
+      "path": "assets/reference/source/engine/audio.ts",
+      "size": 7627,
+      "sha256": "7a3434492081933621d937c3eab0116534c8103860e1937239145980dc5fb422"
+    },
+    {
+      "path": "assets/reference/source/engine/cadet-flipper.ts",
+      "size": 5677,
+      "sha256": "f4715a6897536c99128f1f33e7430cd0ae7b58270ac7a6c4ed7bd8ad414f2261"
+    },
+    {
+      "path": "assets/reference/source/engine/cast.ts",
+      "size": 3631,
+      "sha256": "a3567578b5a4f10e300089303709b28cd30edef4672cd227bdb3c92312013061"
+    },
+    {
+      "path": "assets/reference/source/engine/chassis.ts",
+      "size": 5781,
+      "sha256": "09df1baef41e735898e88913b56920351c30461a0d7e730fbfd0c4f68010432f"
+    },
+    {
+      "path": "assets/reference/source/engine/contacts.ts",
+      "size": 1780,
+      "sha256": "b8e1b25146723946620ee2937d15c781dde9ccdeadcac0923c708b0550fd65e4"
+    },
+    {
+      "path": "assets/reference/source/engine/dynamics.ts",
+      "size": 884,
+      "sha256": "ee65bc5334c9765a866c3f761e5c738de8537a38d5b77c874938b727b9d4ddd9"
+    },
+    {
+      "path": "assets/reference/source/engine/factory.ts",
+      "size": 102,
+      "sha256": "fc4e0eb1b94f8d633a5bd2c7ef60e676ba7798b1ec8c2501728c4c840e58c670"
+    },
+    {
+      "path": "assets/reference/source/engine/floor.ts",
+      "size": 2843,
+      "sha256": "c26bd132476f006d992cd1c832671ca89f3cc6303d5a0c73ee810d82abf3b485"
+    },
+    {
+      "path": "assets/reference/source/engine/geometry.ts",
+      "size": 3884,
+      "sha256": "0c38cb14c09fd8db13e4999f6ea9b0f7af0de7ab8c6ae631f9a38af8178543cd"
+    },
+    {
+      "path": "assets/reference/source/engine/machine.ts",
+      "size": 10445,
+      "sha256": "f12b0f0fc98073375964369a33f7f4984f793c0aef4de2ed1a6513ab21b01721"
+    },
+    {
+      "path": "assets/reference/source/engine/main.ts",
+      "size": 15858,
+      "sha256": "e667da5335b2024a4d40352674e8bf6febf782050796bbaa64a6628aa8575b3f"
+    },
+    {
+      "path": "assets/reference/source/engine/measure.ts",
+      "size": 4265,
+      "sha256": "de803aee11379e626d693be994fea160959c45897945d46b45759e8038c4c0f1"
+    },
+    {
+      "path": "assets/reference/source/engine/media.ts",
+      "size": 8438,
+      "sha256": "32aecd73283531eb377191b8e6f646d1c8ccf55bc82b382fb06ff387b1f5cb1e"
+    },
+    {
+      "path": "assets/reference/source/engine/progression.ts",
+      "size": 4620,
+      "sha256": "2373c1c79176378a5b4523f8446a5138f60d67ae79de268a83a8cb2fefdf8e93"
+    },
+    {
+      "path": "assets/reference/source/engine/replay.ts",
+      "size": 1083,
+      "sha256": "8400e2e0e3c89def4ffa70ebfec67a73077db76446774342278e5ecc5486060c"
+    },
+    {
+      "path": "assets/reference/source/engine/ring.ts",
+      "size": 14211,
+      "sha256": "1f52482a26d667cb81f2d0b35289fedc329b106316faf4528a45e8dd428cbc2a"
+    },
+    {
+      "path": "assets/reference/source/engine/room.ts",
+      "size": 7939,
+      "sha256": "b8fdc2aa5506c00a8c2b306493b17a1eece3f3ff623d699f6a35b662ec9ff779"
+    },
+    {
+      "path": "assets/reference/source/engine/scene.ts",
+      "size": 32719,
+      "sha256": "7e5015a8f713fda366e4f1e099b91932611dc52634b9a657f25f619efe706706"
+    },
+    {
+      "path": "assets/reference/source/engine/screen.ts",
+      "size": 8284,
+      "sha256": "a8e6849f25905ef156e7554a6c8ed3dbe6f46208d92c4c619ff106b72c331258"
+    },
+    {
+      "path": "assets/reference/source/engine/sdk.ts",
+      "size": 298,
+      "sha256": "2c20358cb5ebdb34b2f158303f8578f0dda3afe1b2a8fd52806f17ce0331e060"
+    },
+    {
+      "path": "assets/reference/source/engine/table.ts",
+      "size": 257,
+      "sha256": "7eecdf5da086b546b4feabc8cdd4d8ccec8e2ba2473c136934a626015bde326d"
+    },
+    {
+      "path": "assets/reference/source/engine/workshop.ts",
+      "size": 3049,
+      "sha256": "17fceea700718f45feb5ff4066adce4bf12ec480dc50b34d8e96be02fd3c474d"
+    },
+    {
+      "path": "assets/reference/source/index.html",
+      "size": 1167,
+      "sha256": "f5adde2aa1bbfcbb218b9f13279c19e9dd593783454c1bc667ca9437af99dbc4"
+    },
+    {
+      "path": "assets/reference/source/LICENSE",
+      "size": 18090,
+      "sha256": "67afd3eb2e06ca160f6f10ed88d849efef23798dcfd5139c991f14428e3c84cb"
+    },
+    {
+      "path": "assets/reference/source/package-lock.json",
+      "size": 14647,
+      "sha256": "0b6e63bb76e801c846fe497e4d20f21641a12d5b59b3bc45ff0af309909caae7"
+    },
+    {
+      "path": "assets/reference/source/package.json",
+      "size": 718,
+      "sha256": "d2addff329085bfab485b795381f286ab8dabc0f219ab54ef4c77aee8cb91656"
+    },
+    {
+      "path": "assets/reference/source/README.md",
+      "size": 2253,
+      "sha256": "e749c48d3ed1f6cc875f39e1a089f917aff7dfca51a31d73bf603b1c3c34145e"
+    },
+    {
+      "path": "assets/reference/source/reference/cadet-functional-geometry.json",
+      "size": 79130,
+      "sha256": "484e7f27a024928314fc4da11e21ba010a697e0a7f6cb70454e2815a2ed14749"
+    },
+    {
+      "path": "assets/reference/source/reference/deep-space.json",
+      "size": 131163,
+      "sha256": "bf827e4ebd6c22a7502af4a77643f1245c6cd761a88ee5bffc59b3b0640d640c"
+    },
+    {
+      "path": "assets/reference/source/reference/MISSIONS.md",
+      "size": 5658,
+      "sha256": "459450513b0629032ad3f2ff61fb66213c0d796291c3a2577e46d87547730a74"
+    },
+    {
+      "path": "assets/reference/source/serve.mjs",
+      "size": 1664,
+      "sha256": "6a4ef4a6b6be9832516c69bdf390e65a65fe070c24a584b7f1c7659e83d692c4"
+    },
+    {
+      "path": "assets/reference/source/table.css",
+      "size": 2929,
+      "sha256": "a257bf3d24c12d1e8657c52a2bbd1061fb1e5cea3406a02a1f5eee71fc562ad0"
+    },
+    {
+      "path": "assets/reference/source/test/agency-model.mjs",
+      "size": 755,
+      "sha256": "8c0064e41f2eae6bb19aaa08e3ad0f2fef6f5cfd8aa235111e991efee6171b02"
+    },
+    {
+      "path": "assets/reference/source/test/export-progression.mjs",
+      "size": 5241,
+      "sha256": "67b5b2af949746aa8eefb0f90c27b2b7959b28bd6413f65ea33fc0964bd62f18"
+    },
+    {
+      "path": "assets/reference/source/test/handoff-checks.mjs",
+      "size": 1749,
+      "sha256": "90bf81ceba709318f09bebd1f3e50161e4a2527db7706db8b1565eb49d4dc93f"
+    },
+    {
+      "path": "assets/reference/source/test/kick-return.mjs",
+      "size": 2249,
+      "sha256": "f54a91eb1a93f35e2d6687fe3474d2fc2add6b7bb65b403022eee873e4e98f9e"
+    },
+    {
+      "path": "assets/reference/source/test/model.mjs",
+      "size": 35,
+      "sha256": "73b9796aa0b8ddb92e6b23d6beeb2f6165a4f310f99b03e3934b4c3d4039b00e"
+    },
+    {
+      "path": "assets/reference/source/test/native-game.mjs",
+      "size": 5182,
+      "sha256": "b1b015236d166c3cab570f8cd1a7611688936b2a57962f235fd1069067899cfc"
+    },
+    {
+      "path": "assets/reference/source/test/native-mission.mjs",
+      "size": 4717,
+      "sha256": "f1231a0a4aeff769f8c225106572acacedf80100db93f8de3a43fe19ecb6dbea"
+    },
+    {
+      "path": "assets/reference/source/test/native-ramp-narrow.mjs",
+      "size": 1228,
+      "sha256": "fb251fe1f2b53e8a0f00bc751160d85b88f58ad03bd16a0d9885c1c18d671613"
+    },
+    {
+      "path": "assets/reference/source/test/native-table-windows.mjs",
+      "size": 1866,
+      "sha256": "306cc67f3a88a16be96033e33c6284a69298dfa3d97e8dc54cda2d7004c3e7bf"
+    },
+    {
+      "path": "assets/reference/source/test/progression-game.mjs",
+      "size": 5227,
+      "sha256": "11d90cd5ee1ff20603491a06dc36db43414da68f881a9d85087a4fd489729656"
+    },
+    {
+      "path": "assets/reference/source/test/raised-deck-contacts.mjs",
+      "size": 2599,
+      "sha256": "7218085fb4adb9e2a6a579394ce216e011df0c755af0dada827cea56addc0b51"
+    },
+    {
+      "path": "assets/reference/source/test/rules-audit.mjs",
+      "size": 3433,
+      "sha256": "0072c85041bffb933d8d4f3befdec399c8c0a9506dc5dc6d7663f05d115923ae"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/game/event.js",
+      "size": 2527,
+      "sha256": "e80654fb28a3d04c3ad24cd0d1f38b54cbd11696ec93209c0103a2c2a78d3b2b"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/math/float.js",
+      "size": 2324,
+      "sha256": "8f9b181d3bcda34eec634e42ab4d1930a1730dad6ba071a581c07045197c8033"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/math/frect3d.js",
+      "size": 2071,
+      "sha256": "be245328d877a422e40e5261be3df0c1a005b72f061b4cbd7efd3c50ac8161bf"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/math/functions.js",
+      "size": 1529,
+      "sha256": "859ab9b906335008bb5fe573e20e6ec82e6c137c6009390d8f4a467a2076c728"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/math/matrix2d.js",
+      "size": 6253,
+      "sha256": "83cf5322f1f96ab666b85807be7964332d91fe4729669ae205cbf9041fe62834"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/math/vertex.js",
+      "size": 3262,
+      "sha256": "2ba18a042b63fd126a46b7465b369689312e49425f1c42f172e50af68f499eff"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/math/vertex2d.js",
+      "size": 3359,
+      "sha256": "f826fc060a843fe6169da03dc0aefc903cf1b9716da6a92feb73a5ab199db6ec"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/math/vertex3d.js",
+      "size": 8332,
+      "sha256": "2524e54fec8ef60b49e18cb498365b7918ef8c246c52c0e35a1136319b2ad084"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/physics/collision-event.js",
+      "size": 3097,
+      "sha256": "ef7b849b7d6a92d81b6b1b0fb693d3751b956d049fc7d9a8d1072390fd43b39b"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/physics/collision-type.js",
+      "size": 1033,
+      "sha256": "fa4845fb175d1051b853ffba17b39003b4bdc9acf14f7f77b3fc5d98b22dc33a"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/physics/constants.js",
+      "size": 3579,
+      "sha256": "9f48090d23e6044124a2e7445d327654a5827fc914b6f7f21c541667f336c174"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/physics/functions.js",
+      "size": 551,
+      "sha256": "0c79d6ce11d9defa380b6dc85e89860dead3c4b1549372599239b4ea15f43ec6"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/physics/hit-circle.js",
+      "size": 8191,
+      "sha256": "bd3c9632dbaccfa5e6ef75afeb6075685e2eb0b43f1d596760a0d4ba3707ca8c"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/physics/hit-object.js",
+      "size": 5557,
+      "sha256": "a2d36a1f75d45b5f492cfd6b75b5e6b57044174e6b682b9c1a16e5b45920378c"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/util/logger.js",
+      "size": 3536,
+      "sha256": "4c0e1fbb84ffe5b9242ab08d1681fa327d2ef019c367bd9fad74f8a1dc3b75e5"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/util/object-pool.js",
+      "size": 5105,
+      "sha256": "9c00d64bbf95da5bbd0bee66dd84dc498b6e7978dd0346f12382459f9e788b8a"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/vpt/ball/ball-hit.js",
+      "size": 20729,
+      "sha256": "081b63aab5a258e92e497bc2fe3470b20b77e18ddbd165effeeeb95fa5ddf2e9"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/vpt/ball/ball-mover.js",
+      "size": 2917,
+      "sha256": "77a29c2a91f889f83eb8ad0435b63383da5775335f239cc09a02c6de81509406"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/vpt/flipper/flipper-hit.js",
+      "size": 34370,
+      "sha256": "8a6ab546ede5312e7d175b98b38cb6cd881563f41d803c71fd50a1789042854a"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/vpt/flipper/flipper-mover.js",
+      "size": 11561,
+      "sha256": "fa017de37cc7a81394d90e9b50c70fe3ff8d3d32e8234c1e54453e6a764cb6a5"
+    },
+    {
+      "path": "assets/reference/source/vendor/package/dist/esm/lib/vpt/mesh.js",
+      "size": 14584,
+      "sha256": "b60d5bbdd26aabca74fa5b3429a6cd74ef0ddd171743ea44b66818ccca1eecc7"
+    },
+    {
+      "path": "assets/reference/source/vendor/PHOSPHOR-LICENSE",
+      "size": 1092,
+      "sha256": "ddbe6082ec3cf979db47e5af549d2849c5d6182b3e005ef91ce1dbb9eb122f11"
+    },
+    {
+      "path": "assets/reference/source/vendor/physics.js",
+      "size": 47696,
+      "sha256": "737c221c88489824a7e3735dd62ebb813e587f44a4d160a013b5ac02e8292198"
+    },
+    {
+      "path": "assets/reference/source/vendor/SPACECADET-MIT-LICENSE",
+      "size": 1079,
+      "sha256": "db6fc129469da7e295ddcd27bb4b7cc05b35d1bb89c460a33250e23bf004dc96"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/BufferGeometryUtils.js",
+      "size": 41512,
+      "sha256": "fd5a27dce7880979e264b79395d35f123a86835a9ef5b90dc5b4db697abc40c6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/package.json",
+      "size": 3818,
+      "sha256": "6595de72a88438f4ce1798ec9ac5b668eb9b0ba5a10d444b1b5af08e8f171196"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/AnimationAction.js",
+      "size": 20534,
+      "sha256": "7e6c7649db80addfb7f51eed9da272b072a0599621c9af703e46ea83fa36783e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/AnimationClip.js",
+      "size": 11691,
+      "sha256": "c1e46b7f41826deb6878cd3ac2a3007fc9870a4ac76e159c55d0991673b34f27"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/AnimationMixer.js",
+      "size": 19752,
+      "sha256": "60351ee79f4340c4b1a96f5fa27513465af49763503b38cac4fef317331bac35"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/AnimationObjectGroup.js",
+      "size": 10105,
+      "sha256": "38867d12bf3599278d61287f93db39003fd3c0b7408cda5403e3dc91c6219684"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/AnimationUtils.js",
+      "size": 12979,
+      "sha256": "46f3c36a75becadb66b472815c88f987984feaf8483b358c24a8f02155ca6948"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/KeyframeTrack.js",
+      "size": 14975,
+      "sha256": "4f1a90ebf9267aa130b06c8c9fdde53301dda84e963a396bcff203dd161d3156"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/PropertyBinding.js",
+      "size": 18882,
+      "sha256": "67abc979f20d5e86ea10508acfd079b4679f7ce281a30879ed6fb693706c219c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/PropertyMixer.js",
+      "size": 8069,
+      "sha256": "c76a791999a707e39d231ead8cca86492e63f230971fa7d7970b5342b06e771b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/tracks/BooleanKeyframeTrack.js",
+      "size": 1421,
+      "sha256": "6dd8b944a56e5122ae272c729cc978ee81c55faccb7661c224f9adca97b2689f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/tracks/ColorKeyframeTrack.js",
+      "size": 883,
+      "sha256": "b187d7f43181f1f2e638857544076fe28defd2827a65b549922f7fa6c058f034"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/tracks/NumberKeyframeTrack.js",
+      "size": 891,
+      "sha256": "9e5cfd2092cc0d86567f05a4d8697fb313d39a91de8878c6bec8f9101fd9f3c2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/tracks/QuaternionKeyframeTrack.js",
+      "size": 1476,
+      "sha256": "b6b8335dc85282bf86f1fab3b4cf541290f586a4dad975614f6c2d9c8cfd91fa"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/tracks/StringKeyframeTrack.js",
+      "size": 1415,
+      "sha256": "f9e654a981ca2d6729ca9ec5b48500db06c9c52db845730643c9e94910280ed6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/animation/tracks/VectorKeyframeTrack.js",
+      "size": 890,
+      "sha256": "1d0e2e426248c5d45cbb13726d4051c452ed1d2aa7c42be3d04c24ef9f76322a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/audio/Audio.js",
+      "size": 15611,
+      "sha256": "dd9e8e80ed9f261d6e0054a042398210b48b81bc5996051a67ba403e1f0d790c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/audio/AudioAnalyser.js",
+      "size": 2483,
+      "sha256": "9f7039d055b7d443cce21ea94bb9de7268812f99b3c6fbbb3479c1783f6c5491"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/audio/AudioContext.js",
+      "size": 631,
+      "sha256": "49e14163ea6c1ef5888b153ac7f4f1e6dc70a29fa8d8700516f731cd1d558bf7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/audio/AudioListener.js",
+      "size": 4904,
+      "sha256": "5d2026ed1b4e53cfdada64ec519f3dd5bd19e03a0c1c6ada3c8aabfaa7a9792a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/audio/PositionalAudio.js",
+      "size": 6217,
+      "sha256": "306a3410b02018d7244d4d025c017118dfc583b7666f1f84de7bd203d4257e7d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/cameras/ArrayCamera.js",
+      "size": 1584,
+      "sha256": "3767ff5c272e765486cd727562f67b34910a4e6e0504d516823c1eb5035417a2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/cameras/Camera.js",
+      "size": 3494,
+      "sha256": "394b0ee80b8d4d49a04a6762750f588cc424a3da7bb78e241b94a880d3390049"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/cameras/CubeCamera.js",
+      "size": 7222,
+      "sha256": "3b00df382df050049b4c7a9febf607789ea26ebcb3931b3072626d331386bb50"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/cameras/OrthographicCamera.js",
+      "size": 5799,
+      "sha256": "985d0db943a772e313466e7338a95a979cb60e985c0a18c0c7e623e349200080"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/cameras/PerspectiveCamera.js",
+      "size": 10660,
+      "sha256": "dfe2ba2707bacf4ef4d24a3805473be26a44ab2fb6ca18d94ebb55012d872e10"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/cameras/StereoCamera.js",
+      "size": 4078,
+      "sha256": "c66de94c5b118f72f272f773f61ed2f487f7b44a209997e17169bcabfca91a84"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/constants.js",
+      "size": 33373,
+      "sha256": "d8d2706430328b41afdacf681c1430e875d25c40ca1fab3d308cd1ab83a3ba35"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/BufferAttribute.js",
+      "size": 23581,
+      "sha256": "b6b1a4c5087e707960a55980f2129939faec6a2dcd07a86faadc43c60d115155"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/BufferGeometry.js",
+      "size": 34902,
+      "sha256": "79c0b84ed8b320aedad9b3a2e64e114d774989a605c7845fe830d7d09432132d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/Clock.js",
+      "size": 2244,
+      "sha256": "9215089398cbcb4870aa43b6c1c8cd28e7b6c9116d59ac1004df7bfbba752623"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/EventDispatcher.js",
+      "size": 2733,
+      "sha256": "bf032f809ea34e50cf0b63512d9c7e0ba9fd90ca8b0c81c9e5efe121bce1bd97"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/GLBufferAttribute.js",
+      "size": 3949,
+      "sha256": "9d9a9357ad405bcb0baa637d19c6ff029882b142949e32c6bb3870ec30599716"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/InstancedBufferAttribute.js",
+      "size": 1529,
+      "sha256": "930a65bd2867c30a692e41879ddf9c440a3bd13e25fde3542ad3052d6a8a4a5b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/InstancedBufferGeometry.js",
+      "size": 870,
+      "sha256": "a511b56184a146a830eac7b4e3809e82b7c4d05595933bc53c2b0a1b3bedecba"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/InstancedInterleavedBuffer.js",
+      "size": 1493,
+      "sha256": "08b1be1eb24a1213fb06f185aa4f0b46a34f45fff956dc1116b4d8542569a560"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/InterleavedBuffer.js",
+      "size": 7802,
+      "sha256": "32ad9ff49a891bbdc4b896a6725c3c4bdabc182cbde24a8643bcd53e7204b8c4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/InterleavedBufferAttribute.js",
+      "size": 13539,
+      "sha256": "7452f0ee009fed16f011bda79cd37e7a1400b3374122d5dc517e8d30c64d6a3c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/Layers.js",
+      "size": 2258,
+      "sha256": "a90037cd68fd934c8e5ec756e78bf9ce3a3b0eedab156e26aaf7b7be8e540a41"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/Object3D.js",
+      "size": 44065,
+      "sha256": "14475d546f106537a84204e4088f3c9b556742e0831b9142bfe383846ec01af7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/Raycaster.js",
+      "size": 8927,
+      "sha256": "cf6e289e93c784065f602257a24bd43b1b3fe313809600cbd9b51edba47795e5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/RenderTarget.js",
+      "size": 16282,
+      "sha256": "6de9faa8f2d8bb2e84d324c98435df09b7251723948570aeb99a9753ca53eed2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/RenderTarget3D.js",
+      "size": 1177,
+      "sha256": "8eb73deaf24c9fcd8d2a7f9f01ec8b3f1ddbaad4093ee0b2c28ec6ac3d800dfd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/Timer.js",
+      "size": 4024,
+      "sha256": "4d373552a805ffb9744ef7518d0f6bb55347367157972a712d82bacb02106cd4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/Uniform.js",
+      "size": 976,
+      "sha256": "06a921ad1cf3a42aed1b43882d78f4c149694bdb401967104a0566b05dfca5ea"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/core/UniformsGroup.js",
+      "size": 3723,
+      "sha256": "62881950f579a12017058646aae7f0d1a8950c7b2090e97bdb8a8a5d0ab8d3b0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/BackgroundBlurGenerator.js",
+      "size": 7965,
+      "sha256": "63ecb569796ce10fcfe602422e9a1ab6c9e75e374206fecc77225232bb7f2a98"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/Controls.js",
+      "size": 2522,
+      "sha256": "9c2cf29a7c93f7401d0e6ada500aa8803f50e67807f225e1e9ad5b18c15b17e3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/core/Curve.js",
+      "size": 12458,
+      "sha256": "79e57050fbd730e9f4e52452078c4984caf1e585694d5186be734ac666ce748b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/core/CurvePath.js",
+      "size": 6945,
+      "sha256": "94378b62d86540b7befac8a980cac09e05deede1c1b95af3124979bc262fe0bc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/core/Interpolations.js",
+      "size": 2417,
+      "sha256": "98f55e0ae77b69cb122124acc5adbcd53e0fc0b8009632022acddc3b404a828b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/core/Path.js",
+      "size": 9262,
+      "sha256": "e7d6dfa222dd2e16396da6c0e80a29df2974457fc97b351c8345da7fb9b527b5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/core/Shape.js",
+      "size": 3257,
+      "sha256": "998b7747f2c4bcbeec74ca8efb9227eb7ae8aa9028345a8b475334c80135fb73"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/core/ShapePath.js",
+      "size": 9469,
+      "sha256": "6e65e79c62ebe1e9d30e566d9661921150c5aac68725109f012fe56156555d9c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/CubeMapGenerator.js",
+      "size": 6670,
+      "sha256": "9072ac65a4772b336f9165f79443b309133c484fef2bff780252b65d03b4973a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/ArcCurve.js",
+      "size": 1041,
+      "sha256": "a3e3d751ead0d707e572da1c743bece89c170812abac6178409a4b8b7b9f37c8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/CatmullRomCurve3.js",
+      "size": 7481,
+      "sha256": "175bf59e21fc5dec3f1744d1c5d229fb53438904f61f6a77a038e6af36dc3ddb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/CubicBezierCurve.js",
+      "size": 2830,
+      "sha256": "84bc4ed1ed087f671269259454440c2a143931b517b589d3ccda81469c917658"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/CubicBezierCurve3.js",
+      "size": 2373,
+      "sha256": "6d9d54a65e0d7d2050e1cb9c469e90b76abd721ddd3d7778f990ce51beb2284d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/Curves.js",
+      "size": 540,
+      "sha256": "506c35f73bba72b6ebcb26189967fdff73b2202a96156ce0a1db4efe7d036e5c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/EllipseCurve.js",
+      "size": 5540,
+      "sha256": "12b415fb8126097f037a5ca0238c82f9cdbd45eb2abed2e5cb1cbbcce814f37a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/LineCurve.js",
+      "size": 2064,
+      "sha256": "2eb1f869556f2c78c0ab394dbfafe69995bcb24501d88c10556963c1b84c722a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/LineCurve3.js",
+      "size": 2068,
+      "sha256": "ba6b4a47516675248b78d41e889bcd518788246a4ed28eb4aded8f223c16a73d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/QuadraticBezierCurve.js",
+      "size": 2546,
+      "sha256": "bd4ef6068773e492c7618afd2e0decd38a61aac4acc9e2fe3896b33337475fa8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/QuadraticBezierCurve3.js",
+      "size": 2117,
+      "sha256": "6e5832266f6268580df604eb984f68e606cff0d4087799e86c31ecd0f7eed2c9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/curves/SplineCurve.js",
+      "size": 2963,
+      "sha256": "312bd4b787d69f32ce742e019cffb35af4e977f4049da9688c30c40dd20190de"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/DataUtils.js",
+      "size": 4951,
+      "sha256": "f081f6d9ae54b9391c6a497df6b56657aedb4db902e903d6178150e1fb10c595"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/Earcut.js",
+      "size": 850,
+      "sha256": "16c3d0751246cb455d09429a3aa3efb0294564f340a8f525f1638f57d0fdbb13"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/ImageUtils.js",
+      "size": 2850,
+      "sha256": "864c388a71ff12221dbb7f88fdbfe44a49bd83597419cf8c26d5268a50fb23ad"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/lib/earcut.js",
+      "size": 21364,
+      "sha256": "1e1d25448661b04a034155fba7df43662a8f039e3ec33b1f7a1c16283d688d5a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/PMREMGenerator.js",
+      "size": 17136,
+      "sha256": "122c16feb2f940971cbaacb5285ad54019abaea0203b81f1cf9502581cdb2279"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/ShapeUtils.js",
+      "size": 2388,
+      "sha256": "efb908892c876cae7e4bf695872d25e2d784fd9b9c09e89ba28ad632fd4c28a2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/extras/TextureUtils.js",
+      "size": 10686,
+      "sha256": "b606c0451aee3a7f3a5ac862bd9c60b53b32f3ee7f15b27859bda015d58b2ab5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/BoxGeometry.js",
+      "size": 5933,
+      "sha256": "9b3799b446b031e55ac60795859f3f941cb8bd32579ea43d29f32d98cd661d7c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/CapsuleGeometry.js",
+      "size": 5763,
+      "sha256": "4cf77940fd24ed738b1e18868a42fe51032ef7e664b1b460687ef60ff068d554"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/CircleGeometry.js",
+      "size": 3522,
+      "sha256": "8edbd82ac884294689e8e3fd2d7b2981ba1d683cae2e4ac8e51da00304453e36"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/ConeGeometry.js",
+      "size": 2296,
+      "sha256": "7a7bc9c8ffb715d9c9ffc547bded0ab590dd5aa581cc1dbe135cc0424f6febcc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/CylinderGeometry.js",
+      "size": 7603,
+      "sha256": "ec4aaa60e490afaf76c6ee6e2c11a373f647381eb737d1d6f095f4cbb0c063ff"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/DodecahedronGeometry.js",
+      "size": 2418,
+      "sha256": "524d37a936890ad9bbd8de858f62ff8f288ff0ab75dc119d50d0701b3f98823c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/EdgesGeometry.js",
+      "size": 4950,
+      "sha256": "b7d2300c96518d391e9571038980b8befd5d004f7df8c47dd7a772cf9a0ba506"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/ExtrudeGeometry.js",
+      "size": 21683,
+      "sha256": "9429572e17652f12ebdd4e0ebb39bf6b7af789446f19b023d6d5dd5e35e8ce5c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/Geometries.js",
+      "size": 797,
+      "sha256": "e89a1b90600c34f039283f98174d026f4b1f8e10ee1be8405f2fb3e6b0a64a5c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/IcosahedronGeometry.js",
+      "size": 1955,
+      "sha256": "43d6dc2837507722d2a5ab0a6865ddd4c3bb2fdad9ebf90056556a46bd795ef9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/LatheGeometry.js",
+      "size": 5418,
+      "sha256": "1ec5f504eab419bf2f614d4171ffd5bac93be3a6bd75e2f0fa2b52011f73e52e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/OctahedronGeometry.js",
+      "size": 1691,
+      "sha256": "30730533c4f0cfe5def833a454e23a45c26ce0720252fd7a6dd26fa2839c2988"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/PlaneGeometry.js",
+      "size": 3142,
+      "sha256": "1e04283cdf4336000dc4c7244794929eabe583057a5bb3f970467b3338f3db7e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/PolyhedronGeometry.js",
+      "size": 7514,
+      "sha256": "f421a0a8c3912a9184e5fc178983cdf523baef2851a52ee708d98a4beed6ec11"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/RingGeometry.js",
+      "size": 4123,
+      "sha256": "5681dc191f015a69e5f3d5c7038ebd9999c560141f11b27984a4a6aef9bf7602"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/ShapeGeometry.js",
+      "size": 5060,
+      "sha256": "6b18a3984e09c326a6ea1eae6d986b71f4473d549b2cdb09f152222b734ce405"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/SphereGeometry.js",
+      "size": 4551,
+      "sha256": "3a824a3cb7bbc16516b8ed5a40a6815857e5d6a3c9406d445e34175179bf9081"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/TetrahedronGeometry.js",
+      "size": 1649,
+      "sha256": "b006bea749e5fee850678e9a931b881cad501efea997373ff9a115b93b32b182"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/TorusGeometry.js",
+      "size": 4284,
+      "sha256": "d13957eb853c7fcab4656d884cf660333f7dcaf7af6872f79222882357695287"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/TorusKnotGeometry.js",
+      "size": 5767,
+      "sha256": "775c6c72fa98302716d5696b5a240859d9036ff91c5a9efce27454bd1a2733c3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/TubeGeometry.js",
+      "size": 6475,
+      "sha256": "61fdf680c95ae3973f182e6d4579ac9eeb638d0bb88b6971cfc02a7c35c766df"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/geometries/WireframeGeometry.js",
+      "size": 3863,
+      "sha256": "fc1173b9ff5c06880d0a40791e4fa01fdb7c4bb60f0d12b9713fc698a60c9c2f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/ArrowHelper.js",
+      "size": 4457,
+      "sha256": "33f6482b0e63e1f2eee8555be52066a730cc5deafd77841cc7f2a080c06decc8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/AxesHelper.js",
+      "size": 2361,
+      "sha256": "05e5e7b38d147a2db5d1d0230716d0f345a4127b3709dbf8d260ded06ae092c4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/Box3Helper.js",
+      "size": 2009,
+      "sha256": "e97c2b2e89e59c1a818a1c1b0337cb48aebd3cea0799178a50b588b114092e7a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/BoxHelper.js",
+      "size": 3798,
+      "sha256": "491c7e6200c6828bab1bbda06f85e9bb9ef48a7d02f73a21848fc3a055a21b70"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/CameraHelper.js",
+      "size": 10407,
+      "sha256": "727888b7007934cb94dce14212e6fdb7ffc6dc7fb7f3b20fe09adfa6d97fdf5a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/DirectionalLightHelper.js",
+      "size": 3892,
+      "sha256": "dda92e862f8c5b79bafee0ba8662a59d64cfd757c1820d062a43055860988b9b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/GridHelper.js",
+      "size": 2283,
+      "sha256": "c86dc0421c51dd984e97a105fa23d9e3dc62f5ebe4435d8eed736f695e395aa5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/HemisphereLightHelper.js",
+      "size": 3393,
+      "sha256": "315148ba7888e5527a432da8cb21c56a72f470e68f2d7929c68f43ba12869676"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/PlaneHelper.js",
+      "size": 2584,
+      "sha256": "22b5479a3e89767b59be26277bf416902b1bbacb40e788490a6cb6118b6b4a0f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/PointLightHelper.js",
+      "size": 2440,
+      "sha256": "88c901a3f4d682b060a1b0c09d19a29b2bdb4039509bc54c1b3134874f008620"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/PolarGridHelper.js",
+      "size": 3286,
+      "sha256": "6339adcdd45a4d0f98ce177a344e06c51d6b59b506a0c16e0b634e2874feaf89"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/SkeletonHelper.js",
+      "size": 4344,
+      "sha256": "4614650f129f952666deca013eda5a77af7b9875debe32da565ae3233a6ab10e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/helpers/SpotLightHelper.js",
+      "size": 3590,
+      "sha256": "6834ba4b06406efccaea651084dadf64abdd0eab928efd318b493658061e8603"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/AmbientLight.js",
+      "size": 828,
+      "sha256": "38bf70b78fecb527e9bb63073d6123f5748810d0b0f06eb84e5c8f8b0f3e9633"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/DirectionalLight.js",
+      "size": 2859,
+      "sha256": "caf07030608ea597fcc854fbac0d665f006ca9738e4f96df6ae27641992ca5da"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/DirectionalLightShadow.js",
+      "size": 609,
+      "sha256": "f0afb02a77b310d2bc938789c870dbf3c3b3427903f059b194a2c005c6c5c8df"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/HemisphereLight.js",
+      "size": 1515,
+      "sha256": "801fc56baaee3a0c60993cf601ae94298e23aacfb058384e3c1daea48330467c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/Light.js",
+      "size": 1511,
+      "sha256": "161ecf9a2e949029684635b1acba7673732e48e35d5be65396922dc159b74d20"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/LightProbe.js",
+      "size": 1759,
+      "sha256": "2d55e8a204657d5217ea8a531ab8129109387103b585589279ac03639651827c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/LightShadow.js",
+      "size": 10055,
+      "sha256": "c8f93ceb49dc5f5ff51146f92a9f83f4146edf8b82bc875be2e1c4e40556310c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/PointLight.js",
+      "size": 3099,
+      "sha256": "6c5497c77d2700e444c6951eacae88f35c57942e94dd7f5a8233a1321dfcf73f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/PointLightShadow.js",
+      "size": 567,
+      "sha256": "ce69df14975daa360e54e4cabcaaa0bbaca90c1e3a3813a66fdf7ff451545413"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/RectAreaLight.js",
+      "size": 2660,
+      "sha256": "435404e4c90246eec47f9a65d5b5c4b5e872c5180590df3a769fd645868c5076"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/SpotLight.js",
+      "size": 4960,
+      "sha256": "3a9856222eee4d909fa0613006cd58aeeda1e6e5c3b93ecd4e555e363e0d3304"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/SpotLightShadow.js",
+      "size": 1818,
+      "sha256": "930173eb7bdd7ef4da79d6d8443415a883b22a5492f0e0cd0dfef0de51cc1cc7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/webgpu/IESSpotLight.js",
+      "size": 1361,
+      "sha256": "6228caac5f76907963a091f55af25ab2c034b538b2fad4717b2b108c94fb20b7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/lights/webgpu/ProjectorLight.js",
+      "size": 1299,
+      "sha256": "883f4a1ffdfa6b5a8a7897dbe68eda747f770dfca1fb37df2808ebf502ba5540"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/AnimationLoader.js",
+      "size": 2247,
+      "sha256": "7c7c6ec32d8d640c3a75564c9058aaf99050f9ce03e228eb698a09c3df90ebe3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/AudioLoader.js",
+      "size": 2571,
+      "sha256": "39d6504d6e61139f4c5ee895d182619af10f49b5848358a9b260d6a8ff99633f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/BufferGeometryLoader.js",
+      "size": 7512,
+      "sha256": "fb3d0f9b2ba122711406fa7e154cc1fe7b872d016b391665b3386c19c1ad27ea"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/Cache.js",
+      "size": 2377,
+      "sha256": "accbf2f332385d187f86d1253269b069f13895fd866a03ce4e0de8ad427d9fb1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/CompressedTextureLoader.js",
+      "size": 4448,
+      "sha256": "24dd289d6487c0d11745bd2a0181de5c38167d88b49b25dc32cfcb9abaf8ae4e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/CubeTextureLoader.js",
+      "size": 3199,
+      "sha256": "75825cb1fe88c3b0c64e36086a9cc17233dc2f024e7b51142a26e50e5c008a37"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/DataTextureLoader.js",
+      "size": 5585,
+      "sha256": "bc0764d87d2da68db4d54ba5d4d41de48d94611c316f4eb1ae8493628730de06"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/FileLoader.js",
+      "size": 7901,
+      "sha256": "58cf6baa5177eb34461581561cde5f12d5d542601984a0d134dafe365321ccbc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/ImageBitmapLoader.js",
+      "size": 5945,
+      "sha256": "0b427e687ee4fd1b6731ca98cad62ad25bc95e72fa2af73681c5751906e5e92c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/ImageLoader.js",
+      "size": 3648,
+      "sha256": "1ff900a403c9dd1cfa32eddb795fe11007e58b23a5c01ae8374c24cfc28c3a88"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/Loader.js",
+      "size": 6654,
+      "sha256": "3428b077192b344cb5cbc253ddbc93b9c106b986ea8a6c2d435331e11add0161"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/LoaderUtils.js",
+      "size": 1286,
+      "sha256": "c5917991bc2f17edae2034996cac2d960f0288859cf1d173c049064cdac90311"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/LoadingManager.js",
+      "size": 8118,
+      "sha256": "8c80ddd6bf10e3c881c34b7b772df1e98e972dc464f2e8ba92a4986c385214fa"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/MaterialLoader.js",
+      "size": 4599,
+      "sha256": "7434f2764ec8f6dad4201b395757ce3599d50cd7588cf71bba0768ee9038c13c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/nodes/NodeLoader.js",
+      "size": 3930,
+      "sha256": "8df3d5558a5d950540ab74eed71add3c656bfc48741d4dcac61605b8eb62f445"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/nodes/NodeMaterialLoader.js",
+      "size": 2239,
+      "sha256": "4df9dda563a9f01a4f9ba629c99f9d59448578d3f9f52ca9bcd7e99bf6721d1d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/nodes/NodeObjectLoader.js",
+      "size": 3573,
+      "sha256": "ba3087adfbab91eb8d7a0284d354d594c724ce00ff5439dcbd402ce66329a746"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/ObjectLoader.js",
+      "size": 33048,
+      "sha256": "8caef46207cee0b4eb1224b0575ee6e27bc07c6a58e0d8f6134b1643c672053f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/loaders/TextureLoader.js",
+      "size": 2410,
+      "sha256": "dcb288b122419e2d9fc148d493e520c9f86b4e41c4400ff5982cf19dfe7b78a0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/LineBasicMaterial.js",
+      "size": 2583,
+      "sha256": "fbc541d620fa64943ca967e58ac918e4543472890521db09889bcfe8caa1942b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/LineDashedMaterial.js",
+      "size": 1862,
+      "sha256": "e7691aecf918f763b573cdf91b5c05546880e8c0cdad0265ba823412747b06c6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/Material.js",
+      "size": 44330,
+      "sha256": "f9693fb139a7bb39b4416818c5c3e3304fb7b8ff47c23434871c2ec1026caf2d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/Materials.js",
+      "size": 1428,
+      "sha256": "c6593291701abd43f3c247ed307d01d1d7ca0a5d9a11f51378ac90bcdbf9deef"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshBasicMaterial.js",
+      "size": 7241,
+      "sha256": "df36eb0f2463b7e6dae67dbfe9b7f30ea6943cdcc63d1de9eec8c717ab4ea8d1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshDepthMaterial.js",
+      "size": 4352,
+      "sha256": "cf3c40a80f32a18bb8f5374229440d7b10941d99ffb65fe27ba59e5332ed0e9d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshDistanceMaterial.js",
+      "size": 3775,
+      "sha256": "c7fd70d17fded96512cf984a1ed3e4056c78962dcc9732a38ab77b5d8ae29b81"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshLambertMaterial.js",
+      "size": 13242,
+      "sha256": "6ff9415d3af027df3f05c728936d4a9d86053263b4a590a2901a40f32bc94237"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshMatcapMaterial.js",
+      "size": 7564,
+      "sha256": "b8fbab12e6a04383baeffdf53cfd96b31554d800da9f5d8eea4b0fc8087ab61c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshNormalMaterial.js",
+      "size": 4979,
+      "sha256": "c0fc73aa76687695e2e99e83ae9d15ffa3c52b85d167bac303c8c1b676092bfc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshPhongMaterial.js",
+      "size": 13673,
+      "sha256": "60b452ac230e831db63c3acd281d30e0eddd8f2bd678d1f0809c79d50b6170d8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshPhysicalMaterial.js",
+      "size": 18323,
+      "sha256": "bcc28371f30daac8529f37c2e7208cde6ce8014782f55e11da69d89cbc98c885"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshStandardMaterial.js",
+      "size": 14332,
+      "sha256": "4a8bfcf2afdf38c00c013e58bee18d2031b1cb35595a367d33ad0b3691b35b2b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/MeshToonMaterial.js",
+      "size": 9900,
+      "sha256": "b948f4370f1884fe731748895f4dbb5b1ff3c4efaee166b91379f2cd5fe6b3f8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/Line2NodeMaterial.js",
+      "size": 17883,
+      "sha256": "c5955a63cf3f959c5947d3f6220e6338ea9b170a0d5eee8c9577add3e07b5e43"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/LineBasicNodeMaterial.js",
+      "size": 823,
+      "sha256": "a4e42b7314b8eb102463928793bc2f64bba883c02faabffe2c563b90521a3ce2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/LineDashedNodeMaterial.js",
+      "size": 3786,
+      "sha256": "4719f9870ba3597093ac9c4e51b00c8627da2725879c9fc7f548b2acf2da820b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/manager/NodeMaterialObserver.js",
+      "size": 29856,
+      "sha256": "13fbb587ffdffd6d3d5ecf7a236986d7187b98b6b89a83b51b44796113d8f51b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshBasicNodeMaterial.js",
+      "size": 3296,
+      "sha256": "752538cf4043005b558fc22627b6da4a3d9852912dd085fd2631fad3d0f8daa1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshLambertNodeMaterial.js",
+      "size": 2254,
+      "sha256": "7fa3b1c166b82ea9454ba87236ea847473e700215d0e6edf3631f96c7d1a5b99"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshMatcapNodeMaterial.js",
+      "size": 1617,
+      "sha256": "966a3fb7e99929a441985c98b701e58308d01216462b3d0b2eda0324f79f674b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshNormalNodeMaterial.js",
+      "size": 1732,
+      "sha256": "110ae971d8fc671a4460cd30619270ae59fea7780904fe12067f2385d87bca6b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshPhongNodeMaterial.js",
+      "size": 3745,
+      "sha256": "f4ea5189a83cc408f7515732c86133cb90211439719d2586918827525fe94143"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshPhysicalNodeMaterial.js",
+      "size": 18296,
+      "sha256": "503a141a9a5c9331ac176f23fe96576c4ed92b31843d374578e41daf30e2a056"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshSSSNodeMaterial.js",
+      "size": 4969,
+      "sha256": "e395f1c810f8e238cdc9aee3801f784d0734280fa961bf8fa147c58346fe4532"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshStandardNodeMaterial.js",
+      "size": 4641,
+      "sha256": "98030c8814d5344a10f8d890c5be57dec396080d183cc44aa96d094d9671be35"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/MeshToonNodeMaterial.js",
+      "size": 1675,
+      "sha256": "64893a57f3d6966504069cd85fc76a45bea7b211cac602e545190e4780d8f7ae"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/NodeMaterial.js",
+      "size": 35447,
+      "sha256": "32b28e7d3bdff8c6382b5ad506d6c4ecca917dff89b3ce49750d0642f7682cb2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/NodeMaterialInstance.js",
+      "size": 4941,
+      "sha256": "0ed5b3047934bf112cde5f9867f569ddfcc98772f840adbed5b6378c285ed4c4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/NodeMaterials.js",
+      "size": 1623,
+      "sha256": "ebc12d8ef518399906946a0cd37f46a49488630b93b1125b0f4ef7a3c167b071"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/PointsNodeMaterial.js",
+      "size": 4901,
+      "sha256": "ecefa35c519bb5b532398d2030c6929dfe7bf400eecc252d8f53899bf34c7224"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/ShadowNodeMaterial.js",
+      "size": 1361,
+      "sha256": "8f60ea3960c1bb7fd4976c543edbba48d65aaba71bf123fc00df5fbeb66dbeb6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/SpriteNodeMaterial.js",
+      "size": 4485,
+      "sha256": "b039003e6a520872d7c34b3e9b2d3b5e37e73d29481e01368ddcf6eeef2389b4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/nodes/VolumeNodeMaterial.js",
+      "size": 3274,
+      "sha256": "f803ba543231da875868cf271889641fbc867a3fe8fd192b9d8bff1ed8e9d981"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/PointsMaterial.js",
+      "size": 3912,
+      "sha256": "4ca2e9c3eaeef57c6596a8483d2ba62e711efe757f66cc43b725711cfdaab064"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/RawShaderMaterial.js",
+      "size": 1031,
+      "sha256": "b56b8d5d650541460354e86001a8c2737912bd03280ad5ebe92d92c8a6d06bde"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/ShaderMaterial.js",
+      "size": 12657,
+      "sha256": "bc53540a1a0236e57e2bd0d852fc2272210dbfea183e5dac73faa45f67b39309"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/ShadowMaterial.js",
+      "size": 1758,
+      "sha256": "9de4022504a8da0934569c8d125e00d6309892af78d3c485dac0c02e909efc40"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/materials/SpriteMaterial.js",
+      "size": 3349,
+      "sha256": "4b977c1bb6225d9747ae8c35f317ea9d8bb65d7e712294fdd35f82a587f2a05e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Box2.js",
+      "size": 9518,
+      "sha256": "baaf24e705da19647786513503d796103a4f0094467f4544c2df0bcec46e5cd0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Box3.js",
+      "size": 21586,
+      "sha256": "3e8357b1087b649ebbfbbac4b29ca7e53b76e72e7079202ef98613a2e31f85ec"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Color.js",
+      "size": 26209,
+      "sha256": "73bc26a38ed8ef6ccfee8edef2dd4b518d7847a3741bcd26eb0aa47a488de758"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/ColorManagement.js",
+      "size": 5042,
+      "sha256": "3b579a8c4dc7c048567aae6948246b93c317a19b392287606091103a8045f462"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Cylindrical.js",
+      "size": 2601,
+      "sha256": "568f3c61754a0ad13d85c5ac1a7c5aa0d5ffaec5816a976b33ca071d495cd7d4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Euler.js",
+      "size": 9585,
+      "sha256": "1ef0d4bd26e43c263223bbfef06263d2b44b18e1821072e06064d08680660f27"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Frustum.js",
+      "size": 8360,
+      "sha256": "5793648712fb6602d9ab19adfdc9594d80af5c768b2e50cb0b064930138257ac"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/FrustumArray.js",
+      "size": 5665,
+      "sha256": "3f0b158b44ce19e5b0f5ba4b800de4799030b314aebbb4e93b3791d8ce53e3ae"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Interpolant.js",
+      "size": 6228,
+      "sha256": "668876098f0f4bdd56148eff8c3f42cc35e4e5d9dffab26c12d8479e4093e0d4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/interpolants/BezierInterpolant.js",
+      "size": 3015,
+      "sha256": "1735ac27171c34cda1e033a31b66eac73db35ec299c913cc6d031f0c5b1115de"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/interpolants/CubicInterpolant.js",
+      "size": 3330,
+      "sha256": "9e4b610d7045e6e75efe3741802bec2ccddfce6c419b4106fecd0e0ff0d4b804"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/interpolants/DiscreteInterpolant.js",
+      "size": 846,
+      "sha256": "38a15e2b2bc2a460fb33f034cdaba0acef0e9429658fb97a6050f2c6a574c290"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/interpolants/LinearInterpolant.js",
+      "size": 1109,
+      "sha256": "e3a87969017c7796a297cb5fd2eba825a5f74fa5d240491bcf402549f6f9a111"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/interpolants/QuaternionLinearInterpolant.js",
+      "size": 1153,
+      "sha256": "625705137af401251759c50f8adca02c66c36fd5f21db4f88dba80df91b8e428"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Line3.js",
+      "size": 7928,
+      "sha256": "ee8302832d1552a3df344422a023e30fddc4a05b5beb98083f7f5e4e80b51874"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/MathUtils.js",
+      "size": 22592,
+      "sha256": "6be813293105cfcd00031d4b89806aaff0a4c844d14ae7b9b928944d2d4d63bf"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Matrix2.js",
+      "size": 2959,
+      "sha256": "ae3d9ec356a60504b96ccc20b27762d1401696a502c5aea55155aaee5db0d895"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Matrix3.js",
+      "size": 14248,
+      "sha256": "941e88c273eda1aa6c7c4e5837b62a65c1e9404a2f7d1bb08195c4b918fafa35"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Matrix4.js",
+      "size": 34076,
+      "sha256": "895326cfefdfc4e5a48ed3b56b30da3bec8f080be44cbd2a1fa97f13fcbf8380"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Plane.js",
+      "size": 10093,
+      "sha256": "b846007590ab3738b88e8117a0b16da16088dc1227e4368a11f25a19935a2141"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Quaternion.js",
+      "size": 20496,
+      "sha256": "6c18e09a14f2d2fa7813e23bb257b3a9df542c5f7ad605f79ab8a99fa3bd8497"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Ray.js",
+      "size": 17598,
+      "sha256": "d0589d022b101700ba453f854eae6c82acc17af4e6bd0ab9c1f51b5d70f06b92"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Sphere.js",
+      "size": 9057,
+      "sha256": "b0437ba0912b27106d23b8aa7657993dff5214cdbc6dd40a0c070dd21388ffad"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Spherical.js",
+      "size": 3232,
+      "sha256": "6b2cf1395023724964ec82cfdeb2a9929bc04f6d6650bc891780bd339308b6c3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/SphericalHarmonics3.js",
+      "size": 7936,
+      "sha256": "4955d6b73d1deb6f64fb6b3001f81f133fc31db7ba3acc69cbb15d25e089bcb0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Triangle.js",
+      "size": 15606,
+      "sha256": "c2303de584ceb9b594f691710bd3f22e66bb124e633159d8274733bd6a7c78fc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Vector2.js",
+      "size": 18299,
+      "sha256": "de315b89dceb9a9988f356ac1f63e0fa385d11ed3abf615fc5f1b1943b4b556d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Vector3.js",
+      "size": 28286,
+      "sha256": "93b692a2f82c7d8cb32afa8c9ecee8ab37b3436718708fad100797bdfcba1ca7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/math/Vector4.js",
+      "size": 22790,
+      "sha256": "3c2bf9e575112617bbd1c6235d85cb85a90c23d390337d490e75c2ef01b82cbd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/AccessorsUtils.js",
+      "size": 1728,
+      "sha256": "cfe508260ef8b4d9c4ec340618e7c721ddddb1724efb4b52f2055aab89205963"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Arrays.js",
+      "size": 1891,
+      "sha256": "8839a9ec4b103c9deb731cbfe058f5cfc957b62f865e3cf484b3f7468ef7d026"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Batch.js",
+      "size": 7336,
+      "sha256": "441f3d20837181b70ce63c56f043fe8fb7b5bb685634e4da360319d0bdcab315"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Bitangent.js",
+      "size": 2762,
+      "sha256": "2bf94a7c2c776426a4cffc4d842ef218b0f9c1ed646987ac2cc4177d47e49e10"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/BufferAttributeNode.js",
+      "size": 12365,
+      "sha256": "22eddabbc730f8799567b6b6ea3f9b2b5c564e11274aed14f9e0a7776b1514a5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/BufferNode.js",
+      "size": 2829,
+      "sha256": "7359672fdb68eb23b532ccecfe51cec056b04423bbe17ad4f8a0995a12968693"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/BuiltinNode.js",
+      "size": 1279,
+      "sha256": "c670cad30e7628e227a4e4a3908c74b442dc3e664349130c658c3ac023bce569"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Camera.js",
+      "size": 10944,
+      "sha256": "53042b55c99aa61ec046099ade8fccfb76a9bd3aa3af29d082b94254b5c08642"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/ClippingNode.js",
+      "size": 6852,
+      "sha256": "dd7e55be6293fd80f90ca84b4597ee1006c313bb70d311985e16b526799ab532"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/CubeTextureNode.js",
+      "size": 4988,
+      "sha256": "3394fae10a91187c0cdcf2b3b55fc44a4f66fbc6cabd90bb8fd26b93efa6e4a5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Instance.js",
+      "size": 10661,
+      "sha256": "937f68bd6e0abb36654ad37cf828ed8fa5b805f763bc77966d92fb24d12ae5fe"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Lights.js",
+      "size": 4462,
+      "sha256": "d38663e6c513bdc34354c75a13af8c7edada445caa667d212ebf776750c69141"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/LODTransition.js",
+      "size": 2414,
+      "sha256": "bc603f3213f1515707f29d64aedee9d9bcbfca62ed79394ab80be16535264d16"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/MaterialNode.js",
+      "size": 22865,
+      "sha256": "a10027abe67bf163a2a7e12552dc7c7d859f5f90b2ea0bdd81e946bedbb3bd8e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/MaterialProperties.js",
+      "size": 1919,
+      "sha256": "d794149478aabeb95a9e486ac539e9783e4caf05e6eb20e1c2ed62da9a80139f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/MaterialReferenceNode.js",
+      "size": 2424,
+      "sha256": "c9ea1771ddc8db6b20b95158f3dc2be8250946a9264ae956dc1b304b313848b4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/ModelNode.js",
+      "size": 6744,
+      "sha256": "9649c53e9675577904cd9241b54f0c9acf673da5ce0c5e56eae6b0730f47daad"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/ModelViewProjectionNode.js",
+      "size": 407,
+      "sha256": "1a9e38bee43217a393ff32916cb7e7ed8b8281855d9fb9abfce5b2da58bd1f7b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Morph.js",
+      "size": 14180,
+      "sha256": "da36f69891c407f3b75fa64b538cea11701c7b24c3fd1cb62c8e99d9760869a8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Normal.js",
+      "size": 5629,
+      "sha256": "cff2d14c789ef397875d35bf43f3902edf80687584aecf8f2709ce4ddfad945e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Object3DNode.js",
+      "size": 7027,
+      "sha256": "9efb289e6e502430e08dc464a7ae3ba3f91ffe77c144723cc515235c98f68279"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/PointUVNode.js",
+      "size": 1025,
+      "sha256": "4ee8d799e3d2aeceff5288cd81dfeafba4d7b8055bfbb7711bc6852a4779cbe4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Position.js",
+      "size": 3851,
+      "sha256": "da90ee42eff80ed9fca4b6c9372c232977a8caa47f2d40329a22ee7fac75f01e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/ReferenceAttributeNode.js",
+      "size": 7634,
+      "sha256": "0454e395b7fd70887f754153884b59a6546a25d0d7044b7135f57111a898ce15"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/ReferenceBaseNode.js",
+      "size": 6332,
+      "sha256": "3cdae388e58fa9f340e43958c26a996ee6d3131b84383bd64652aa3988539e39"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/ReferenceNode.js",
+      "size": 7761,
+      "sha256": "e1292466f71b61a74888c2cbb14088b87d29a9a4bf0029999c08267c6f1d927e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/ReflectVector.js",
+      "size": 1046,
+      "sha256": "ff142b4d222a0710767970671162eeb94076ebeb838ce2c8c5bc5b8051d26940"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/RendererReferenceNode.js",
+      "size": 2371,
+      "sha256": "72ea922a0620ad861f83d52a79296c004b88ed6afb04f3059c24886d9b0b00f8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/SceneProperties.js",
+      "size": 1416,
+      "sha256": "21fb31d29242b89bc28ff8ab72e48b4317f6a9a46dfafb720caf2b1787925cff"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Skinning.js",
+      "size": 12053,
+      "sha256": "3f4868b5b54630737be4b664d4d2f0fa161a31c52e9f91a5aff291d6943efb0d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/StorageBufferNode.js",
+      "size": 7450,
+      "sha256": "a4a912e26cbbd2d56c0995950e95193653da432273240a1434ae2c886fb39780"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/StorageStructNode.js",
+      "size": 1566,
+      "sha256": "f03b1acc7a8188ac9401149f899d7f2871d5553b411625c06ae337ebcd761bff"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/StorageTexture3DNode.js",
+      "size": 2331,
+      "sha256": "affe87dac7ca0d2dc2969445244aa4d9abf0d6f79148760cd539e16a3dc1ab2a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/StorageTextureNode.js",
+      "size": 8382,
+      "sha256": "0046debe236627cc184804fd0799eaa1df110c7ff2052ed9747388af7ca47b40"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Tangent.js",
+      "size": 1665,
+      "sha256": "6c2029447553a114a9d09c96cf13133fe0a970de147c2e4a392dc692b6c971e5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/TangentUtils.js",
+      "size": 1365,
+      "sha256": "b0ae2d345cd1e2accf4fc691620383d1cd69480f8df06fb1505a628ebc4d7c04"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/Texture3DNode.js",
+      "size": 4979,
+      "sha256": "2e7580aaf1907841f39a125c5cb86d517507af6e75d067ec3b97c5212e5a08b5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/TextureBicubic.js",
+      "size": 3313,
+      "sha256": "7adc1ec72bbb814463945e3a951aa3553ed16729f2d6b2269a54b5992471ddc3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/TextureNode.js",
+      "size": 29397,
+      "sha256": "abba93ed284130ae6c851cf37d31583c3d63a732abcf86d08d60f4d6f5ee5891"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/TextureSizeNode.js",
+      "size": 1937,
+      "sha256": "e5492bc94cf1ad9e1556409f3afba7bdedcc8d0724e7bea53505a2ad090d0fe3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/UniformArrayNode.js",
+      "size": 6969,
+      "sha256": "07c54f85866a859e36d25d7b37c9e980583523a2b7ed5a10d7ebec28553d4d3d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/UserDataNode.js",
+      "size": 2330,
+      "sha256": "bf06956df06b127de3410ced8373ea7a3c31e8d6b5d8a16f9b34fcf92c5e474e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/UV.js",
+      "size": 351,
+      "sha256": "ab66afd6261df9ef1a6c5ff64ab3a2381c421f3733ec372b91fb1cf5445745cc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/VelocityNode.js",
+      "size": 6209,
+      "sha256": "575ea601168ae468f8d493887a96e252ba7d98b77afc1163efc8ebd177b814df"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/accessors/VertexColorNode.js",
+      "size": 1995,
+      "sha256": "72ce43241b32f582dc61b05f58a457125ae6f95be56604b067c7c108927ece6e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/code/CodeNode.js",
+      "size": 3473,
+      "sha256": "82f2cd7d7f1463b59e5601c14afa2f3e13d67108d95ace06f6da50b1436b91a7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/code/ExpressionNode.js",
+      "size": 1369,
+      "sha256": "1f0476ddc06368de9986d33a796737616a5934d89ee3d332469d2ffb1e4efa00"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/code/FunctionCallNode.js",
+      "size": 5600,
+      "sha256": "7d452962380532ec04a61fbaadcb2274b8e79ec6420d950ce10ffde77693de16"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/code/FunctionNode.js",
+      "size": 4787,
+      "sha256": "ba089f209f1fe01972e57d792649816b7695274040d23ae7742d6251dee74632"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/ArrayNode.js",
+      "size": 3411,
+      "sha256": "e70ba879dbb3121b27c2c1923e0342a6622fce8ae34c24ebce9e77f7dff0ffd2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/AssignNode.js",
+      "size": 5421,
+      "sha256": "5b21de89b0beb7892a4b5bd7072208345388feeef74743dd2fc45e45a706ef0d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/AttributeNode.js",
+      "size": 4603,
+      "sha256": "0baeaf0a51cc6efc1fcbf1f089f53a1d877284d838ebea866418a4e89a4f4b86"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/BypassNode.js",
+      "size": 1732,
+      "sha256": "1bbd7518bd56bab0025df9e8337ef83bcce505523c04a57214c600b32372af4c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/constants.js",
+      "size": 2074,
+      "sha256": "d997f7caa7fe5b1d0f0bf69f8b84695675d2379ff02a590cde558e6660c95bf4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/ConstNode.js",
+      "size": 1974,
+      "sha256": "cb7960ee62ed3b8e86609b0952b1fdac166d32b29cb1c420a4f56a1b127aa9c5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/ContextNode.js",
+      "size": 8036,
+      "sha256": "89cf860d34c4c26198fbfa8b2f15f4bb79b0b6f1992da1d4a6acb397370036ce"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/DeferredNode.js",
+      "size": 3197,
+      "sha256": "91303aaf198708de3186cbe99dd35f6c873db6fde0965fb5305b07420ba1251f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/IndexNode.js",
+      "size": 6811,
+      "sha256": "9c7c3fdc0f7264314a778321cefe5fb4269944262094142e8fe8b2956bbb0e52"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/InputNode.js",
+      "size": 3123,
+      "sha256": "f34adc248447ccc2c480cd775153e98f188c0526949079ff4b32878e78c7e096"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/InspectorNode.js",
+      "size": 2612,
+      "sha256": "f20dff01c04bf4025b4b754beac59ff573b6732127768c0a1190410515708e86"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/IsolateNode.js",
+      "size": 2813,
+      "sha256": "247b49e05093e0d180b13665f9e0a6a6351de23edcf75d974822e77fa9a71fb2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/LightingModel.js",
+      "size": 2799,
+      "sha256": "d34f7e4844713a397e9131149dc6678a84f6367339e14ec427d3456c49445aaf"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/MRTNode.js",
+      "size": 4772,
+      "sha256": "8c7e9fda907a4deadfd36cb922457327b6e584a1990db05af3c4d79d2b595d58"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/Node.js",
+      "size": 37006,
+      "sha256": "74d3fbb65afae9d1fbaaae5a52bdb0d38a603b46775605078cf3cf56e00339a4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeAttribute.js",
+      "size": 1109,
+      "sha256": "9b9520c1fd1cc9d684397bf7cb8f1937a868cb7ee0e9610f9522138ffe312cdb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeBuilder.js",
+      "size": 103222,
+      "sha256": "ac87202319a719320f281375c1684551beef331eeab69e12cf8b17acd34d0b50"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeCache.js",
+      "size": 1203,
+      "sha256": "ea5bc07f1cfe6e7f523af43f0893c4d3752a88b38ab6c4662465274b93d4fbca"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeCode.js",
+      "size": 925,
+      "sha256": "a7589a497a1d80285e53ecef09f19a6cd5534d3edfc47934832294cf02890975"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeError.js",
+      "size": 439,
+      "sha256": "0f82d62ac73ed462c035692898c3f3a295cfc1a502587d89a4786440c34542aa"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeFrame.js",
+      "size": 6698,
+      "sha256": "159a69e602d6fbf49b3f12a344ee5a2313d0917fa735bb978e1a1912170c7e79"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeFunction.js",
+      "size": 1479,
+      "sha256": "d9e8d0fc46a46dac92b8219cd345c98bf7dfa4c50566e8a51ad82a0c6eeb7d7f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeFunctionInput.js",
+      "size": 1307,
+      "sha256": "8ba3091a5af1448261df36d2f8446fc1bb1e0adf712ed79f40bc0f2974ec02f8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeParser.js",
+      "size": 478,
+      "sha256": "889c9cf29aeb85fd7cfc038c5e7c49042a39eb27da05e2b7fcc2da6214671e51"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeUniform.js",
+      "size": 1417,
+      "sha256": "22c3d82fd88140351f076c415b8a2c0c42e1d7855f8c5aeb222c7990f1ebbcc3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeUtils.js",
+      "size": 11940,
+      "sha256": "77be4598d1dbcc651cd6ce7f01e614cee4e6640a661375fd6266e31b7828eb7d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeVar.js",
+      "size": 1777,
+      "sha256": "d5e6aa0a0b4871cfe091b4e78d0873a950919370ceb9a0fb43c2a99da956de9c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/NodeVarying.js",
+      "size": 1570,
+      "sha256": "2ecea30617b8d9f2079bd88144cdb57ee31b4f7279b3721cb34cf5fc646c0eaf"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/OutputStructNode.js",
+      "size": 2131,
+      "sha256": "0fa636628ac8a9f485b9efdc0e4c9237bd82794dacb733d91c84bf54c3c6ffb3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/OverrideContextNode.js",
+      "size": 4797,
+      "sha256": "bdbef8cfd465a7561640aad259f2f7c1bf01d4af90ba86dbe269b6304e5e75cc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/ParameterNode.js",
+      "size": 1908,
+      "sha256": "b7d481da390033ae65dc66f24b80e538d71d945421da29b2ef9b2d343ea3c7a1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/PropertyNode.js",
+      "size": 11035,
+      "sha256": "565ab26b897872fc6728e3c9e2c632b38b7de7a53bdd8442abc05a5f4696ac51"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/StackNode.js",
+      "size": 17228,
+      "sha256": "908fc23596bda0c4a62a19091d019a8201ea01cb4e7bfc6b31c68a3c0533965d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/StackTrace.js",
+      "size": 3162,
+      "sha256": "22f647cde3beb2a9a696e2f14d8b019079ef1e373bce3a54b6d7ea54851d284a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/StructNode.js",
+      "size": 2871,
+      "sha256": "b49bc6446c2e743f0033faaed0a03aa79796eca08aa9570d46c01bda06111969"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/StructType.js",
+      "size": 157,
+      "sha256": "2127533ec08221d3bfdc5662d070ca8f3c9731c46d1a8c7f6742699ef97cd184"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/StructTypeNode.js",
+      "size": 3780,
+      "sha256": "5fb4d86874e7cf21016cd91cb074aa85364424f6773d02cb454adbf76c0ac90f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/SubBuildNode.js",
+      "size": 1798,
+      "sha256": "61cad023fb3803d927688e77e01b3a0824d18f1e173ceae833f73e3ef29c55cf"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/TempNode.js",
+      "size": 1222,
+      "sha256": "20d8ed13fa0bb1033eace109630925a59165cb5e0fe857c680ce8a4bc6392b8d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/UniformGroupNode.js",
+      "size": 4462,
+      "sha256": "79724a7e5dfd0ec80ec76ab03869dabe8769708594cfc3929a4453ec2016780f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/UniformNode.js",
+      "size": 5479,
+      "sha256": "10016832721f2676dce461074150f425488666c2c67507e671f2970299823254"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/VarNode.js",
+      "size": 7219,
+      "sha256": "1fd00379c75582c12994e71084d2d10fb8b6d47ef3a5df502a1a336d83fde729"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/core/VaryingNode.js",
+      "size": 6553,
+      "sha256": "46df3ab3e82591fb42b6ccf7bbd46e23ed6589e2512c3b23e34b01ec4f10a1a2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/BlendModes.js",
+      "size": 3763,
+      "sha256": "ed7216151963dbf43f8908a7551c7b68c29ec3eb9ae9419dbd2970bb818a619b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/BumpMapNode.js",
+      "size": 3657,
+      "sha256": "24c5c22dae06ee80261cfcc3abdade262b4ecb56cb807e3f76902fdb19c16e8f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ColorAdjustment.js",
+      "size": 7265,
+      "sha256": "95650d097e972117ece8ed7f2277ad45bb52f5cfd4c27da8efcc2934e9e9f2d4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ColorSpaceFunctions.js",
+      "size": 1120,
+      "sha256": "0d7eb9847a99f9637ac1db765b7a98dcfcf7b4a142eea474192e8f90260e3d65"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ColorSpaceNode.js",
+      "size": 4359,
+      "sha256": "a7db55c7f374124e35ac3babab5bdcb814e37f1ebee600dc62fa55b33c9c07b4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/DitherFunctions.js",
+      "size": 953,
+      "sha256": "3cbb375f16a8671f30d23ffdabf2a21d235eac0f3f4f0a9cc39da92025603a88"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/FrontFacingNode.js",
+      "size": 3097,
+      "sha256": "9f8d3dec08c85832b66c1d72c37ba6731112d963d369c3dff4f4592243ff6ac7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/NormalMapNode.js",
+      "size": 3544,
+      "sha256": "6fa94712a906befc4fc180e94762d9384c35a7de0bed0a43fa11a47e79be4933"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/PassNode.js",
+      "size": 27742,
+      "sha256": "d2e2b76e54d69671846ce221cb4ca014abae3aa4e962692261445b027183c699"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/PremultiplyAlphaFunctions.js",
+      "size": 1486,
+      "sha256": "0a211eb51d57c10a37c7fec5247230fa98e6386cfcadefac7c36fad6dfe4d348"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/RenderOutputNode.js",
+      "size": 5042,
+      "sha256": "d803f7183830352cf5da54267e367d8314b8bd0ba96b89689a041be7998ba01c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ScreenNode.js",
+      "size": 2876,
+      "sha256": "73ab39dc4aeb51bfc8caa5116d60c0198b5ab7f61c7b012187d230479392b879"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ToneMappingFunctions.js",
+      "size": 6881,
+      "sha256": "9d8f565f85a5bd3ff61e90b10d0afb2b271476f950f31be79aa74be7d0c1beb5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ToneMappingNode.js",
+      "size": 3291,
+      "sha256": "40f4ec9618b8df9b036a4d20699b145010b0c0d7ca487ec594f1318f239f4cb4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ToonOutlinePassNode.js",
+      "size": 6915,
+      "sha256": "5498aee2b77121a319e0ea1598b903fede3b7e8ff0e169890cfef2cfb0b7e795"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ViewportDepthNode.js",
+      "size": 12559,
+      "sha256": "4b8ccdba9ea1c4ec6d21b5bfef897e8d7ee90eb88682f585c9a27f1300ee60b1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ViewportDepthTextureNode.js",
+      "size": 1685,
+      "sha256": "dbb9be047c22a3178d6cbaf1338f8252b2864c422a13ad529c889c0a2ff7b3cd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ViewportSharedTextureNode.js",
+      "size": 1751,
+      "sha256": "76f472b139ac76c555ad565a20e1ea92c581acaa3f8e70ad0c3258f5cbfe50da"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/display/ViewportTextureNode.js",
+      "size": 7926,
+      "sha256": "8613f4ffbcf029e21f6b8b0fe3eb9e572b296dc130bf25c8108424b9414224b5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/fog/Fog.js",
+      "size": 2612,
+      "sha256": "9b89b4fadef1559e8187d1bc97546744fb81ff3aeb4b49015f8f312f8c4b7b15"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BasicLightingModel.js",
+      "size": 2609,
+      "sha256": "b26747c9c3d697b270d5211701e4585fa85a10432cae6cf6b28c2733e357776c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/BRDF_EON.js",
+      "size": 2995,
+      "sha256": "7e9cd890ce540c8a32d61a55705d706da2ff261971562c9d1ef374d7370eaf6a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/BRDF_GGX.js",
+      "size": 2141,
+      "sha256": "16d4eea293d9336a347f52a6fae567dcd028c6008a31a7e7e646f551062826b9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/BRDF_Lambert.js",
+      "size": 215,
+      "sha256": "3124e5b22f8a186a1c3a494c2a3db1c30dd8c9c08cfaa5190c2508e50fecb4b8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/BRDF_Sheen.js",
+      "size": 1695,
+      "sha256": "07a9d0cbb0f379fc64a85fc98fc2b1a3be5dde85ba8ec5df7440d39feb847310"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/D_GGX.js",
+      "size": 585,
+      "sha256": "5cd517ccd89d69f7956c556c2cd3a22050f3667ffca1e09cff51fec5e093047f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/D_GGX_Anisotropic.js",
+      "size": 684,
+      "sha256": "4b63f3f1289edb608dfa589284956642e31f68f57ccbdca5ad4c58ff85c5fc1d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/DFGLUT.js",
+      "size": 5191,
+      "sha256": "0114f253bb882af9dc54d09c22250434c0340f0551679cdfdf35d29ef4c23125"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/EnvironmentBRDF.js",
+      "size": 1082,
+      "sha256": "302fbfadf54362ed8dd4001ec1df315f8c0a645a21e21c9f3f84ec2e5cb60983"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/F_Schlick.js",
+      "size": 547,
+      "sha256": "c57e15368eb20c68b852eaad9ca13125c3c7bf748f248a81622d39832cf7f86c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/LTC.js",
+      "size": 4823,
+      "sha256": "73d680768e5913463e4bbd1b87736af722349413827f920184333e166e91e922"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/Schlick_to_F0.js",
+      "size": 389,
+      "sha256": "63cd03bf33cd6136ddbfa3ca22babaa7a1b804c4fcb73710c45b7c594215867d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/V_GGX_SmithCorrelated.js",
+      "size": 754,
+      "sha256": "38140b3123770f1d3b1df11f5e9b6e0340135e08a1816e24118b98a8ccb977dd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/BSDF/V_GGX_SmithCorrelated_Anisotropic.js",
+      "size": 841,
+      "sha256": "56915e64a65324933af52e54cc5fb2ce77850e1bb6b166fd03450cd8219cd9eb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/material/applyIndirectCoverage.js",
+      "size": 1361,
+      "sha256": "095dc9d47a943668d4721d4c4296ad7064c1f1292b8364619fb0021549a83173"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/material/getAlphaHashThreshold.js",
+      "size": 2279,
+      "sha256": "5048f16fb6599815ac91027b2161a5de72fca215e5472eee25f8656bbc1becef"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/material/getGeometryRoughness.js",
+      "size": 486,
+      "sha256": "919509b09ac4fbfe1bdba075c165455f4ded8c5692cb3c8236406184e7bafdfc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/material/getParallaxCorrectNormal.js",
+      "size": 1592,
+      "sha256": "cd76c33f6b0808c00f6106f869bf790f36581e519f29f4df41c1ac496d93c001"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/material/getRoughness.js",
+      "size": 697,
+      "sha256": "697fd5ce93fa5a0dd2461b3ed7b9c3e664604be74751404f02dbdb079a67fbc6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/material/getShIrradianceAt.js",
+      "size": 1116,
+      "sha256": "29f464cb74c3d9270ee733dce15f4d2153ce11f1de49b75a375c1d5e4e303a3d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/PhongLightingModel.js",
+      "size": 3047,
+      "sha256": "8716128550fd66d83822c510e03dfbefacd8c7ca514d0ab4cb4c5a61e74143bc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/PhysicalLightingModel.js",
+      "size": 32383,
+      "sha256": "73b5edefb11cd86287118f32c48c28d153e3256be78ae56bf4d6b98bc8061b7c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/ShadowMaskModel.js",
+      "size": 1122,
+      "sha256": "d8bf62b46f664ca6790ab46951bceed5fbd12c3d6d3c81dcd5efefd7322f3e15"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/ToonLightingModel.js",
+      "size": 2409,
+      "sha256": "ad7ac75e389a8dfe50d3e372c72ddbe04ec4814d4641260f6c935245c5bdd6da"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/functions/VolumetricLightingModel.js",
+      "size": 9527,
+      "sha256": "9bade01e5c9052a9041950785255f81d13e20f2df5ec1180dc49ca58d807e925"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/geometry/RangeNode.js",
+      "size": 5246,
+      "sha256": "adb3cb783fafcbd45a3ae0afefb6ce703aea341fa5642541d1d39c5072c4efb0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/gpgpu/AtomicFunctionNode.js",
+      "size": 9810,
+      "sha256": "fbe0acd419ac15a169e70de1c3a7171ec8e24e8f2a7c6397a9e89328d9c10774"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/gpgpu/BarrierNode.js",
+      "size": 2417,
+      "sha256": "b4ad8d4333b9d0e56c5232065a15b57df9c29fc6c030e794ad2db3926d71f2e2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/gpgpu/ComputeBuiltinNode.js",
+      "size": 5198,
+      "sha256": "d24593c2971bd51f5ada6b2359323fe592019bd173d7b0545d172bcb3e8be46b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/gpgpu/ComputeNode.js",
+      "size": 7190,
+      "sha256": "aae4a52edd5310d0628d913a11f2963168c16b0522c747974430ba4ff48f766f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/gpgpu/SubgroupFunctionNode.js",
+      "size": 16616,
+      "sha256": "4c4479e4d55e7d03a24e03b37cd999b23651f48254c0a33349fefcb0dd462442"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/gpgpu/WorkgroupInfoNode.js",
+      "size": 4440,
+      "sha256": "0edcc665cbffbc5d6552520f5144221206e7991b16c4d6a33fbc71a4ff590d39"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/AmbientLightNode.js",
+      "size": 780,
+      "sha256": "ebfb699538ddd9080b2f7c899e613c14318817d122d15cd18adb567201f426fe"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/AnalyticLightNode.js",
+      "size": 6584,
+      "sha256": "11551726e0d11583d051afdfddd8eddd61f22f117ca62af022810436a2727c4c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/AONode.js",
+      "size": 766,
+      "sha256": "2f1b87fef3534de6636bcd66f2891f64b74f743af0a6166fe9c7bc00898f17ee"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/BasicEnvironmentNode.js",
+      "size": 1268,
+      "sha256": "def38819330921dc74473573acabed2a9d587cc33a61de852af0f38b818fedd3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/BasicLightMapNode.js",
+      "size": 996,
+      "sha256": "d02851e726944dd79614f4fe40f22f83003d0fe3e89bb571222a10de36741e56"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/DirectionalLightNode.js",
+      "size": 727,
+      "sha256": "4fe5d229aab041874c9386a8403e9ca0aff573d25659855fb1f50a975a8bfa72"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/EnvironmentNode.js",
+      "size": 6062,
+      "sha256": "bd7dad235dab52af1ea755d2ff319a5443c21f6c1ba5d0f781563c88b75313e8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/HemisphereLightNode.js",
+      "size": 3002,
+      "sha256": "f44779caa4dd02d9308f0e81e88b12debd9b9c037dbd57dec64418ead1cee6c3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/IESSpotLightNode.js",
+      "size": 2712,
+      "sha256": "af4136890aa36d0fa2505cf6378f95b59f512a5f7d85429c7a317e6c190aff33"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/IrradianceNode.js",
+      "size": 733,
+      "sha256": "dc9d0d55c1794905a44a05c6276ea4b94dbd0013877a7bceb240160f3ce0fc2e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/LightingContextNode.js",
+      "size": 2974,
+      "sha256": "46d07ec096710566eaa30f3471669d1802c72694fb655c049cef37aa8ca38904"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/LightingNode.js",
+      "size": 507,
+      "sha256": "3aedff1aa32597f160062bb00361ef22591018faa346ecad9af99188bf4dae31"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/LightProbeNode.js",
+      "size": 692,
+      "sha256": "dffb2a836b51820ef33400597bddac7acc8eecf278c3fd18ad977bc374e4e7cf"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/LightsNode.js",
+      "size": 10750,
+      "sha256": "48aa7bf9bb19e4261a3d57e9c5b9f33cd05b67a81612a70342050700afd24760"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/LightUtils.js",
+      "size": 1201,
+      "sha256": "a460824bab6797632a50613a9140839dc825f46cf7f0cc350e218f068bd63977"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/PointLightNode.js",
+      "size": 2104,
+      "sha256": "6d27bd3fc21b09d756e18e3e4c38d16be9a432b0367033b62e970ac2f94f8ed8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/PointShadowNode.js",
+      "size": 13790,
+      "sha256": "72d0177bcb4727e8f41407cdc480cfb527c2d8cccc95d10f6d2b960ace7710be"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/ProjectorLightNode.js",
+      "size": 2255,
+      "sha256": "ddd83fda742e79c09d2d318482f0659aed0285ed24e68e30858f05ae4c2b3fac"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/RectAreaLightNode.js",
+      "size": 2981,
+      "sha256": "3a7c2cb5e8ece53a9f0501cac757e079b4389059736c8656b627a6bba640cbe0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/ShadowBaseNode.js",
+      "size": 9235,
+      "sha256": "d8a9d65616e1b5398e9980f0bbe4acd432001e7fb259b86a1ced5b604038cbc4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/ShadowFilterNode.js",
+      "size": 5150,
+      "sha256": "ec38292304e63499b4804382d383b462a8f846c3d67ce2be9b0112d941d1a4cb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/ShadowNode.js",
+      "size": 24096,
+      "sha256": "4dc929cc72c4986b2f1ca4f786808321e7dc82855d38ad529f4c1a264218f498"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/lighting/SpotLightNode.js",
+      "size": 4026,
+      "sha256": "282a7c46b7167e20347fd74d6413e5b75f9e179f68a85f77acff96751b6a3589"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/materialx/DISCLAIMER.md",
+      "size": 10562,
+      "sha256": "43d08307cf19b672b0ed681452d20fda51851ed93e3ea1aedb8c9a2d43180c7d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/materialx/MaterialXColor.js",
+      "size": 2376,
+      "sha256": "433e021c8389a3bbfeb0f90e45d44014d0d88745f937487619b1204d6ecb0cfb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/materialx/MaterialXColorTransform.js",
+      "size": 623,
+      "sha256": "a12133edb5a769f19139d2627d33c006487d08fda8d49a7a204b1f97a2892852"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/materialx/MaterialXCore.js",
+      "size": 1191,
+      "sha256": "1b04787c51663e9145ce159740c0c812909cf94ad534cc66b63be7dea6950051"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/materialx/MaterialXNodes.js",
+      "size": 10608,
+      "sha256": "475f9ffbf88e75e8758f619968a975a56d77cec65e6f35ff253261d75e4ae84a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/materialx/MaterialXNoise.js",
+      "size": 47226,
+      "sha256": "753203ea52d8584cce64ed06ba45d8d6371f9ce8b18124c26f412ad72ea36523"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/BitcastNode.js",
+      "size": 3775,
+      "sha256": "b5c3de091677c027f77f73c2b1a6e17ffb654fac7c11c7b0164b2b33070b468f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/BitcountNode.js",
+      "size": 8831,
+      "sha256": "cb81fc8fd6b98ef8a9b78d8b3ef85528cd9d7f16215fba79bba8457d3f7042bb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/ConditionalNode.js",
+      "size": 9122,
+      "sha256": "00c1735a49eceebcdf7d21247deced1b163a87cdb82fb5c55b914be5f7bd4235"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/Hash.js",
+      "size": 788,
+      "sha256": "5aad9f98dd7fa53bd9edd80ea77b865832000b8d9cc7373a6b17a4feefbad512"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/MathNode.js",
+      "size": 33377,
+      "sha256": "a10faeb8c63dde406e2454c6ea24382240c42eac3c0b3586cf661afe61ddfff9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/MathUtils.js",
+      "size": 3824,
+      "sha256": "95211fffc02b17fba1114ddf275e32504a087ba2691059cfe871ea6bef4ac3bc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/OperatorNode.js",
+      "size": 17369,
+      "sha256": "8ccb5920e688744e9f90f698a7773d8c9af34c04114fecb74d85746f5e6a84e5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/Packed4x8IntegerNode.js",
+      "size": 9676,
+      "sha256": "9756bacc810d09888a01797dd3af357a82bc0f5edbdc0385d03c8cc299ad02dc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/PackFloatNode.js",
+      "size": 3313,
+      "sha256": "8f574e5b3ed1d69127f90e5ea04bc415497f7e401443ebdcaa7c03766d75432f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/TriNoise3D.js",
+      "size": 1500,
+      "sha256": "137a385cd02fb91b21274459e0540e13f56dd47de190f026f27eaf55211406f7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/math/UnpackFloatNode.js",
+      "size": 3368,
+      "sha256": "d654f09ab2d627acd1101e8cc053a0398e085f5b0e7df33acdce4bf11e8a6712"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/Nodes.js",
+      "size": 9883,
+      "sha256": "2b504a329f2efe8c471beebca54e4ba7f7823b0a892afb72d01cc53f628959a2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/parsers/GLSLNodeFunction.js",
+      "size": 3539,
+      "sha256": "75b495d235e88c8e925ae022f6b7caf745b14c1466dcf1c0df1a8b7a983cf1db"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/parsers/GLSLNodeParser.js",
+      "size": 488,
+      "sha256": "e9ce71f46f374eb1581fca5619bdafe13da27ff3fd17ca8c1de541521ed2651e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/pmrem/PMREMNode.js",
+      "size": 6989,
+      "sha256": "ba3c3f36eb802c7c2329c0976e0354bfe0a006a1458a67c32cbb6500cd264c79"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/pmrem/PMREMUtils.js",
+      "size": 7732,
+      "sha256": "4b37b978eaf268d88a57580fa333a5110e84d6a9d7f277e5bbe6d0a054dad5a5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/procedural/Checker.js",
+      "size": 555,
+      "sha256": "3a889623cea2d2a62a79173fd683dbdb6e28ef4f0af0013fd303e1d0e1951dc1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/shapes/Shapes.js",
+      "size": 790,
+      "sha256": "134429de5934c6b5debadc13a72c54eb943aa0a16a92cae656beaa3db66a6d83"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/tsl/TSLBase.js",
+      "size": 1924,
+      "sha256": "7f89e7655c9fc8ecc39f26ac4eaaab7adca38525e51e6d3ac2bc5939c8d7d85a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/tsl/TSLCore.js",
+      "size": 31778,
+      "sha256": "b1285badb29deeec9ee1a37d7c32b3ec5ce0c1f20fff668f077c665e07340f80"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/TSL.js",
+      "size": 7487,
+      "sha256": "9433786a0c5231d5f6a2aaf0959e9fcb42ce37b7948fa30e58d250a44b0eacf2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/ArrayElementNode.js",
+      "size": 6002,
+      "sha256": "c73de0079f0a96b2bac4b466c564ddf4ff77d456c58735e6580c47b997a9c2ad"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/BackgroundBlurNode.js",
+      "size": 3050,
+      "sha256": "6158332942ef512e8aa8e62c589d3da71d49c5943432a6be627a770d79f027dd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/ConvertNode.js",
+      "size": 1969,
+      "sha256": "8820eee63b53d944de5ff1e236dcc9b67dfb9777cc530ef134ed170ca36778d8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/CubeMapNode.js",
+      "size": 5502,
+      "sha256": "a29d0b940aba4ff353cc766e9107a490724aced1cc52ed1f1bad9ba34d684060"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/CubeTextureBicubic.js",
+      "size": 2137,
+      "sha256": "a3e0600c4d68e422e25532d14c9cbf7ca68ac64e3a876ca5f297e8d38d6a3ed1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/DebugNode.js",
+      "size": 1499,
+      "sha256": "e0823885ff78382c833652113478f0bd027d8adecf5598973c42f28e2a0d92d4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/Discard.js",
+      "size": 816,
+      "sha256": "217a355c1de8781c989fd9ce7066b89bbf88224f21846c66e97ad1474e22d373"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/EquirectUV.js",
+      "size": 1578,
+      "sha256": "152c470206919ea79e7932dbdc442d48c313e844258c307fb5e0bb4ca89ffdc2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/EventNode.js",
+      "size": 6466,
+      "sha256": "6323926414825fbe9586b51859278e427c815a89c678539e1f665540f1d12d55"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/FlipNode.js",
+      "size": 2368,
+      "sha256": "f985533947dfe87242f85b74c0d88b1c2d5cead7e85cdda924e95da0455adef9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/FunctionOverloadingNode.js",
+      "size": 3554,
+      "sha256": "5883b1d50afc2c7cdd39562e0835064e1c3efc9770f18bca6860ec6e4604fef7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/JoinNode.js",
+      "size": 2721,
+      "sha256": "5147a262cc050b6a77515f92062b101b032225a831115ff54084cddaabf4c1c0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/LoopNode.js",
+      "size": 9581,
+      "sha256": "a6127d299852deaba25af8b90f1559e7808180d5dbc450dbb0677a5504080d25"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/MatcapUV.js",
+      "size": 793,
+      "sha256": "9110de7cc59155d9b4862ae78a44a0b95644806efb552d40c649bb245a6d8d68"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/MaxMipLevelNode.js",
+      "size": 2025,
+      "sha256": "f95dc77bd2987df67f778bcc80208b4fc98679d89a6b4ec7cb9c28b23e872c20"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/MemberNode.js",
+      "size": 2006,
+      "sha256": "3b5579a7c025af62e27217d64549b69523554c3bcbbdacbfc1ba5fb3532065ee"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/Oscillators.js",
+      "size": 1205,
+      "sha256": "f32e7ed1a3f52358c5275aa91fa05a80f2b78593b9f4cbf9192090ee81ee20ba"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/Packing.js",
+      "size": 3612,
+      "sha256": "4b84accb08c07da7d2522e8022d5f6d67e23cd7f6701aea0e1c4586e4db7963c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/PostProcessingUtils.js",
+      "size": 9967,
+      "sha256": "7f7cee3cc502e974ad3a77f261e9c760ed0caab964937852218ee0a3343c9a67"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/ReflectorNode.js",
+      "size": 17250,
+      "sha256": "104befe641906487b064e18cfa4c0e98c652da4ba5a31346e7fe084a464a3fee"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/Remap.js",
+      "size": 2099,
+      "sha256": "9fbd6d049f666b539af0bd771f7aaec9dfd75545d3124ecd9b1cbf0b0ef0830c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/RotateNode.js",
+      "size": 4340,
+      "sha256": "c314cdad95ae5d192467580c44badaba7cc6a11d02c3047be761409dd16b65a1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/RTTNode.js",
+      "size": 9989,
+      "sha256": "f6f01e6883240f2ea9dfaae64e6bb6570da33a017b9a035bd27af65c434037c4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/SampleNode.js",
+      "size": 2068,
+      "sha256": "8bee4cf65b16b534d620c973d04fe27636bec3048e9b978f2f5074ef04523c97"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/SetNode.js",
+      "size": 2355,
+      "sha256": "735f075f24d219242c02bfd529b2c175bec890e6f4a294d345b6ff38d09b5838"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/SplitNode.js",
+      "size": 3487,
+      "sha256": "dabb9779b8e981bf70ae7ba6531d0a4b0e2eebf2df823785d427f28d959ea8ad"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/SpriteSheetUV.js",
+      "size": 1134,
+      "sha256": "806fe69c27f18c809e024553bef0bddbd70c52f9724a8154b9ff9389a12b1c71"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/SpriteUtils.js",
+      "size": 2981,
+      "sha256": "49d37827e64cc8ad6146ce55f2a6fff5611954001e60b300962e17b94f9de446"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/Timer.js",
+      "size": 744,
+      "sha256": "331435e09aa5b544add1f41c2cbdcc4eaa4cc83ac7edc5ce0162d81e17d9a1f9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/TriplanarTextures.js",
+      "size": 2699,
+      "sha256": "2515b6c6f45a3097cb122d02665425131fff1a783ee64d4b65b1de679e3a9a61"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/UVUtils.js",
+      "size": 2097,
+      "sha256": "20630afbdf4d39a03f203dc123b93ac6fc8eb6834c42eecfe6b158dc3cbcb782"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/nodes/utils/ViewportUtils.js",
+      "size": 1008,
+      "sha256": "d5575935c6c13d5f22d693f0984d12b6bea7606ae467bc4fe4c03efdaba65d0e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/BatchedMesh.js",
+      "size": 54014,
+      "sha256": "7ccc7522af315721cd3bdb3c85784f223c397207e43028cb0895393e31325765"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/Bone.js",
+      "size": 612,
+      "sha256": "2af7e9223d192b917ac9109d8dddb00f435c68ebf0f6d31e812d78f6fc4c7031"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/ClippingGroup.js",
+      "size": 1336,
+      "sha256": "c4ae22ada9075cd8913bd5364214d5bc68780b431f59d489cc0344feaeff85cb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/Group.js",
+      "size": 702,
+      "sha256": "6ae4c6558ac82863e933f8dc649b96d1d5f7798daeab902530a3bb760949780b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/InstancedMesh.js",
+      "size": 11268,
+      "sha256": "3d2801d8fbc8c611681eb9465ca03d5c45323f1c97e7ac6d5da5eb25cc67ae59"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/Line.js",
+      "size": 9040,
+      "sha256": "b9dcb1f7d269e4a954dcfbf89a86aef49e6e607eaa1f231760ba8e9adfd3b268"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/LineLoop.js",
+      "size": 730,
+      "sha256": "e6e6d8ae980f800feeced9ba349645376f3236745aef863fb53f6158ba221e87"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/LineSegments.js",
+      "size": 1651,
+      "sha256": "8342ff11b7ff23949eb66a2eb1d478c354321a155c6d25c3181a681dd7791da5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/LOD.js",
+      "size": 8328,
+      "sha256": "1746c586024cc0b4861e15247d259eb61ea255b7b686e461b55a2912a6abb7cc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/Mesh.js",
+      "size": 14315,
+      "sha256": "420c1074414ad2473d19bbcdca064fb47124ca552364019ebd7efe64b3419e4d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/Points.js",
+      "size": 6398,
+      "sha256": "7d9dd5dd46aa654cd1a660bbb5a93f0d6169bdf6c65573bb1fac8fca29765360"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/Skeleton.js",
+      "size": 8810,
+      "sha256": "881335d5a95dd51cae0cb30d855c30bcff56e38f45a6baea1a8b8c98743bd7d3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/SkinnedMesh.js",
+      "size": 9483,
+      "sha256": "6f65a4f578da1a50d47b73fd5d99c2d6c9822e367d97642a20175615b86461a0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/objects/Sprite.js",
+      "size": 6851,
+      "sha256": "0128e479f3a0fb1ad8aec8c7f52bc512f4c9c19c3b4fb5138253635a1a9976eb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Animation.js",
+      "size": 3497,
+      "sha256": "32a705dc3ef2debe0feb7962f460307339212bd5361ba6d29b12bfd2db538da8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Attributes.js",
+      "size": 4205,
+      "sha256": "439a777d474a29de6b0ebe37126ff8abe87f8b8957bb2fbedaef3ed132164ec9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Backend.js",
+      "size": 22310,
+      "sha256": "471c6aa59d1cc6f302c816741de31176a4b88df2fe6ea63990cdab4b1a3e179c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Background.js",
+      "size": 6673,
+      "sha256": "2658d7f323d9d1dc62857a62e309b353bf6c9e440515ea0835e5da72ece8645a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/BindGroup.js",
+      "size": 1018,
+      "sha256": "a90844ed08175c1957ae683007c59c65db9428ea7f4a0ca03a0af3221bcdc548"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Binding.js",
+      "size": 1036,
+      "sha256": "57355484ea89a533bd38fcddfedeb5c08789935347326bec089d84332d823707"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Bindings.js",
+      "size": 13776,
+      "sha256": "072fdeb6fc39405794c2b111a575d84d2cce48f15d0e39b40348b879d1f55fdf"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/BlendMode.js",
+      "size": 5391,
+      "sha256": "153472070fd273cf187ce38a7cbcef78c9b6563f5c332f4efa79d5d36bbc04e8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Buffer.js",
+      "size": 1984,
+      "sha256": "916cc4b03b4a59f8a3c458603bd84f237f50e92fbf77ed29d6a8f3976c665419"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/BufferUtils.js",
+      "size": 1535,
+      "sha256": "f08e2e9f31a5fb491b7ae284a025583c1329945843f1bca2ee022aea39b930c9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/BundleGroup.js",
+      "size": 2161,
+      "sha256": "7982231bdb6e7b5f20487c08718e0e09b7a04c3096b1d2c9d09da17cd457e3b2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/CanvasTarget.js",
+      "size": 7887,
+      "sha256": "321f5cb6dad6449587b71bc3d676813f289924b6f69299dc2ff2bf5801726f1d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/ChainMap.js",
+      "size": 2219,
+      "sha256": "b3265c8a108d2a501c2550f0ac30e9a6af2b853f60b060cfbb894070899a5a9b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/ClippingContext.js",
+      "size": 6075,
+      "sha256": "0ae08eb76232e528a6a9039a62bd72a8b86e92d860c3a750266fa18a091832e1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Color4.js",
+      "size": 1677,
+      "sha256": "0557e156ae49dcb560f38ae7d08674c1681ec975ecff8692f6b0a8877d1ebd50"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/ComputePipeline.js",
+      "size": 1337,
+      "sha256": "9911c0a9b00afd4791318a62fa0459ff6402bcc12b19a548450b2335996076fd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Constants.js",
+      "size": 164,
+      "sha256": "91e1f49e518b610cfcba5b95f2b17ebeb69906983b359b569f55d91c1a9a8f07"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/CubeRenderTarget.js",
+      "size": 4693,
+      "sha256": "5f206819eda7de616c5a2d7b05ddd0d1eaea6c0a874fbfa5c58775d754b5e9aa"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/DataMap.js",
+      "size": 1328,
+      "sha256": "943c549f262d6f60ced6e9d5d3a1c614149166f934ed8e4f2aae3ef9be22d8de"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/DirectRenderPipeline.js",
+      "size": 6629,
+      "sha256": "333c3297360a651fcc86338554ac9b79ece9ccb17b7be118c533cdce36062a72"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/extras/BackgroundBlurGenerator.js",
+      "size": 9398,
+      "sha256": "b3263f4c5824aa1521c04c2e93da4ebd7310847b380833cf9f450addf6e03567"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/extras/CubeMapGenerator.js",
+      "size": 7080,
+      "sha256": "9229840b06a65d33d9a46600cdabb6b11e45f6b5bb633f0710139f7f71829a6b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/extras/PMREMGenerator.js",
+      "size": 16289,
+      "sha256": "379a7959cc48f9d92e066b3f65cec68461c46c4dacd7d73e9cde360de915c9d0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Geometries.js",
+      "size": 9960,
+      "sha256": "30c35866021383db82df77ef11fe06099816cd1e19a28f85fde9c05415459339"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/GPUTimer.js",
+      "size": 2333,
+      "sha256": "45de077bf09c47bd8aa3937e1f2f3017bf01ee5161cee80a71f6d4008705d38e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/IndirectStorageBufferAttribute.js",
+      "size": 998,
+      "sha256": "ffe7cd163c068b661de0bb69d75859a8edf4a259d0b26fa08128c45d95b09433"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Info.js",
+      "size": 15504,
+      "sha256": "323634d611f9492d9626270699ff9367e5ab024baadd0664f51b96171981fc33"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/InspectorBase.js",
+      "size": 3604,
+      "sha256": "9b679e85f30265b6790cbddc622fe5751e44ad3cd3cc2ad249bd5348659d0861"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Lighting.js",
+      "size": 3733,
+      "sha256": "a8595dd83a3b5fca1f016a43cab417e08c12253a7c67df5d0c60417b9a170141"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeBuilderState.js",
+      "size": 4331,
+      "sha256": "81c047a34d080b2298dff2edbe45d298afc9f21401f0a360b17a43a4f38cd964"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeLibrary.js",
+      "size": 4897,
+      "sha256": "ee06fed3e6735a9eeaef1747577c9c6c6344fadc9bb11c4f888aaaee7edde788"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeManager.js",
+      "size": 23812,
+      "sha256": "c253eaaa0e244564f7b2776c688dd25296d0a9ff8669d251386ae844987704f8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeSampledTexture.js",
+      "size": 3207,
+      "sha256": "bd5e605919c5244e9844e823ae4f9b81bc6d89b25160b21e5e59c5a0ca4637a0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeSampler.js",
+      "size": 1347,
+      "sha256": "59769cb9a2a5fd9b8a198d9a5894a569030238acf2d24ea14325057ddaaf2c1b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeStorageBuffer.js",
+      "size": 1340,
+      "sha256": "2c69305dc92cb2e05a2d8fe0ea7ec376e4495d2cbcef480395dc46866f445769"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeUniform.js",
+      "size": 6721,
+      "sha256": "584e991648e3348e91c95f311ba6559c3e960765bbb12ea6c47c53a5b0c8a36d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeUniformBuffer.js",
+      "size": 1911,
+      "sha256": "968f70214dd8be5e9708ae67101f77616a15f956ec65be4b5a32c4051409a984"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/nodes/NodeUniformsGroup.js",
+      "size": 872,
+      "sha256": "26c194bfc51c2f0d4f8cdc280b05fc22ba009f130879d0d3378f6ea0252a3835"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Pipeline.js",
+      "size": 484,
+      "sha256": "c7242021caa5a1b59848a764f95feceb78ce8dd86c30698ba8cda69621d8145a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Pipelines.js",
+      "size": 13418,
+      "sha256": "561806c55da6d9fc07954d3f03a1efcaa128058d29294ee1933858c4b575aee8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/PostProcessing.js",
+      "size": 906,
+      "sha256": "98145d125a794ad2d55bda8d86dae829101c97aa6c4624c9505110a2ee33930a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/ProgrammableStage.js",
+      "size": 1085,
+      "sha256": "b7a8e534e37e7cce5f09983df783ba3e83e167e565e4f620b9eff8a0ac6ac013"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/QuadMesh.js",
+      "size": 3104,
+      "sha256": "cd6795aa65769159d4f42c5626751fbb25cad15789e9fd808bc60d45b1b85100"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/ReadbackBuffer.js",
+      "size": 1423,
+      "sha256": "265685c0d440af026a359e265305934c3500b415c32de56e7103f7cc09199979"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderBundle.js",
+      "size": 602,
+      "sha256": "10b30088a4e21f979bdff32b64da781df06e66e24b4b9817cc932a3fbc268b3d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderBundles.js",
+      "size": 1362,
+      "sha256": "50a1afe2f538b941e3c56d084e0465617a0ba231199f295431446070fce1c47f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderContext.js",
+      "size": 5998,
+      "sha256": "f99a3d3c1296d8a9ba443366247f288b9151d79518b56b29598ca47c01de81e1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderContexts.js",
+      "size": 2600,
+      "sha256": "68d0bd1488a31a635e570e7ba8a7d9e3630b3a3c0803f50a031f6af2216a4c7c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Renderer.js",
+      "size": 123577,
+      "sha256": "16f09a22e75298d7728d88a0b8a2ed61a2931500a8ae3884ec7346f216001a95"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RendererUtils.js",
+      "size": 6290,
+      "sha256": "ae66cf285dbfcd3d539cdb0252af5853687ccda762a7bc9002742f417b5e75df"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderList.js",
+      "size": 12121,
+      "sha256": "adcc5ece6ea07d116246ccc99565baf0411442f08cda505b38126d97ab05e7dd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderLists.js",
+      "size": 2140,
+      "sha256": "230d49f49bec9ddfbf64780072bf05fbb8fd95ca0415fa68f4001b6113185e57"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderObject.js",
+      "size": 23948,
+      "sha256": "09dc77b840656f7674a16bf11e09e043285c7ab9e9dfa42745a12b39323318b8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderObjectPipeline.js",
+      "size": 825,
+      "sha256": "52c5d094503997b9b4991149e1766e15a7969660688d54bb77d805812eaab716"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderObjects.js",
+      "size": 6805,
+      "sha256": "54db3ca382d92c8f48adbee5f6f0d541cd79edc7667c202297bb850fa14e6a88"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/RenderPipeline.js",
+      "size": 6474,
+      "sha256": "67fa338a7435651427885a62b087d6241ee184558c36065d3ea07b471c44bf75"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/SampledTexture.js",
+      "size": 2762,
+      "sha256": "ff78adb262b08b0c247d945169a3f754db7830fa17ab4136384d153b15b73005"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Sampler.js",
+      "size": 1971,
+      "sha256": "de18a7b14e6a23581320e06bdef4a9a7a2f1c484c4e45cd963a08b919028daf6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/StandardDrawingPipeline.js",
+      "size": 9285,
+      "sha256": "b9c36e122506d0e013c51ee786976c9221471ec6aa6e69969eb0385a572ea6ed"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Storage3DTexture.js",
+      "size": 2902,
+      "sha256": "c143c5b94f82a14b054fbaa805f785338167c225389acbed91bcb26515467912"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/StorageArrayTexture.js",
+      "size": 2179,
+      "sha256": "f4dde563e0504efbdf1fbc2754a6b251c1d78e8198339691f03f535a6c732dc6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/StorageBuffer.js",
+      "size": 860,
+      "sha256": "d638ba50f71fb7660c804d6fed249befea084e4e00eb6439e489be865411508a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/StorageBufferAttribute.js",
+      "size": 1489,
+      "sha256": "d92906c5fdbceb989d68efb8701c3df6e194052d60bc6cef73a99a01dd50d0cd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/StorageInstancedBufferAttribute.js",
+      "size": 1572,
+      "sha256": "c2a3826665b9f024ffb4eb4c3bc96f80a4de547424e19962477abfb75379ef71"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/StorageTexture.js",
+      "size": 1667,
+      "sha256": "efb8bdc9a3be436cc6a05c316931d67542f1fc4d4b0cb88bc9a3542e3bd10e2f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Textures.js",
+      "size": 19169,
+      "sha256": "7f83eb0df30b3af83b124181b779011abd414a975560aa0c84fa7782bf542893"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/TimestampQueryPool.js",
+      "size": 3000,
+      "sha256": "4934fae5665bd1108869720754df3bf3c7445537526e5306165f4fa179f2cb6b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/Uniform.js",
+      "size": 6136,
+      "sha256": "ae9852a3e4f8b3c5a7c5dce1c81c207ade66f307273778371344e7b825a8e079"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/UniformBuffer.js",
+      "size": 561,
+      "sha256": "3827ff0ca7ce0518e9469d738201aa80865b84a5ae22ac71744dcec53c677c7e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/UniformsGroup.js",
+      "size": 13047,
+      "sha256": "9e69efc6c8c321a0b5666929286306004b7001ae5215206b1b26a281a1476d66"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/XRManager.js",
+      "size": 51661,
+      "sha256": "054e10c24e338ad4f551940019de3645fa513e16e74e88257d90e73ec9ed38af"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/common/XRRenderTarget.js",
+      "size": 2291,
+      "sha256": "ca91cf9e068d10a5141b3c1d30ad24adf7a0323cf400f2bbb23b2a8a5626655c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/DFGLUTData.js",
+      "size": 4949,
+      "sha256": "280b75b70d9d55c39d4121d5244c22ee445d27cc05ed6b134c3a5bde6b81b3da"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/alphahash_fragment.glsl.js",
+      "size": 129,
+      "sha256": "db3bbf74774c9acae537f3c46d0de9c7a68ea7f013cc108ccf3d18660a96971c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/alphahash_pars_fragment.glsl.js",
+      "size": 1816,
+      "sha256": "a75bdc8b27398e193ebb0ffbfbd1156bb1d6c164c9e98d69c391bc96a0b39df2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/alphamap_fragment.glsl.js",
+      "size": 116,
+      "sha256": "97d97d0a89e2383cee9aa15b28901678ff5bf73b255e8d39c41348339aac8ae6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/alphamap_pars_fragment.glsl.js",
+      "size": 88,
+      "sha256": "0d91d29a4b063f86a42d6f871c8715c5df4217da95beb27460032dec649bdb28"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/alphatest_fragment.glsl.js",
+      "size": 285,
+      "sha256": "2c0b0884e65f318ea594375d3bfe8d2ee007fd40128abd7641bab37419d4aaed"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/alphatest_pars_fragment.glsl.js",
+      "size": 84,
+      "sha256": "7262984386bddd10336ba4a5caa6f63d6637965d23d335cb7a82d249a8d67460"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/aomap_fragment.glsl.js",
+      "size": 1059,
+      "sha256": "b5ab1d3de57c656aa48a150c008529c07e4eba9feb3194640cdd169ffc062bc3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/aomap_pars_fragment.glsl.js",
+      "size": 113,
+      "sha256": "99605016fdf6e6e11a93ef5afec6534dd0a3c0e559a5da128833d5a2cfc96312"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/batching_pars_vertex.glsl.js",
+      "size": 1219,
+      "sha256": "f1010ad0951f5870cb4d12789dd0799a59eb365da814682f8e2a5f9fa585d0c9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/batching_vertex.glsl.js",
+      "size": 132,
+      "sha256": "266f63ad1197571269f6eb9363a2c916e120fccee3d897181805c831918ef34b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/begin_vertex.glsl.js",
+      "size": 129,
+      "sha256": "5ddab48ccb50c7baf958047f834496cf1c2be197e00d03d7776b30f353f39392"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/beginnormal_vertex.glsl.js",
+      "size": 138,
+      "sha256": "14f1aae97b9293f7fa62f6a049f755080904efbaf7ad351b60cbffec45e22aa8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/bsdfs.glsl.js",
+      "size": 845,
+      "sha256": "a9ed310493241cbbd14e58dbdc37e3fcfac42779c8a0e45f58dacd405185df51"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/bumpmap_pars_fragment.glsl.js",
+      "size": 1263,
+      "sha256": "262903707a8b271adc1882da9f1d60e919726660c082e91bb10c83b5c54bf76c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/clearcoat_normal_fragment_begin.glsl.js",
+      "size": 104,
+      "sha256": "510d06c529559cb23d6b814a0ccadcf329201ee44b469ccf686b640a75e9942e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/clearcoat_normal_fragment_maps.glsl.js",
+      "size": 262,
+      "sha256": "4e0ac6b902d7db1aff5ec16e56c21db8e290b7adb85badd48b1920f0975cbdfe"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/clearcoat_pars_fragment.glsl.js",
+      "size": 299,
+      "sha256": "40ec1daa9c227ab341b032c053364fdc088e83ca7f70a28462b77d56c6043662"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/clipping_planes_fragment.glsl.js",
+      "size": 1762,
+      "sha256": "bbe5c1295a292e2312642f92a65945a9708692cfcd00637e67c4260e9fd0513c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/clipping_planes_pars_fragment.glsl.js",
+      "size": 150,
+      "sha256": "8bd64633bda6d1cbabb4e768e9e302a7ce75960306a24f8d634ae8b387bdb21b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/clipping_planes_pars_vertex.glsl.js",
+      "size": 96,
+      "sha256": "30832c3f5e0d4691c76fe183a2e31d3b78fac6fa2b4c8ffb52ace85140919512"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/clipping_planes_vertex.glsl.js",
+      "size": 102,
+      "sha256": "b7fe83c2a20b5d82d1cb1d95340c1d7cf93691beb8dcd258c29e5e83a30032b6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/color_fragment.glsl.js",
+      "size": 119,
+      "sha256": "d5cd4a0f9e962375ceb31f6cab720c12ba3d4ef90894be65fd0cbc835ed518cc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/color_pars_fragment.glsl.js",
+      "size": 116,
+      "sha256": "b3d0254ea2f6b6a56368c5ba8f8bba50e307e5826b1aa4744b7d68d968b023f1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/color_pars_vertex.glsl.js",
+      "size": 184,
+      "sha256": "dd42f0c72d95d6b181e7e80c1a2e9bb880421c335586673bcec86172bea8e61a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/color_vertex.glsl.js",
+      "size": 457,
+      "sha256": "d68ccbbf5a015dad9211c49eb20e9d1ebc8b69fa1249122f776c1261cf91a56a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/colorspace_fragment.glsl.js",
+      "size": 82,
+      "sha256": "a3ebaeed04d728c04c4b3f8d0dc52b83b12dd77474907450f8fe5265955ed3b0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/colorspace_pars_fragment.glsl.js",
+      "size": 525,
+      "sha256": "609ef2ba45f73b95a8980cb91b62b61d65581d75067e7c1e45b976aaa397052a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/common.glsl.js",
+      "size": 3640,
+      "sha256": "6525fd3046be23b6de6072e526067b0579dc1c82db41085f79bda2035d31d2b1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/default_fragment.glsl.js",
+      "size": 90,
+      "sha256": "61771f4e12b137b05da81dc0a08c0f134b82bb4dbc8d39934fdfe0256519eb4a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/default_vertex.glsl.js",
+      "size": 121,
+      "sha256": "c93ed0a4d38dcf36e520588fb3552e6528a5fa7d51377c84f2470ea818477db2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/defaultnormal_vertex.glsl.js",
+      "size": 1269,
+      "sha256": "a53598c95d3a03bee22c5d098c1dd0275da047b42afb449780b61af0247d565e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/displacementmap_pars_vertex.glsl.js",
+      "size": 169,
+      "sha256": "2f4c3a4170c9aac018954532689b28bcb608b20b5848d2562df9c9ffd824a399"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/displacementmap_vertex.glsl.js",
+      "size": 205,
+      "sha256": "bcb7ce41aca931d9bc13bf34d5d010d07c772a27ec5c779d2d910b1c3b3589ec"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/dithering_fragment.glsl.js",
+      "size": 107,
+      "sha256": "fee1f9d401244bdf6c1b4ba2383c3786e7119fe0bea6532e7de5a5d4d941dabe"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/dithering_pars_fragment.glsl.js",
+      "size": 608,
+      "sha256": "81b09cfa9d6dbc4d04d0e42f87fb45ecf55136fec497d2c1df2554b37eb780df"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/emissivemap_fragment.glsl.js",
+      "size": 377,
+      "sha256": "9e24be6269b62748a04ca97ca149278af4f02efed67925ac59efbee8f8c865f0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/emissivemap_pars_fragment.glsl.js",
+      "size": 94,
+      "sha256": "cca17327f5d3aeba9903c43a234bee95bd64fbd9e62b34bfb3e90bc91cfeed74"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/envmap_common_pars_fragment.glsl.js",
+      "size": 512,
+      "sha256": "9a5d6bb6330017264ed74afb86d39137240305c9c1c0e2ea6412cc9bee9ed068"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/envmap_fragment.glsl.js",
+      "size": 1197,
+      "sha256": "b8e8a32447aa762657da69ce169fec11d6d7e3d4c263f7fa598ca9c903e7b727"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/envmap_pars_fragment.glsl.js",
+      "size": 345,
+      "sha256": "04bd9a2675a8b258f9ec499ea3456fc8aa6ed18cbba78a288f26004ad050d00a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/envmap_pars_vertex.glsl.js",
+      "size": 320,
+      "sha256": "98c79076d211b0f8abac471d10c0babcb48ac1f0b7c084c9a8180bf493de3d6b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/envmap_physical_pars_fragment.glsl.js",
+      "size": 3047,
+      "sha256": "bc5c08055bee98e666ef4dbeee7397bd3cc04b9c7830a77dc2a4712896245f9e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/envmap_vertex.glsl.js",
+      "size": 656,
+      "sha256": "7cf913de3094b8af87c15f6631365275304302a26afd9810544a4714da76a39e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/fog_fragment.glsl.js",
+      "size": 303,
+      "sha256": "611d35fe58f82cd1ba3f85da61206351b6fb7be95a100fbb7b3800018072309a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/fog_pars_fragment.glsl.js",
+      "size": 218,
+      "sha256": "4047f5f9dbac598c27717a9a4a77447230fbab48106e6ac6780565debfea5582"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/fog_pars_vertex.glsl.js",
+      "size": 80,
+      "sha256": "a5f8c0ead9ad03c34917b22ce85f3ff7ee193b5335b86f3103f0dbb03a4e0f55"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/fog_vertex.glsl.js",
+      "size": 83,
+      "sha256": "8d7433a889503ceee56f505e4642f570ce079cb187c13ba545e28fe17476a9b8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/gradientmap_pars_fragment.glsl.js",
+      "size": 518,
+      "sha256": "176d082a1a16d2be494648cab27370298f28b389987e52f62b5d09e018bb7a85"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/iridescence_fragment.glsl.js",
+      "size": 3624,
+      "sha256": "adc5c0e0075e91aaabd69feb9642a8a8f8f931b6337aeff0d8c294c981596544"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/iridescence_pars_fragment.glsl.js",
+      "size": 191,
+      "sha256": "370beaba9b3664a83656d63f7ef00ff653e8d1a91b1bc144ca11df8edee50a2f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lightmap_pars_fragment.glsl.js",
+      "size": 122,
+      "sha256": "9bab85d200c0f2f525e4ebb494e5ea7272f407132a92e71d957cea7abf3cb366"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lightprobes_pars_fragment.glsl.js",
+      "size": 4174,
+      "sha256": "047451032185c1da1b4727f838472aaabafc91a469e7a07fdda581583458e37a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_fragment_begin.glsl.js",
+      "size": 9839,
+      "sha256": "373a185eb49e757199eddd4726295fff8a58bf6279f4f063c848a6759cc959a8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_fragment_end.glsl.js",
+      "size": 410,
+      "sha256": "186d153184027cd00b840a5a77813b876de0cb551e29eb08aac09ea6cbbebfc8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_fragment_maps.glsl.js",
+      "size": 1428,
+      "sha256": "3b4410282b8be212ee8ae843350604f210a599efd01fa2595ce7c6a657e3917a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_lambert_fragment.glsl.js",
+      "size": 144,
+      "sha256": "ec5aaaa26b9ce0f98ce60035524dca729aa6606e529d04dc471b815027a5d05c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_lambert_pars_fragment.glsl.js",
+      "size": 1064,
+      "sha256": "4550b02e83fa8ffd5064449e33bf97457878edefc633eb4ca35034bf8c43c08d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js",
+      "size": 6156,
+      "sha256": "7b27314868a06dede1ee8abae357796ee2610277f197039db966bc22da22a841"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_phong_fragment.glsl.js",
+      "size": 222,
+      "sha256": "a800314e97ceafdef9d52e5a8d5e8413a5ec321d105f485ec71e738cc9e89e72"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_phong_pars_fragment.glsl.js",
+      "size": 1335,
+      "sha256": "f8be7271fc207651837930583b74e08f95fca5d951af2af6a16ad1fa00ac4871"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_physical_fragment.glsl.js",
+      "size": 4875,
+      "sha256": "31229a1837d68e03900cd93b3934e5da9b7332e8c5cfe8f8f6cb85449856ff9d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js",
+      "size": 25248,
+      "sha256": "758d3750f7012c02162d953d6e74bcef1a1e60c50ddfa4286840a960e4741148"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_toon_fragment.glsl.js",
+      "size": 95,
+      "sha256": "c3732624da5b10e41fb28e95f4210c9dfef4071e452360866821a74ff44d39b3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/lights_toon_pars_fragment.glsl.js",
+      "size": 1002,
+      "sha256": "31ef0879bd75db20937b994328ef5b880053043224d1c801a6e30bf75aa075e8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/logdepthbuf_fragment.glsl.js",
+      "size": 291,
+      "sha256": "86182a73cd956728caa1d9c0e757e380d3121d12b94455c4a88c429c445a9f6b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/logdepthbuf_pars_fragment.glsl.js",
+      "size": 171,
+      "sha256": "90cbdd01231d363236a6dad82ac11beda1da75d4b719f76a64a9c2b247451a21"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/logdepthbuf_pars_vertex.glsl.js",
+      "size": 133,
+      "sha256": "666318e28e5b38e8318552ae2bdedae417f00bb450d82b95ad21aa2878736ad3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/logdepthbuf_vertex.glsl.js",
+      "size": 178,
+      "sha256": "2be7c4abcfd70402722a4f11f987c49e33a661d9d1c99d26b1c094aa189ece73"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/map_fragment.glsl.js",
+      "size": 355,
+      "sha256": "0965b7aea34da013a1286f0a90a801c280b0fa0c516661b8e3f4f4f539431cb3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/map_pars_fragment.glsl.js",
+      "size": 78,
+      "sha256": "b3efc62fa9a1bd38d70cd0f1d2612b40e688c8ef70821d5b59733a032b72281e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/map_particle_fragment.glsl.js",
+      "size": 381,
+      "sha256": "8eb4b1df5c3926152648b068f6365516787703ee150e574da21bd2896b8df0fe"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/map_particle_pars_fragment.glsl.js",
+      "size": 292,
+      "sha256": "fb1f05dc9665dcf96341685a5b6c9c9107029420a566e8be52d559b432e16ec7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/metalnessmap_fragment.glsl.js",
+      "size": 294,
+      "sha256": "5b1c3df1697d096c315c723103e55e9fd506d829da98f45f23d6c643cbd94c64"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/metalnessmap_pars_fragment.glsl.js",
+      "size": 96,
+      "sha256": "df938ebb57ad229cbb17128abfe4e69d06a5cda65306801e1175b3d1a7a4665d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/morphcolor_vertex.glsl.js",
+      "size": 946,
+      "sha256": "08b94af58f5d86902a55f5859944dc89d55465608c421e71e268ba724b7ab2bf"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/morphinstance_vertex.glsl.js",
+      "size": 364,
+      "sha256": "4158d4c04bf73a9be231240ad6dcbe93c6dbaca20f0ec9d8af309294877c4150"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/morphnormal_vertex.glsl.js",
+      "size": 641,
+      "sha256": "a5833b2d2b8ffc70a4d9ff76a9ffeda6bf5c2754374cde6a3f32bc0899a3e30c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/morphtarget_pars_vertex.glsl.js",
+      "size": 678,
+      "sha256": "2c5aecb0d8aab6057d2791b06b92abcde363896cc95db2b0c55c9c37ef78b08a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/morphtarget_vertex.glsl.js",
+      "size": 641,
+      "sha256": "9d1babad50bc8b1fff96e1ba9d6bff1e2126c2ce9c580b7a95365463fba84ea9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/normal_fragment_begin.glsl.js",
+      "size": 1267,
+      "sha256": "528bc133122cd63341c01e568b69a12034bfd6efb8ff031bb3d13e4bb09cbe2b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/normal_fragment_maps.glsl.js",
+      "size": 768,
+      "sha256": "7e23407015f8f3dcda7ff6371cb0ab700c586aaeec48273eed5bb0e8c53ec050"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/normal_pars_fragment.glsl.js",
+      "size": 165,
+      "sha256": "e171ed98c15cb8fff0fa55c21258d3884a15841ab29d3b9318f61da8fab7f131"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/normal_pars_vertex.glsl.js",
+      "size": 165,
+      "sha256": "e171ed98c15cb8fff0fa55c21258d3884a15841ab29d3b9318f61da8fab7f131"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/normal_vertex.glsl.js",
+      "size": 365,
+      "sha256": "dc2bb76df6c6829d909b155f0936793c26b097394e0d43911eb51a3279696c9b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/normalmap_pars_fragment.glsl.js",
+      "size": 971,
+      "sha256": "9eaf54e726bbc9727f61597f43fa6f9e446faa13389d96a4d025caea5fdc01de"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/opaque_fragment.glsl.js",
+      "size": 206,
+      "sha256": "324862640144661f29b44f4cb485bf407cedbcdef99abb78f058680f75868966"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/packing.glsl.js",
+      "size": 3356,
+      "sha256": "baaf3e0633bab03dd145e32705f66db08f72a2a73ad63dfc1dc70201ac722b32"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/premultiplied_alpha_fragment.glsl.js",
+      "size": 103,
+      "sha256": "0aff0335f03283bb55780658f2c05b42b474d9fd6afd1a7382e4b604243dce04"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/project_vertex.glsl.js",
+      "size": 312,
+      "sha256": "74632caa5cc4a9812b1bb423aac7574748e648613c18898c6bf57d26b85600d3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/roughnessmap_fragment.glsl.js",
+      "size": 294,
+      "sha256": "6566652068d55f54ede23f6d6f4e58009cdd3b764c9174340ebbfb64887bffaa"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/roughnessmap_pars_fragment.glsl.js",
+      "size": 96,
+      "sha256": "1fb30448fa3f616860cac0fcd0ebc5d71428e7ccce6a972741e95f3ee047d4ef"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/shadowmap_pars_fragment.glsl.js",
+      "size": 12671,
+      "sha256": "c77104cfb4c93af1d7d9f2d5e6085c2ba505a66fecb95ff41066b466b0d3d22e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/shadowmap_pars_vertex.glsl.js",
+      "size": 1639,
+      "sha256": "c6a0c5beaba98750ee64cb7d0bfa0bb442db60127431639a8807f182098ede72"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/shadowmap_vertex.glsl.js",
+      "size": 2100,
+      "sha256": "d70fcd5d9373f8749306df040eddb5a29addc2c73a62572e19fe98738b522315"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/shadowmask_pars_fragment.glsl.js",
+      "size": 1985,
+      "sha256": "4ab06cb582d93dd035c9180a9781375a6e6ca4423eb5b2663ccc7b5cf7c01d64"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/skinbase_vertex.glsl.js",
+      "size": 247,
+      "sha256": "b7c3bd51471e993f8fae0463733b534529e32cb91cdabb423b4d89ed3ca7c5bf"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/skinning_pars_vertex.glsl.js",
+      "size": 589,
+      "sha256": "6b67abcff3043a161c55a11e2994a1d0ee9c37626aa6fbe35a81f63893e7ce26"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/skinning_vertex.glsl.js",
+      "size": 400,
+      "sha256": "4422467001348636551ce64f1e6631d8a5032b7ac2788596c2dc5269618c7602"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/skinnormal_vertex.glsl.js",
+      "size": 481,
+      "sha256": "5e6f1857d196e7ca79cc4e2ee35fbd128ca74003ad8b96484723d918ca631e49"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/specularmap_fragment.glsl.js",
+      "size": 221,
+      "sha256": "098d8ab59b11c5b06acd176c56ef71ab4749a013a51bc5cf981e4701e458930a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/specularmap_pars_fragment.glsl.js",
+      "size": 94,
+      "sha256": "ac921db9035362e206a1a1a27fe6dd5808e76f02e859c4d118efef8e9068b9cc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/tonemapping_fragment.glsl.js",
+      "size": 120,
+      "sha256": "f03f887404ceb572e1197d7a8f9a47aa23e3c5ef53ddf3b84af22ebce4954f21"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js",
+      "size": 5260,
+      "sha256": "447958b93d07616c83d9273829ed810eb734d02ebbe60f12fc9bdda4f7928f44"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/transmission_fragment.glsl.js",
+      "size": 1140,
+      "sha256": "a7bf6155b8e0ae78665382f4e45d654aa198d6714e7fbed2a18fb694beb67fa4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/transmission_pars_fragment.glsl.js",
+      "size": 7316,
+      "sha256": "586f774384f3442bdca1270d203b19f4cc318fd56ee522cdecc4a8b1cb9fc8fc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/uv_pars_fragment.glsl.js",
+      "size": 1712,
+      "sha256": "cd5c407f75689f77ec9593eae52781765e541cda3cd3998dd8c81ef4d2b430da"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/uv_pars_vertex.glsl.js",
+      "size": 2619,
+      "sha256": "7d8fa6a1938383e2032274215c8c611701d60289e48571898e762240df516d52"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/uv_vertex.glsl.js",
+      "size": 2899,
+      "sha256": "83a5101d9d7de8bb232ef8c7655783c49841189a97014d0c4ff1558bf8b2ae92"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk/worldpos_vertex.glsl.js",
+      "size": 439,
+      "sha256": "d291ca05988f57312c060b33fa271472b3756b6a6b737934f5a04f882bf4f17f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderChunk.js",
+      "size": 15488,
+      "sha256": "b1518b36564c441ac576f4bd2f3174823dab20b6a5240a652036d80cfdca56c3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/background.glsl.js",
+      "size": 829,
+      "sha256": "0c8cfc87b295b403f46f77bf238dd464181c32e1409cb654ab0871a0c361c77b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/backgroundCube.glsl.js",
+      "size": 2266,
+      "sha256": "1df988b5053097905f523cc993e574c21b4d815c1a4b2ec01c623fdc4e5820e7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/cube.glsl.js",
+      "size": 654,
+      "sha256": "a63db157216812253ab882cd4777b7f165cbbc34e38df49c7b7a003f61bbc36e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/depth.glsl.js",
+      "size": 2539,
+      "sha256": "860fa71a028d9678198f7aea0e6a4336c9663bbb761be6f34437fbbd4c257891"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/distance.glsl.js",
+      "size": 1643,
+      "sha256": "8c04e5dbcc88fce477b6b445425d4a4495b53f206958eff1c4fb28983cbe62a5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/equirect.glsl.js",
+      "size": 568,
+      "sha256": "d51f0e2635714ffa6e4e04d360f27e7adb3e8563a32013eb4cd86ba312ab91e8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/linedashed.glsl.js",
+      "size": 1556,
+      "sha256": "1b850ff1a6f8690c8ebe5d19f9268dac08a298d3f0eb92cfe11a52ab3b00e0d2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/meshbasic.glsl.js",
+      "size": 2720,
+      "sha256": "da0944dc1e73d0d77a5cde9b93f7d1bdc5c1e825e28e8c582ab1f06692992495"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/meshlambert.glsl.js",
+      "size": 3214,
+      "sha256": "bcd675100102adf610a0667432a52d552bd35dc636b3280376bcdc15c5436ef4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/meshmatcap.glsl.js",
+      "size": 2692,
+      "sha256": "6e0f370afd832a4802bc9aa05d9b6fb6543ea0184bfdc87c8f635de564b405d6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/meshnormal.glsl.js",
+      "size": 1859,
+      "sha256": "3fc3202f96d8031f29444df6d80becc0d1bea99be87be8dafcc5b6b3efd67150"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/meshphong.glsl.js",
+      "size": 3320,
+      "sha256": "99b94a2d9542266829a659879e03de3a432dcc71fb65ad32fea360992c8d139b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/meshphysical.glsl.js",
+      "size": 5491,
+      "sha256": "f562d3e6cf8b9ea69b0302a6be8af54a70afa890a6bca9a44673844df37d3777"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/meshtoon.glsl.js",
+      "size": 2973,
+      "sha256": "898e8e99c884c59bba06de9022a8be95a1e410c27a58e7cfa8a9bdcbbe4ffa7e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/points.glsl.js",
+      "size": 1760,
+      "sha256": "9568f49ebbab4445979b1027f1faab0fa3d2c14a47d344b36e97323ecee67e13"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/shadow.glsl.js",
+      "size": 1245,
+      "sha256": "20421c168192f5768477b4641d9004d85e1a50ecf2cf748f51568482fb6847a1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/sprite.glsl.js",
+      "size": 1834,
+      "sha256": "ec697ffb9101a43d40ad223f1c692dfab15329353eee7603c4f74b75023f6ef8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib/vsm.glsl.js",
+      "size": 1164,
+      "sha256": "28906d1e0abd9d17e15f54b69a802ec39bbe17b4e7a03e564079aa675a997e91"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/ShaderLib.js",
+      "size": 8622,
+      "sha256": "6e7bd913d92d02646e6aac913aa9069f9058de31a675e8085514128ab985e5f9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/UniformsLib.js",
+      "size": 5015,
+      "sha256": "6cc96fa751ec910a8223c2fbf3ead2e7db97a4f93be40fcb9dc8fd77e4b76f0d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/shaders/UniformsUtils.js",
+      "size": 2980,
+      "sha256": "2f5bb9c21190ba37cd5d80d9eb8501e4ff06ac91e678dc7d59dcc80f6b53011e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLAnimation.js",
+      "size": 826,
+      "sha256": "ad86bf7da307078fc5ea85573ff3db457b0f53a3df4196a05b2b1810a4afb5b7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLAttributes.js",
+      "size": 5042,
+      "sha256": "27f11ba40bc24bbfa424bb604d3ffe122791c7c4368a4a85c2b29377d21954c4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLBackground.js",
+      "size": 9838,
+      "sha256": "daae7fa0f32af4dc874c59a7faf5964faacc2512ae710606cf797c723cbe1c07"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLBindingStates.js",
+      "size": 14037,
+      "sha256": "320c72ca9887936e718245f67595c67a81e540efd3bcc8d58512fe60dd6f7b08"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLBufferRenderer.js",
+      "size": 978,
+      "sha256": "ebab65ed80fa55e0afe39bf36c48228203569e6b6d07696f886347f1dcc263ad"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLCapabilities.js",
+      "size": 4265,
+      "sha256": "c27f1bbd6117150e1633c6f1106eb0fcb2e185e8ec03dcde22b1787071a0018d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLClipping.js",
+      "size": 3372,
+      "sha256": "5728f4ee3f35167e7b258e1519bff7f7a43f219c53760fedb113164310639d7d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLEnvironments.js",
+      "size": 4777,
+      "sha256": "31ac22df81905037bd21898937ff8effef7f4fafba68476cd74d87aa0d136ec9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLExtensions.js",
+      "size": 987,
+      "sha256": "d6fa3d4570e3ed914dbe40329bc2660f4e70c30de0523683b9bc977a6ba74396"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLGeometries.js",
+      "size": 4238,
+      "sha256": "9c71c911b870bc05d19dc70c210285d156addcb780b41e6a6b8da3064a8e1adc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLIndexedBufferRenderer.js",
+      "size": 1209,
+      "sha256": "8025355954db283196b21fbf158888df9c0dc60f7de070fa607a69a49e4bd4c0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLInfo.js",
+      "size": 1052,
+      "sha256": "eee7c3f0f54643080d478a23acd964fe858143406fea62980f911393d995c532"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLLights.js",
+      "size": 15001,
+      "sha256": "789cc2dd1110f9c8bbc4536ca1a2bc711239e3937ce42940ee7d82eb2a61fd60"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLMaterials.js",
+      "size": 14600,
+      "sha256": "149021273d1557a9dd672add990647609ec3fab5d302e752629f3f309a06daae"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLMorphtargets.js",
+      "size": 4569,
+      "sha256": "2ce90a7fbe8d817b2addec2e70047c5c240dd366ba2b5a4ffb52acf5b5758907"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLObjects.js",
+      "size": 1650,
+      "sha256": "60829abba98579b02a84177ce86b3eea127a7decac487b69c70f0e3e83a1d923"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLOutput.js",
+      "size": 9157,
+      "sha256": "a80a7329123bac00808c5f8ee3c385a24653e934833ed76be8f8eebbed9cce0a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLProgram.js",
+      "size": 30349,
+      "sha256": "00450b11908e1c524ffe376ab87ab42134f5a4d65e936c4c20e916fbf7ef0a9b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLPrograms.js",
+      "size": 23555,
+      "sha256": "2d2cdafc5c126be6af3d5bae7ba6bb5227b5449609aec99367267a0029743aca"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLProperties.js",
+      "size": 639,
+      "sha256": "fefb713d30e2df865b867e725592e8949c5735805a7d8963b98eb471c06c1589"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLRenderLists.js",
+      "size": 4559,
+      "sha256": "3139dfcd01675333266c02d853a768913318f353e694de39545aa50747d2011a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLRenderStates.js",
+      "size": 1972,
+      "sha256": "8c0746f72ceec4c0f27e85319684f1c5e62f6d0d2d7d73f98afb69714bce1117"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLShader.js",
+      "size": 196,
+      "sha256": "19a7dc05063c1367fd718806028eff6f30c4b4c5cabfec21eff0a11ea4459f98"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLShaderCache.js",
+      "size": 1781,
+      "sha256": "0327a8f797105550545e276545428b9600db627a61c66943e8511cc104cc9503"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLShadowMap.js",
+      "size": 17630,
+      "sha256": "b416c424d555e3c248e691db7d0b238d5660ac95df77a649695af7a89ddafc32"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLState.js",
+      "size": 27620,
+      "sha256": "0a696c732599fe30b1f87642edb8b77a5da96792434b5ac40d1c640a36b2dd23"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLTextures.js",
+      "size": 73354,
+      "sha256": "756a7467bfeed63216c44775d3b94e738ee87196eee7d349cb5e68739046c73c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLUniforms.js",
+      "size": 22207,
+      "sha256": "1ce6120f9025d3ea5193b5314d80827f6a99885f22e94717617d91eede10234c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLUniformsGroups.js",
+      "size": 9267,
+      "sha256": "4026920c7a3aa33f99252af8b8d06c93ad33b6e14e31696b59fec0ab116bbae1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl/WebGLUtils.js",
+      "size": 10058,
+      "sha256": "63b51eb813151817e52d9b2fcb9f91fee3f111f3924af71ec8337caf367ed740"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/nodes/GLSLNodeBuilder.js",
+      "size": 54998,
+      "sha256": "07a53bb774c6dd17b286070afac7b40d0aa705bbcff685ec3ded97434ffc85ab"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLAttributeUtils.js",
+      "size": 13213,
+      "sha256": "5beb39e0cc799d59f8290af6474fe660ebac26b35fdd806f1a8d2563b825e1bd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLCapabilities.js",
+      "size": 2340,
+      "sha256": "a4d79413dfef973bb3e58d1d72f55d3f02d54e7fae8ef501789de16f4cd273ba"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLConstants.js",
+      "size": 636,
+      "sha256": "d8c6f6a18087634211a0faf21fd33edcaa769fa9f4079878deb73735787eabde"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLExtensions.js",
+      "size": 1544,
+      "sha256": "7376618f1a6f89a15c56abb7ecb4aed4cabcc7a518d78748dc8628594b3fd5d0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLState.js",
+      "size": 37799,
+      "sha256": "6997a5b49201720b7fec14db153241f0828b454d8aac32b7970ac04620efb400"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLTextureUtils.js",
+      "size": 47160,
+      "sha256": "3ee6f0841324adcd3ca902135ef03972f8f782e65fcf65461e9268f08ac5eff8"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLTimestampQueryPool.js",
+      "size": 3496,
+      "sha256": "2cced708761d43584106d9e114135e85d67c8211b4451920f3d62a61ff788ec9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLUtils.js",
+      "size": 11822,
+      "sha256": "9f6415d0bb0606b2dd7846d6c65018c274c747f44897da0aab9ff6a44ab8aea4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/utils/WebGLVertexArrayUtils.js",
+      "size": 8011,
+      "sha256": "dd05ded31f2048ae0dcca18830e905b896faf7ec8e65f0f313c2b86272997cae"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/WebGLBackend.js",
+      "size": 73967,
+      "sha256": "736d31ec0a56c5e93ac4310a0090487fcd76a489161239dc363c7f1eefa6493c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgl-fallback/WebGLBufferRenderer.js",
+      "size": 1610,
+      "sha256": "f8276981e2903131c0abb5e5cf44c42779bb8ce7493c82752153ee598cad7d06"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/WebGL3DRenderTarget.js",
+      "size": 1165,
+      "sha256": "3aa75d1fc75db55618f13a8348c03d63c19591dd4f8e22716294cb2713567626"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/WebGLArrayRenderTarget.js",
+      "size": 1193,
+      "sha256": "6b5605cce13ba88bbeb040129958b2d89dfa22c7ffdd231e1ef53c636f719b55"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/WebGLCubeRenderTarget.js",
+      "size": 4927,
+      "sha256": "ff3a46a229fba47fc8c5a10a16b65dbe2d947a4a5b150672a4320649735ecb79"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/WebGLRenderer.js",
+      "size": 113579,
+      "sha256": "522c2a70395877ac696957259c1ee544b4432584e9082f31690413dbfc53bab9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/WebGLRenderTarget.js",
+      "size": 736,
+      "sha256": "b5ae40f9759640519ebf77e6ec9ce371785236093e6d4164c752fd8b493ad819"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUBindGroupDescriptor.js",
+      "size": 736,
+      "sha256": "f8efed78850ed6fad8ecab5c16bdeec277d002e31a77d6eda1ee562aa7373c18"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUBufferDescriptor.js",
+      "size": 790,
+      "sha256": "7b8e70a5ffbd691ee5c9c49812267e698cf57048947ad8774f363a4910da4838"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUCommandEncoderDescriptor.js",
+      "size": 382,
+      "sha256": "25f7d69a6228c1fbac5a6568845088de9ff78bf9b1ddcfd04e6f9bc3ab9b8308"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUComputePassDescriptor.js",
+      "size": 556,
+      "sha256": "57e15d0cc81ca2110697827a3a7226a65fcdc55628387a31d1e340489519ac0e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUComputePipelineDescriptor.js",
+      "size": 711,
+      "sha256": "b00de4261a4a9db78cf68d4388ca6a29fd117babf4fad2cd4ef3ce46eaaa8843"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUCopyExternalImageDestInfo.js",
+      "size": 885,
+      "sha256": "ceeda458dafefafa17c833c47c2a524a85b2869d1e4ca6009875471512874e5c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUCopyExternalImageSourceInfo.js",
+      "size": 899,
+      "sha256": "72796a803ed8840179519660aa403600b09c97b608ef1b8e8c8956e10cb38dc3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUExtent3D.js",
+      "size": 787,
+      "sha256": "d435db0112c5313a3c6074149c5e77e1a200a0482212070dba9c3233eeda8b25"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUPipelineLayoutDescriptor.js",
+      "size": 590,
+      "sha256": "be01afed4209eab3538645cea84bc74c01d1c840f5c224fd9b1e287ae1cc491b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUQuerySetDescriptor.js",
+      "size": 638,
+      "sha256": "428c1f43ddde8de605ea902af5559345375db7cce74a390172e15311035d64f9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPURenderBundleEncoderDescriptor.js",
+      "size": 1313,
+      "sha256": "5e46f6472b25c50f955d778b292fad27abb8c0212af3d9259b1be3b2a7e08d1d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPURenderPassColorAttachment.js",
+      "size": 1340,
+      "sha256": "577153aca87927fb5af0486ffff88819b38ece68701d2a19040f98c3b9d54355"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPURenderPassDepthStencilAttachment.js",
+      "size": 1979,
+      "sha256": "c0364034b60507cf7e0906d19e72591e607c6e1d32455feaa21712f58f0d1424"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPURenderPassDescriptor.js",
+      "size": 1383,
+      "sha256": "15318b0db14f72e683f526b8821682758eed5f59a268f4cb78abe1f4ed2f86b0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPURenderPassTimestampWrites.js",
+      "size": 965,
+      "sha256": "5601bcc4a8c1f4bf9f783b32c352b75a60f89b2eb0ef3682ee304c6d48cd139b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPURenderPipelineDescriptor.js",
+      "size": 2137,
+      "sha256": "d374d1cda8f6bb84914d7a30d7335f36c634ebfe18d96a853b588c333fede513"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUSamplerDescriptor.js",
+      "size": 2035,
+      "sha256": "cc9144a65f2c499a3d6a866b2e5e7bdf17d22ef1a70e0584488888e4f0dd7d5d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUShaderModuleDescriptor.js",
+      "size": 687,
+      "sha256": "c94315696c06e4f5d82bc3d8640b7740d60a64b2b073b74884a5e589f334a6b0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUTexelCopyBufferInfo.js",
+      "size": 981,
+      "sha256": "67e3736f4a1f18487d9185c1614deae2fb80df43f299208cd70e7985bca1aaf1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUTexelCopyBufferLayout.js",
+      "size": 828,
+      "sha256": "409d33d56b6d84e857a6390395dfffa9bf009b65cb98597082282055e6c2da68"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUTexelCopyTextureInfo.js",
+      "size": 1003,
+      "sha256": "0afd945517c194301b46287682fe783fe254f093d58589573344f9c57b637df7"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUTextureDescriptor.js",
+      "size": 1731,
+      "sha256": "11623f1e27671e0cbbb76bbc13ddf85672e0ac4ec4a654001fd7cfaab0036a15"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/descriptors/GPUTextureViewDescriptor.js",
+      "size": 1882,
+      "sha256": "15084cf9b66ed6b031b90b33d541c40e44cfd9fe7c9431745d871df94b51ffd2"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/nodes/BasicNodeLibrary.js",
+      "size": 2264,
+      "sha256": "ce40524acbf20a28f475bae802b764902a854e5c2a366b0ce75cbac01426ec4f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/nodes/StandardNodeLibrary.js",
+      "size": 4689,
+      "sha256": "062d2a65bcffa22679a50effa5f814d848756580fe996ef466c9af2792196f76"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/nodes/WGSLNodeBuilder.js",
+      "size": 87915,
+      "sha256": "c884b36a3a6732918f2d49f9f90bcd9e0146f27a06259a37af7cc9663d3b1e3d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/nodes/WGSLNodeFunction.js",
+      "size": 4047,
+      "sha256": "65441ad5d9f627a01b34ac4a539cbdae804ba46b6569c03262e433e063df8817"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/nodes/WGSLNodeParser.js",
+      "size": 500,
+      "sha256": "eb8c8bb893a503ce802eeaf4486d6e83dec60493c28eb90ecd57056ccae31474"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUAttributeUtils.js",
+      "size": 18633,
+      "sha256": "6228fd0583f93be5f7c0d90c7884bb7dfc30123f51e73a053f495342b721d253"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUBindingUtils.js",
+      "size": 15882,
+      "sha256": "672012285ccdc7b75883e3d34ac50902904d2f122e4af4b84f8b6e7be2de3ba0"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUCapabilities.js",
+      "size": 861,
+      "sha256": "3ab09e8313fc3e39188e04e2cb244f04da8900995535bf4fa32070be92baa6c5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUConstants.js",
+      "size": 8584,
+      "sha256": "80093ba158428ad402e588819cdd51f4b6e5ee1d81e93f516d4fc7099983b269"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUPipelineUtils.js",
+      "size": 27170,
+      "sha256": "a64c1483f368ca722d78ccbc18a8573f187ef6a7eece08c95bbb27347c383454"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUTexturePassUtils.js",
+      "size": 14209,
+      "sha256": "f80f264a219dbef6bc1e780e5d0875194ee65466802a3c5756b491c4959125d6"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUTextureUtils.js",
+      "size": 58474,
+      "sha256": "79163b154d17a1c14f6f00139b0d3f396f3b774cff30d4770efb2765e7f7c454"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUTimestampQueryPool.js",
+      "size": 8526,
+      "sha256": "c633c5ebf03d8104b3144ebd65fe513f5408cdf67e2f32457e800c103e4f9857"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/utils/WebGPUUtils.js",
+      "size": 7740,
+      "sha256": "54ee6e65519d66aa708585eb92ec1f99f494f7a06b83d2845913ae701a8e8f94"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/WebGPUBackend.js",
+      "size": 99101,
+      "sha256": "5451ca99ff8f701bc1ce00e8112206317d7ee3da5743aeb76ce11bc666e9edcd"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webgpu/WebGPURenderer.js",
+      "size": 5300,
+      "sha256": "98a819e23bf0d212c83c5cad1f35e9477f40b24eecb6e171eb548277f2c61716"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webxr/WebXRController.js",
+      "size": 9209,
+      "sha256": "c41b3c76803227685d734f2609ed4be032cab00173023f4cba717442dc0cf575"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webxr/WebXRDepthSensing.js",
+      "size": 3125,
+      "sha256": "75c2a79fdb8d88192a4b71fe752ab64bb7914fa75d68790a320aa7d4f303a3d5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/renderers/webxr/WebXRManager.js",
+      "size": 26370,
+      "sha256": "10d1913460f081da40e10c9d0a1a7596cdc9d5ad30c81ee89c0a0f1e417b498f"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/scenes/Fog.js",
+      "size": 2016,
+      "sha256": "76621fe49f8cab60854fece08ab94560d7aed7e5aa54f4528f9bc24d29cf02b1"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/scenes/FogExp2.js",
+      "size": 1607,
+      "sha256": "c1fbafffb04670fc17fc64ec313c5209a0bdc7191a064fd50d8a3e8ac30ff43c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/scenes/Scene.js",
+      "size": 4538,
+      "sha256": "e5af9d178f2681dd76845eac9a562cfad07e4a8897d8ef95d03f4c7639613369"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/CanvasTexture.js",
+      "size": 1417,
+      "sha256": "f6258ea9f08f511b79c86c530665747f7152e5345abbfe4dff7d7ea60bca634b"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/CompressedArrayTexture.js",
+      "size": 2695,
+      "sha256": "06cf26c21505b474e762c7c95e32d5f741e2541ae12d210e86e3430927dd86e9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/CompressedCubeTexture.js",
+      "size": 1123,
+      "sha256": "7a8266c421b691d3bd1fc6829b4029ed06978e77707f45ba45460bfa9b0e7cfa"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/CompressedTexture.js",
+      "size": 2607,
+      "sha256": "c99109bee7941815fc0dd78b3546039a217d5e232880388fb4b56072f0dca47c"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/CubeDepthTexture.js",
+      "size": 2211,
+      "sha256": "845d2d09064eb356ad08ac9e7f56c1f47b8c233d3bc7a9237a6f44641f40282a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/CubeTexture.js",
+      "size": 2143,
+      "sha256": "3d53b1529eeea457a2a48f72ad68289b7df0a2fe0745a439a36a2d0245ef5231"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/Data3DTexture.js",
+      "size": 3211,
+      "sha256": "98e10ab38a0f6f43809ebd7b59223858cb12e13134a96b31f4a8d9279773cf60"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/DataArrayTexture.js",
+      "size": 3677,
+      "sha256": "62a1aa13d8c340e1b2d30cb408438687aedc313af8069e5e6d9cb9247405c92e"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/DataTexture.js",
+      "size": 2638,
+      "sha256": "a10fbc023df1dc0f797911c04b44930d56ced0007f996b3b7528aa7adc2a3dcc"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/DepthTexture.js",
+      "size": 2872,
+      "sha256": "58a583a0a463d3e6733cb5dc674073e512e17b71670bcc7e2d77e36169d9c5fb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/ExternalTexture.js",
+      "size": 939,
+      "sha256": "92b649e3178eedec7dd3ee55d47a5b34268eb77c8fdceda1b912949c00c78a35"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/FramebufferTexture.js",
+      "size": 2604,
+      "sha256": "d69a912415d7bcb1e39b184c50b159b53e4299a9cff47007181c0a8bc50d9908"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/HTMLTexture.js",
+      "size": 1841,
+      "sha256": "5f4f57f98377e164e915db2a529f56e04096d622fe25ee5357283b8ec6df6ad9"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/Texture.js",
+      "size": 20788,
+      "sha256": "d179d325016508ce769aec2eadfa3d125950b9bf64659221cfcd8c5d7372e7a3"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/TextureSource.js",
+      "size": 5318,
+      "sha256": "5e8ddf1c5b1df1378260251bd19b0a2a3cc2307fe5035da89a55ec74962cc0c5"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/VideoFrameTexture.js",
+      "size": 2062,
+      "sha256": "c4ec3a2f938fa884ef47b53aefb7686e3dbea6786d590b34e95ac17aad49d339"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/textures/VideoTexture.js",
+      "size": 3329,
+      "sha256": "1ff70de3a313d53cb3fd57e308f3664a650fd3247899651c2942bd2c20c17e2d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/Three.Core.js",
+      "size": 9936,
+      "sha256": "a78116be225f10bc6e801b8e53581815be9ef08d68b3f2d73b4808a9ac5d7a5a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/Three.js",
+      "size": 561,
+      "sha256": "935f59de685cf5030b2e2052c28aa81cdb09bfb75dc8720a8a898de72d3e203d"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/Three.Legacy.js",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/Three.Nodes.js",
+      "size": 285,
+      "sha256": "04d8bed32a130fe260a61cdf30a7c66163deeb1a73ad863ec6d7644fabdf0ff4"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/Three.TSL.js",
+      "size": 34,
+      "sha256": "1f922dd7207013864d2414ec9dfd9b34e8cc8049cda88c0d313b7682e26e44eb"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/Three.WebGPU.js",
+      "size": 3271,
+      "sha256": "05c869ec301de19f4423712694ca4ecf482b94e16204a8cf5259c693bcae5e5a"
+    },
+    {
+      "path": "assets/reference/source/vendor/three/src/utils.js",
+      "size": 13729,
+      "sha256": "a390dfe0eecc0d52a45a0a2454761204c8ff5f613c3b51e9864367bf4d9d1dfb"
+    },
+    {
+      "path": "assets/reference/source/vendor/THREE-LICENSE",
+      "size": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "assets/reference/source/vendor/upstream-build.cjs",
+      "size": 574,
+      "sha256": "ebd41260e4ae7bb359a31a8e68249d75875e5fe5b30dab09731065f0900f45c9"
+    },
+    {
+      "path": "assets/reference/source/vendor/upstream.json",
+      "size": 152731,
+      "sha256": "e206dc4b7023fce304e4292015e24c228da61f6deeab6ee4a51eaee33427edfe"
+    },
+    {
+      "path": "assets/reference/source/vendor/VPX-LICENSE",
+      "size": 18090,
+      "sha256": "67afd3eb2e06ca160f6f10ed88d849efef23798dcfd5139c991f14428e3c84cb"
+    },
+    {
+      "path": "references/cartridge-api.md",
+      "size": 7062,
+      "sha256": "c61349eae79421bd674918057afd6530554fe2e51a96d929a6ca93988699335e"
+    },
+    {
+      "path": "references/credits.md",
+      "size": 2226,
+      "sha256": "ea5db8bcccd61efcd02f424b94e4ac044a267ae283d020994f629479822f8e02"
+    },
+    {
+      "path": "references/field-guide.md",
+      "size": 5164,
+      "sha256": "c3140857806f9c0ee8b6fef8c22667147dcfaa01772fa60de437916900742737"
+    },
+    {
+      "path": "references/master-prompt.md",
+      "size": 61790,
+      "sha256": "3e8e1bafaf51888c7e1c1787ea002ae534d2c8e5ab3ada78bd18f1e8f56530ff"
+    },
+    {
+      "path": "scripts/contract.mjs",
+      "size": 2154,
+      "sha256": "0215aca02ff6fbf7469686f5f6dca5c9d9be735ec56180f8c60d7f8afd489537"
+    },
+    {
+      "path": "scripts/package.py",
+      "size": 4450,
+      "sha256": "bcc0e8a35b0cd72102853578d1bb8088e2b4145aa73eed968cbedecd7dd4070e"
+    },
+    {
+      "path": "scripts/prepare.mjs",
+      "size": 2523,
+      "sha256": "0448a32af1f5b5254b995b13aa2d13d59d506ced125c9a6e04fcb1829e83d89c"
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "size": 1690,
+      "sha256": "03504c54e88451e05baf29842447b86f76ad46273fabe916f3a1aa2e12ca4933"
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "size": 776,
+      "sha256": "c66bbc11961a7a08528a2874832b732b843ac370792f7ae90a0b42ed24f103b4"
+    },
+    {
+      "path": "scripts/workspace.mjs",
+      "size": 2355,
+      "sha256": "b88b106086d70bea80407f90c035869517e57ee2aed49d3e1b93dc0896971b07"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 3648,
+      "sha256": "7df27b032d81a86792321c74f9dd0c86209a2b78dc233194b1aa2fafa64c8fbe"
+    }
+  ]
+}

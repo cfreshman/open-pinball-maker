@@ -1,0 +1,51 @@
+:root{color-scheme:dark;background:#04070c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow:hidden;margin:0;width:100%;height:100%;overscroll-behavior:none}
+body{height:100vh;height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#arcade{position:relative;overflow:hidden;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;perspective:1850px;background:radial-gradient(ellipse at 50% 4%,#1b2533,#060911 67%,#0d1320 90%,#0a1019)}
+.machine{position:absolute;left:50%;top:0;width:min(60dvh,57vw);height:100%;transform:translate3d(calc(-50% + var(--dx,0px)),0,0) rotateY(var(--tilt,0deg)) scale(var(--size,1));isolation:isolate;outline:none;background:transparent;box-shadow:none;opacity:1}
+.machine.edge{pointer-events:none}
+
+#cabinet{opacity:1;z-index:2}
+.machine[role=button]{cursor:pointer!important}
+
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:700px),(pointer:coarse) and (orientation:portrait){
+ #arcade{perspective:1550px}
+ .machine{opacity:1;box-shadow:none}
+}
+
+
+
+canvas.chassis{top:calc(100% - 1px);left:-30%;width:160%;height:36.987%;pointer-events:none}
+
+.machine>canvas:first-child{clip-path:polygon(3% 0,97% 0,100% 1%,100% 10%,96% 13%,93.2% 13%,100% 84%,100% 100%,0 100%,0 85%,6.8% 13%,4% 13%,0 10%,0 1%)}
+#arcade{background:linear-gradient(180deg,#080718 0%,#171339 32%,#1c1451 46%,#100d30 58%,#100d25 77%,#150e35)}
+canvas.rug{top:45%;left:50%;bottom:auto;right:auto;transform-origin:50% 0;opacity:.84;mask-image:linear-gradient(transparent 0,#0009 23%,#000 53%)}
+
+#room,.arcade-floor{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%}
+.arcade-floor{pointer-events:none;overflow:visible}
+#room .machine{transform-origin:50% 50%}
+#arcade.moving #room{will-change:transform}
+
+
+#world{position:absolute;inset:0;pointer-events:auto;touch-action:none;width:100%;height:100%}#room[style*="hidden"]{pointer-events:none}
+@media(min-width:701px) and (pointer:fine){
+ .machine>canvas:first-child{clip-path:polygon(3% 0,97% 0,100% 1%,100% 10%,96% 13%,93.2% 13%,97.5% 57.9%,99.25% 58.1%,100% 58.7%,100% 60.1%,99.25% 60.8%,97.8% 61%,100% 84%,100% 100%,0 100%,0 85%,2.2% 61%,.75% 60.8%,0 60.1%,0 58.7%,.75% 58.1%,2.5% 57.9%,6.8% 13%,4% 13%,0 10%,0 1%)}
+}
+
+/* The lens and both canvas layers share the 1080 x 2040 glass. Fit
+   inside the actual safe area, even as Safari changes the bar height. */
+@media (max-width:700px),(pointer:coarse),(max-height:550px) {
+ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ #room{container-type:size}
+ #room .machine canvas.chassis{display:none}
+ #room .machine {
+    top:50%;
+    width:min(100%,calc(100cqh * 9 / 17));
+    height:auto;aspect-ratio:9/17;
+    transform:translate3d(-50%,-50%,0);
+ }
+}
+

@@ -1,0 +1,7 @@
+# Preserve hashes of all packaged runtime, reference and skill files on every platform.
+skills/** -text
+*.zip binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.pdf binary

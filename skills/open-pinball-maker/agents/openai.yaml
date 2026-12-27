@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Pinball Maker"
+  short_description: "Build and test a standalone 3D pinball cartridge"
+  default_prompt: "Use $open-pinball-maker to create a playable pinball cartridge from the title I provide."
