@@ -13,11 +13,17 @@ let browser
 try{
  const url=await Promise.race([once(server.stdout,'data').then(([b])=>b.toString().trim()),once(server,'exit').then(()=>{throw Error('Cannot serve directory')})])
  browser=await chromium.launch({headless:true,executablePath:process.env.OPM_CHROMIUM||undefined,args:['--mute-audio','--enable-unsafe-swiftshader']})
- for(const reducedMotion of ['reduce','no-preference'])for(const [width,height,scale] of [[393,793,3],[1366,900,1],[1920,1080,1]]){
+ for(const fallback of [false,true])for(const reducedMotion of ['reduce','no-preference'])for(const [width,height,scale] of [[393,793,3],[1366,900,1],[1920,1080,1]]){
    const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:scale,isMobile:scale===3,hasTouch:scale===3,reducedMotion})
    const errors=[]
    page.on('pageerror',e=>errors.push(e.message))
    try{
+     if(fallback)await page.addInitScript(()=>{
+       const original=HTMLCanvasElement.prototype.getContext
+       HTMLCanvasElement.prototype.getContext=function(type,...args){
+         return type.startsWith('webgl')?null:original.call(this,type,...args)
+       }
+     })
      await page.goto(url)
      await page.waitForFunction(()=>document.querySelector('#cabinet')?.dataset.mode==='credit',null,{timeout:45000})
      const locate=async()=>{
@@ -29,13 +35,20 @@ try{
      await locate()
      const t=await page.evaluate(()=>[devicePixelRatio,!!window.probe?.steel()])
      assert.equal(t[0],scale)
-     assert(t[1],'3D failed to initialize')
+     assert.equal(t[1],!fallback,'Unexpected display mode')
+     const surface=page.locator(fallback?'#flat':'#steel')
+     assert(await surface.isVisible(),'Playfield is hidden')
+     if(fallback)assert(await surface.evaluate(c=>{
+       const p=c.getContext('2d').getImageData(0,0,c.width,c.height).data
+       for(let i=3;i<p.length;i+=4000)if(p[i])return true
+       return false
+     }),'Empty fallback canvas')
      if(scale===3)await page.touchscreen.tap(196,418)
      else await page.mouse.click(width/2,height/2)
      await page.waitForFunction(()=>document.querySelector('#cabinet').dataset.mode==='ready')
      await locate()
      assert.deepEqual(errors,[])
-     console.log('OK',width,height,scale,reducedMotion)
+     console.log('OK',fallback?'2D':'3D',width,height,scale,reducedMotion)
    }finally{await page.close()}
  }
 }finally{server.kill();await browser?.close()}

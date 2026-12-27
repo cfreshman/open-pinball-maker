@@ -81,9 +81,10 @@ function select(chosen:number){
  root.dataset.activeSeat=String(index)
  place()
 }
+let ringUnavailable=false
 function size(){
  if(busy)return
- if(ring)ring.enable(!single.matches)
+ if(ring)ring.enable(!single.matches&&!ringUnavailable)
  room.style.visibility=ring?.active?'hidden':'visible'
  if(!ring?.active){
     const w=machines[index].offsetWidth
@@ -91,6 +92,7 @@ function size(){
     if(count===1&&!machines[0].querySelector('.chassis'))machines[0].append(views[0].factory.chassis(views[0].device,seats[0]))
  }
  select(index)
+ if(ring?.active&&!shared.renderer){ringUnavailable=true;return size()}
  if(ring?.active){
    for(let i=0;i<count;i++)mount(i)
    ring.view(index,0,0)

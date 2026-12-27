@@ -9,7 +9,7 @@ import {texCanvas,display,pads,plaque,scoreLine,head,foot,glassW,glassH} from '.
 import {rear,clamp,slug,name,board} from './table'
 declare const QA:boolean
 export function mount(cabinet:HTMLElement,device:any,active:boolean){
-const layer=cabinet.querySelector('canvas:first-child') as HTMLCanvasElement,flat=cabinet.querySelector('canvas:last-child') as HTMLCanvasElement
+const layer=cabinet.querySelector('canvas:first-child') as HTMLCanvasElement,flat=cabinet.querySelector('canvas:nth-child(2)') as HTMLCanvasElement
 let current=active
 const identity=cart.title+' Pinball'
 const seat=device.seat

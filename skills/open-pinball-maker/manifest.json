@@ -212,8 +212,8 @@
     },
     {
       "path": "assets/reference/play/engine/room.js",
-      "size": 26095,
-      "sha256": "2f5d9952ca000b46822ed1b9e21c7a0ba1164f3cd4c134803faf8d2e6b7e2f14"
+      "size": 26155,
+      "sha256": "3d15320dae863cf4922422a9e4688ef4ebb8446dddb513de0b2ef8faa8157af0"
     },
     {
       "path": "assets/reference/play/engine/sdk.js",
@@ -222,8 +222,8 @@
     },
     {
       "path": "assets/reference/play/engine/seat.js",
-      "size": 59784,
-      "sha256": "642a06776f9ac19ee88d342e4c64b651c2460eb6cb2636203896f6badb824099"
+      "size": 59786,
+      "sha256": "fe469fa36ddca884f01ce0ddea00903872911ae68b7c2f32c383e19f8cdf5f17"
     },
     {
       "path": "assets/reference/play/favicon.png",
@@ -257,8 +257,8 @@
     },
     {
       "path": "assets/reference/play/source.zip",
-      "size": 4512390,
-      "sha256": "2a77ac28c146a357c917f973396eba53e2a04dca811051c438c9745be8a87454"
+      "size": 4512434,
+      "sha256": "ed6813ca8bb407a982794502743e32d5fad33e43c1e32396d0f57fb77d76dc9a"
     },
     {
       "path": "assets/reference/play/SPACECADET-MIT-LICENSE.txt",
@@ -442,8 +442,8 @@
     },
     {
       "path": "assets/reference/source/engine/main.ts",
-      "size": 15858,
-      "sha256": "e667da5335b2024a4d40352674e8bf6febf782050796bbaa64a6628aa8575b3f"
+      "size": 15860,
+      "sha256": "076d4bf497c7832d44fd221f43dfafbee603669fd54409be96cb134f2590341d"
     },
     {
       "path": "assets/reference/source/engine/measure.ts",
@@ -472,8 +472,8 @@
     },
     {
       "path": "assets/reference/source/engine/room.ts",
-      "size": 7939,
-      "sha256": "b8fdc2aa5506c00a8c2b306493b17a1eece3f3ff623d699f6a35b662ec9ff779"
+      "size": 8055,
+      "sha256": "2c086b93893a153992451c2502209701eebdf709c46291c52748e7b35d8e8055"
     },
     {
       "path": "assets/reference/source/engine/scene.ts",
@@ -4607,8 +4607,8 @@
     },
     {
       "path": "references/field-guide.md",
-      "size": 5997,
-      "sha256": "719c22d59576b6f28f5ae62d5c0f2716dda1f09b845a3038ed847dba75b3e499"
+      "size": 6065,
+      "sha256": "1de44c24fa2b2549b407af4ba325020e08bd26bfdc5da544a51a4565d422e247"
     },
     {
       "path": "references/master-prompt.md",
@@ -4617,8 +4617,8 @@
     },
     {
       "path": "scripts/check-view.mjs",
-      "size": 2365,
-      "sha256": "843af554af19928166f30f6ccafc4409b00ebcc2145fa11273364cc47959bf49"
+      "size": 3067,
+      "sha256": "fbb17252d49bb1f159f2b92493d6c97bb2e81a59c4c0aee1a2514a14e0059226"
     },
     {
       "path": "scripts/contract.mjs",
