@@ -2,7 +2,8 @@ import {readFileSync as read,existsSync,realpathSync,statSync,lstatSync} from 'n
 import {resolve,relative,isAbsolute,sep,dirname,extname} from 'node:path'
 import assert from 'node:assert/strict'
 import {inflateSync,crc32} from 'node:zlib'
-import {sha,digest} from './fingerprints.mjs'
+import {sha,digest,builtStamps} from './fingerprints.mjs'
+import {timingChart} from './timing-chart.mjs'
 import {checkProvider} from './provider.mjs'
 const json=b=>JSON.parse(b.toString('utf8').replace(/^\uFEFF/,''))
 export const realText=s=>typeof s==='string'&&s.trim()&&!/^(n\/a|none|ok|pass|todo|yes|\.\.\.|unknown|tbd|placeholder|test)$/i.test(s.trim())
@@ -32,7 +33,7 @@ export function png(bytes){
  assert(pixels.length>=h,'Incomplete pixel stream')
  return {size:[w,h],pixels:sha(pixels)}
 }
-export function collect(root,stage,items,spec,passed,source){
+export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(root,'project/dist')){
  const saved={},seen=new Set()
  const put=(key,name,kind='record',prefix)=>{
    const p=local(root,name,prefix),b=read(p),ext=extname(p).toLowerCase(),d=sha(b)
@@ -56,6 +57,15 @@ export function collect(root,stage,items,spec,passed,source){
      if(ext==='.json')assert(Object.keys(json(b)).length,'Empty JSON data')
    }
    return result
+ }
+ const trace=(d,stamp,chart)=>{
+   assert(d?.version===1&&d.source?.[stamp]===source[stamp],'Rerun play-trace.mjs for the current '+stamp+' source')
+   assert(Array.isArray(d.credits)&&d.credits.some(g=>g.kind==='ordinary-credit'&&g.controls?.some(c=>c.action==='plunge')&&Array.isArray(g.contacts)&&Array.isArray(g.returns)&&Array.isArray(g.events)&&typeof g.complete==='boolean'),'Record ordinary real-launch credits, contacts and returns')
+   assert(Array.isArray(d.sweeps)&&d.sweeps.every(s=>s.kind==='artificial reconstructed or supplied feed'),'Keep timing sweeps separate from ordinary credits')
+   assert(d.method?.targets&&typeof d.method.targets==='object'&&Object.keys(d.method.targets).length,'Map the required physical target IDs using --targets')
+   assert(Array.isArray(d.targetCoverage)&&d.targetCoverage.length===new Set(Object.values(d.method.targets)).size,'Report required target reachability (including unreachable)')
+   assert(d.targetCoverage.every(q=>q.ordinary>0||q.observedSweep>0),'Required target not yet reached from ordinary play or its observed feed; inspect chart and rework')
+   assert(read(local(root,chart),'utf8')===timingChart(d),'Use the matching generated shot timing chart')
  }
  const base={}
  for(const [k,kind] of Object.entries(spec.evidence))base[k]=put(k,items?.[k],kind)
@@ -92,6 +102,8 @@ export function collect(root,stage,items,spec,passed,source){
    }
    for(const k of ['left','right'])words(base.flipperTrials[k],'feed success miss window recovery')
    words(base.flipperTrials,'overUnder ordinaryPlay referenceDifference')
+   trace(base.playTrace,'whitewood',items.playChart)
+   assert(base.playTrace.sweeps.some(s=>s.variants?.length>=3&&s.variants.every(v=>Array.isArray(v.trials)&&v.trials.length>1)),'Capture a timing sweep with adjacent timings and perturbed feeds')
  }
  if(stage==='rules'){
    const d=base.decisionReplays
@@ -99,6 +111,7 @@ export function collect(root,stage,items,spec,passed,source){
    for(const k of ['a','b'])words(d[k],'input contact return consequence')
    assert(d.a.input!==d.b.input&&d.a.consequence!==d.b.consequence,'Compare genuinely different inputs and consequences')
    list(base.wholeGames,'ordinary credits').forEach(g=>words(g,'input observed reached missed'))
+   trace(base.creditTrace,'rules',items.creditChart)
  }
  if(stage==='concept'){
    const meta=json(read(resolve(root,'artwork.json'))),provider=checkProvider(meta)
@@ -204,7 +217,17 @@ export function collect(root,stage,items,spec,passed,source){
  }
  if(stage==='release'){
    assert.deepEqual(base.phone.size,[1179,2379])
-   assert(base.desktop.size[0]>base.desktop.size[1])
+   assert.deepEqual(base.desktop.size,[1920,1080],'Capture the desktop at 1920 x 1080')
+   const receipt=base.captureReceipt
+   assert(receipt?.version===1&&receipt.tool==='check-view'&&Number.isFinite(Date.parse(receipt.createdAt)),'Run check-view.mjs into a fresh evidence directory')
+   assert(receipt.source===source.release,'Capture source differs; rerun check-view.mjs')
+   assert.deepEqual(receipt.build,builtStamps(buildRoot),'Capture build differs; rebuild and rerun check-view.mjs')
+   const expected=[];for(const fallback of [false,true])for(const reducedMotion of ['reduce','no-preference'])for(const viewport of [[393,793,3],[1366,900,1],[1920,1080,1]])expected.push({fallback,reducedMotion,viewport})
+   assert.deepEqual(receipt.cases,expected,'Incomplete check-view capture cases')
+   for(const key of ['phone','desktop']){
+     assert(receipt.views?.[key]?.file===key+'.png'&&receipt.views[key].sha256===saved[key].digest,'Capture image differs: '+key)
+     assert(items[key]===dirname(items.captureReceipt).split(sep).join('/')+'/'+key+'.png','Select the images from the matching check-view directory')
+   }
    words(base.playthrough,'credit launch decision miss recovery end replay')
    words(base.checks,'touch keyboard audio pause seats rendering motion limitations')
  }

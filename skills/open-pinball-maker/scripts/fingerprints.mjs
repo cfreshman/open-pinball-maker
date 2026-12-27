@@ -3,8 +3,8 @@ import {resolve,relative,sep,join} from 'node:path'
 import {readFileSync as read,existsSync as exists,readdirSync as files,lstatSync} from 'node:fs'
 export const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export const digest=p=>sha(read(p))
-export function inventory(project){
- const root=join(project,'cartridge'), entries=[]
+function tree(root){
+ const entries=[]
  function walk(d){
    if(lstatSync(d).isSymbolicLink())throw Error('No linked directories: '+d)
    for(const f of files(d,{withFileTypes:true})){
@@ -16,6 +16,14 @@ export function inventory(project){
  }
  if(exists(root))walk(root)
  return entries.sort(([a],[b])=>a<b?-1:a>b?1:0)
+}
+export const inventory=project=>tree(join(project,'cartridge'))
+export function builtStamps(root){
+ const manifest=JSON.parse(read(join(root,'cartridges/main/manifest.json')))
+ const main=digest(join(root,'cartridges/main/index.js'))
+ if(manifest.api!==1||manifest.main!=='index.js'||manifest.sha256!==main)throw Error('Invalid built cartridge')
+ const entries=tree(root).filter(([f])=>f!=='source.zip')
+ return {cartridge:sha(JSON.stringify(entries.filter(([f])=>f.startsWith('cartridges/main/')))),runtime:sha(JSON.stringify(entries)),main}
 }
 export const stamps=project=>{
  const entries=inventory(project)

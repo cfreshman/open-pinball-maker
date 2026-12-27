@@ -4626,14 +4626,19 @@
       "sha256": "0f47a30e852c82728dc0976f586a316fb4f25a5c2a7dd18564280be5400c6abd"
     },
     {
+      "path": "references/play-traces.md",
+      "size": 2429,
+      "sha256": "7c8661da8fcb7045e524ce438c8aff988c25ed182b6e3c0f43c9a649fc518132"
+    },
+    {
       "path": "references/production.md",
       "size": 11279,
       "sha256": "e1df4d0d0786287d1951e35a1c5c18ecd3c9c3e085d3c12259460d602c117499"
     },
     {
       "path": "references/self-review.md",
-      "size": 13924,
-      "sha256": "4dffbebf59ebcd4ad6001c3c51f0bc575fe23109da0f6f247db5a4d5822ba4cc"
+      "size": 15418,
+      "sha256": "1a16a01ff30d4d9e8a34c77f40e075ef54354f7bc5440ba2f53d50f954be9fe2"
     },
     {
       "path": "references/studio.md",
@@ -4642,8 +4647,8 @@
     },
     {
       "path": "scripts/check-view.mjs",
-      "size": 3543,
-      "sha256": "ed7bf4a78df290d4a3e9b4fcadf683a8a5e513b0482f1b2d7e71bf9ca2ace992"
+      "size": 4825,
+      "sha256": "fd9560d41fa7ac16722ad21a94701d9cc35d4843067ccdee60af49f3f1cf937c"
     },
     {
       "path": "scripts/compare.mjs",
@@ -4657,8 +4662,8 @@
     },
     {
       "path": "scripts/fingerprints.mjs",
-      "size": 1364,
-      "sha256": "482ba4d7f884ea2e46dcb1f202328724ca86dda2ec5f2b151102a1264d1f2c92"
+      "size": 1862,
+      "sha256": "0c0b12b341be73be98e94a4c95916cfeab23a55c34003bee37396396cb7dc1f7"
     },
     {
       "path": "scripts/hash.mjs",
@@ -4672,13 +4677,18 @@
     },
     {
       "path": "scripts/package.py",
-      "size": 4682,
-      "sha256": "eef3f2c879101226d3982b517d05d4afe5eb477260aa3db15aa135da31ed1a27"
+      "size": 4873,
+      "sha256": "ea12a4f5bbe851198b289328fe3b6bbfbea2a6b022ff60d8f49f3ebb08209a0e"
     },
     {
       "path": "scripts/plan-sheet.mjs",
       "size": 2150,
       "sha256": "f2133df6a4160e93cc4fd86c6f030fcad0de27d4cdecbdbcf64f33db902afa49"
+    },
+    {
+      "path": "scripts/play-trace.mjs",
+      "size": 10632,
+      "sha256": "e14e87515755cc1fabce7f5f8bd05f8a43ccf2f34758842c4a32758a89cd58a9"
     },
     {
       "path": "scripts/prepare.mjs",
@@ -4687,8 +4697,8 @@
     },
     {
       "path": "scripts/proof.mjs",
-      "size": 13564,
-      "sha256": "ebdeb62275efa55ee0bd6d467c73c2dca39d6a9225c972002e7f0357d31d6270"
+      "size": 16254,
+      "sha256": "8a1fdf926682126a0c86e9342f10ee00ee52575d9b0fc216865de11cfe809dbc"
     },
     {
       "path": "scripts/provider.mjs",
@@ -4697,8 +4707,8 @@
     },
     {
       "path": "scripts/review.mjs",
-      "size": 14512,
-      "sha256": "176355e62103f74a809aaaa600974d58eae552ea3f10ebf15505a5b044df131c"
+      "size": 14703,
+      "sha256": "53d907a91ba71b083863c8f733191e5ddaf36699dc0209cec9e03c86e94decd6"
     },
     {
       "path": "scripts/serve.mjs",
@@ -4716,6 +4726,11 @@
       "sha256": "c3d68232f6cba5fe2084a732882c08b5fb037b8b2d35e69725a3550d4e43f625"
     },
     {
+      "path": "scripts/timing-chart.mjs",
+      "size": 4959,
+      "sha256": "e809f99e2eb8575f1a5bf96bfa84bd9a5352d4bf27da1f37e7d9fde1f4a6e028"
+    },
+    {
       "path": "scripts/verify.mjs",
       "size": 776,
       "sha256": "c66bbc11961a7a08528a2874832b732b843ac370792f7ae90a0b42ed24f103b4"
@@ -4727,8 +4742,8 @@
     },
     {
       "path": "SKILL.md",
-      "size": 7565,
-      "sha256": "9a45343dc714a4b0a65f02bdd446cb2689a732dcc40bd3b36715701f991fc896"
+      "size": 7844,
+      "sha256": "7aa6b8e6201acebb4b0e7dc43eb85f01666c2e5a847fa490781a0aed5aee6f11"
     }
   ]
 }

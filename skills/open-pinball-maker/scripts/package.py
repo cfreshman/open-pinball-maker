@@ -68,6 +68,8 @@ def main():
         run([node,'test/contract.mjs'],cwd=build,check=True)
         run([npm,'test'],cwd=build,check=True)
         run([node,'configure.mjs','main'],cwd=build,check=True)
+        # Rebuild from copied source and match the exact runtime/cartridge that was captured.
+        run([node,'scripts/review.mjs','verify',str(build/'dist')],cwd=root,check=True)
         game=out/'game'
         copy(build/'dist',game)
         pack(source,game/'source.zip')
@@ -76,7 +78,7 @@ def main():
         for name in ('design','rules','evidence','HANDOFF.md'): copy(root/name,out/name)
         copy(root/'reviews',out/'reviews')
         copy(root/'artwork.json',out/'artwork.json')
-        run([node,'scripts/review.mjs','verify'],cwd=root,check=True)
+        run([node,'scripts/review.mjs','verify',str(game)],cwd=root,check=True)
         pack(out,work/'portable.zip')
         out.rename(release)
         (work/'portable.zip').rename(release.with_suffix('.zip'))

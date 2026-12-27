@@ -1,6 +1,6 @@
 ---
 name: open-pinball-maker
-description: "Do you remember 3D Pinball Space Cadet?"
+description: Build an original playable 3D pinball game and portable API 1 cartridge from a title or creative brief; use for new themed pinball tables, or focused repairs of existing Open Pinball Maker cartridges.
 ---
 
 # Open Pinball Maker
@@ -45,7 +45,7 @@ The same independent builder designs, plays, criticizes, repairs and retests the
 
 1. Start with a physical shot diagram, switch ledger and scoring loop. Build the whitewood in the shipping camera. Prove entrances, misses, returns, catches, countershots and recoveries using actual flipper inputs. From the same starting position, show two deliberate shots that change the next decision. Test what players can choose early and how those choices change later opportunities. Change the geometry before investing in art.
 2. Author table-specific mechanisms, print, lamps, sound cues, rules, displays, and fallback inside `project/cartridge/`. Keep the host intact. Build each playfield around its own geometry. Preserve the maker's tool, cost and media constraints. Use original or authorized materials. Keep attribution with the source.
-3. Run `npm ci` and `npm test` inside the project. Add table-specific tests. Play through credit, launch, scoring, a complete objective, drain, pause, replay, and a second instance. Inspect actual desktop and 393 × 793 CSS pixel, 3× player views. Verify full motion with both OS motion preferences. Check that lamps guide the shot you can physically make.
+3. Run `npm ci` and `npm test` inside the project. Add table-specific tests. Play through credit, launch, scoring, a complete objective, drain, pause, replay, and a second instance. Inspect actual desktop and 393 × 793 CSS pixel, 3× player views. Run `node scripts/check-view.mjs project/dist evidence/final` for fresh paired captures and their source/build receipt. Verify full motion with both OS motion preferences. Check that lamps guide the shot you can physically make.
 4. Save a map, rules, reviewed player views, reproducible cases and `HANDOFF.md` in the assignment folder. From there run `python scripts/package.py` and `node scripts/serve.mjs release/game`. Test the packaged result. Deliver the preview, a first-shot tip, source, cartridge, test scope and any unresolved issue. Publish only when the maker authorizes it.
 
 For a focused repair, reproduce it first, patch the cartridge in its private workspace and test neighboring behavior. Keep earlier creative choices intact unless the requested change requires revising them.

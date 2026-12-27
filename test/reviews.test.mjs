@@ -6,6 +6,7 @@ import {readFileSync as read,writeFileSync as write,existsSync,cpSync,mkdirSync,
 import {join,dirname} from 'node:path'
 import {tmpdir} from 'node:os'
 import {fileURLToPath} from 'node:url'
+import {timingChart} from '../skills/open-pinball-maker/scripts/timing-chart.mjs'
 import {stamps,digest,sha} from '../skills/open-pinball-maker/scripts/fingerprints.mjs'
 const skill=fileURLToPath(new URL('../skills/open-pinball-maker/',import.meta.url))
 const full=process.env.OPM_TEST_PACKAGE==='1'
@@ -86,9 +87,23 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    e.launchData=put('evidence/trials.json',{neutral:digest(p(e.playerBlockout)),launch:digest(p(e.launchPaths)),source:stamps(p('project')).whitewood,tables:[{name:'Deep Space',trials},{name:'Fixture',trials}]})
  }
  assert.match(reject({...white,evidence:{...e,playerBlockout:'design/a.svg'}}),/actual PNG/)
+ if(full){
+   put('design/targets.json',{'rule:pop':'Pop bank'})
+   script('play-trace','--targets','design/targets.json','--out','evidence/trace.json','--seeds','44423','--credit-ms','60000','--feeds-per-side','1','--step-ms','20')
+   e.playTrace='evidence/trace.json';e.playChart='evidence/trace-timing.svg'
+   const trace=readj(e.playTrace)
+   assert(trace.credits.some(g=>g.controls.some(c=>c.action==='plunge')))
+   assert(trace.credits.some(g=>g.contacts.some(c=>c.powered)))
+   assert(trace.sweeps.some(s=>s.variants.some(v=>v.trials.some(t=>t.contact))))
+ }else{
+   e.playTrace=put('evidence/trace.json',{version:1,source:stamps(p('project')),credits:[{kind:'ordinary-credit',controls:[{action:'plunge'}],contacts:[],returns:[],events:[],complete:false}],method:{targets:{'rule:pop':'Pop bank'},step:2},targetCoverage:[{target:'Pop bank',ordinary:1,ordinaryAfterContact:1,observedSweep:0,fixtureSweep:0}],sweeps:[{kind:'artificial reconstructed or supplied feed',feed:{side:0,vx:0,vy:8,origin:'artificial fixture'},start:0,end:20,variants:[{delta:0,trials:[{pressAt:0,pressPosition:1},{pressAt:2,pressPosition:2}]},{delta:-3,trials:[{},{}]},{delta:3,trials:[{},{}]}]}]})
+   e.playChart='evidence/trace-timing.svg';write(p(e.playChart),timingChart(readj(e.playTrace)))
+ }
+ assert.match(reject({...white,evidence:{...e,playTrace:put('evidence/stale-trace.json',{version:1,source:{whitewood:'wrong'}})}}),/Rerun play-trace/)
+ write(p('evidence/bogus-chart.svg'),img(930));assert.match(reject({...white,evidence:{...e,playChart:'evidence/bogus-chart.svg'}}),/matching generated shot timing chart/)
  submit(white)
  const rules=prepare('rules')
- rules.evidence={decisionReplays:put('rules/paired.json',{start:'Test paired feed',a:fields('input contact return consequence','A'),b:fields('input contact return consequence','B')}),wholeGames:put('evidence/plays.json',[fields('input observed reached missed')]),liveObjective:cp('assets/player/green-objective.png','evidence/observed.png')}
+ rules.evidence={decisionReplays:put('rules/paired.json',{start:'Test paired feed',a:fields('input contact return consequence','A'),b:fields('input contact return consequence','B')}),wholeGames:put('evidence/plays.json',[fields('input observed reached missed')]),liveObjective:cp('assets/player/green-objective.png','evidence/observed.png'),creditTrace:e.playTrace,creditChart:e.playChart}
  assert.match(no('before-art'),/rules/)
  submit(rules)
  assert.match(no('before-art'),/Ask the maker/)
@@ -160,10 +175,18 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    release.evidence={
      phone:'evidence/final/phone.png',
      desktop:'evidence/final/desktop.png',
+     captureReceipt:'evidence/final/capture.json',
      playthrough:put('evidence/playthrough.json',fields('credit launch decision miss recovery end replay')),
      checks:put('evidence/checks.json',fields('touch keyboard audio pause seats rendering motion limitations'))
    }
+   assert.match(reject({...release,evidence:{...release.evidence,phone:cp('assets/player/phone-3x.png','evidence/stale-phone.png'),desktop:cp('assets/process/04-art-directions.png','evidence/bogus-desktop.png')}}),/Capture the desktop|Capture image differs/)
+   const good=read(p(release.evidence.captureReceipt)),receipt=JSON.parse(good)
+   for(const [field,expected] of [['source',/Capture source differs/],['build',/Capture build differs/]]){
+     put(release.evidence.captureReceipt,{...receipt,[field]:'wrong'});assert.match(reject(release),expected)
+   }
+   write(p(release.evidence.captureReceipt),good)
    submit(release)
+   mutate(release.evidence.phone,/Reopen release/,'verify')
    assert.match(yes('verify'),/All six/)
    mutate('project/cartridge/credits.html',/Reopen release/,'verify')
    write(p('HANDOFF.md'),'Disposable integration fixture. Not a design review.')

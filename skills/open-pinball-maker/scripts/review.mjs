@@ -21,7 +21,7 @@ const stages={
  },
  whitewood:{
   compare:'assets/process/03-real-player-blockout.png',
-  evidence:{playerBlockout:'capture',launchPaths:'image',launchData:'json',flipperTrials:'json'},
+  evidence:{playerBlockout:'capture',launchPaths:'image',launchData:'json',flipperTrials:'json',playTrace:'json',playChart:'image'},
   prompts:{
    ordinaryLaunch:'Do strong launches sail around the perimeter? Compare paths before the first bat across actual spring variations.',
    returnGame:'Trace a deliberate shot from each hand through a mechanism to its next playable return. Where do weak shots and misses go?',
@@ -32,7 +32,7 @@ const stages={
  },
  rules:{
   compare:'assets/reference/source/reference/MISSIONS.md',
-  evidence:{decisionReplays:'json',wholeGames:'json',liveObjective:'capture'},
+  evidence:{decisionReplays:'json',wholeGames:'json',liveObjective:'capture',creditTrace:'json',creditChart:'image'},
   prompts:{
    decisions:'From one attainable situation, which two player decisions create different future opportunities?',
    repetition:'Can one safe shot, an automatic feed or a single repeated loop solve most of the game? Try it.',
@@ -62,7 +62,7 @@ const stages={
  },
  release:{
   compare:'assets/player/desktop.png',
-  evidence:{phone:'capture',desktop:'capture',playthrough:'json',checks:'json'},
+  evidence:{phone:'capture',desktop:'capture',captureReceipt:'json',playthrough:'json',checks:'json'},
   prompts:{
    firstCredit:'What can a fresh player understand and choose before the first drain? Play a full credit without debugging or injected state.',
    weakestMoment:'Name the point most likely to make someone stop. Compare it directly to the reference and test the competing explanation.',
@@ -179,12 +179,13 @@ function main(){
    console.log('Reopened',arg,'and invalidated all later passes.')
    return
  }
+ const buildRoot=command==='verify'&&arg?resolve(arg):path('project/dist')
  const context=[]
  for(const item of passed){
    const name=item.stage
    try{
      check(item.source===activeSource(name,source),'Reviewed source changed')
-     const current=collect(root,name,item.evidence,stages[name],context,source)
+     const current=collect(root,name,item.evidence,stages[name],context,source,buildRoot)
      check(fileHash(current)===fileHash(item.files),'Evidence changed')
      if(name==='concept')check(digest(path('reviews/pre-art.json'))===item.preflight,'Pre-art record changed')
      context.push(item)
@@ -226,7 +227,7 @@ function main(){
    delete saved.files;delete saved.frozen
    if(item.verdict==='pass'){
      if(stage!=='map')check(exists(path('project/cartridge/index.ts')),'Build the playable cartridge first')
-     saved.files=collect(root,stage,item.evidence,spec,passed,source)
+     saved.files=collect(root,stage,item.evidence,spec,passed,source,buildRoot)
      if(stage==='concept')saved.preflight=digest(path('reviews/pre-art.json'))
      if(stage==='map')check(!rejected.has(saved.files.barePlan.digest),'Revise the rejected layout before passing')
      const prev=previous[stage]

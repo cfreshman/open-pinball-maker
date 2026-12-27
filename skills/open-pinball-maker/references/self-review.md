@@ -67,6 +67,14 @@ With Playwright and Chromium available as described in the field guide, the comp
 
 Use more strengths, real starts, multiple seeds, different approach speeds and both flippers. Use the headless simulator for further experiments. The actual browser comparison is required. If tooling is unavailable, restore it before passing. Do not claim a visual review if you cannot inspect the screen.
 
+Run the headless diagnostic from the assignment root after building:
+
+```sh
+node scripts/play-trace.mjs --targets design/shot-targets.json --out evidence/whitewood-trace.json
+```
+
+It records ordinary seeded credits using real spring and delayed flipper controls, actual powered `cadetImpact` contacts, and subsequent returns; its separate timing sweeps reconstruct observed feeds in fresh Machines, with adjacent timing offsets and lateral perturbations. See [play traces](play-traces.md) for mapping destinations and reproducing a miss. Inspect the adjacent generated `-timing.svg` in both elapsed-time and visible ball-position panels against the [Space Cadet timing chart](../assets/engineering/timing-windows.png), compare contiguous practical windows at similar normalized feed speeds, and account for every required target (including unproved and unreachable shots). Attach trace and chart to the whitewood review, repeat after substantive rules changes for the rules review, and explain actual choices and limitations. Never count a reconstructed feed as a successful ordinary credit.
+
 Look for plateaus in the launch response, repeated empty orbits, dead-end channels and weak shots that fail to roll back. A consistently controlled skill shot is valuable when the player can also choose a meaningfully different result. A noisy bounce through a bare area is still bare. Show contiguous timing ranges and useful returns under modest input error. Test the actual failed feed after each repair. Reopen the map if the lived routes are materially simpler than the diagram.
 
 ## 3 · Rules and feedback, before finishing the presentation
@@ -92,5 +100,7 @@ Reject a great poster surrounded by generic rails, empty expanses masked by a lo
 ## 6 · Release, with the sales pitch removed
 
 Build the exact candidate in a clean folder. Play a full credit and replay with ordinary input. Try both controls at once, missed plunges, cancellation, pause, sound, lost focus, changing seats and late-game recovery. Inspect desktop and phone, with both OS motion settings. Compare the weakest stretch of ordinary play and the weakest visual area directly with Deep Space. Ask whether an unfamiliar player has a good reason to launch again. A demo, successful fixture, large test suite or polished concept is insufficient evidence.
+
+Capture the final private build with `node scripts/check-view.mjs project/dist evidence/final` (choose a new directory on each retest). Inspect its actual phone and desktop PNGs and use those paths plus `capture.json` as the captureReceipt. The receipt binds both image hashes, the reviewed cartridge source and the complete served runtime; packaging independently rebuilds and verifies those bytes.
 
 Record a candid verdict. The package tool will refuse an unfinished sequence. After packaging, open the actual archive, retest the entry and check the cartridge against the standalone payload. If anything changed, reopen the affected checkpoint.
