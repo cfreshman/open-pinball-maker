@@ -124,6 +124,14 @@ Make scoring auditable. Trace a credited shot to the exact contact that earned i
 
 Use a separate, written board definition for IDs, scoring, mission stages and lamp groups. Keep shared code responsible for the mechanics of progression. If the current runner cannot express a good idea, compose or replace that logic inside your cartridge and test that behavior. No external game runtime, foreign controller or second hidden board should decide play. Keep all state and rules inspectable by a future maintainer.
 
+### Prove that the player gets to choose
+
+Plan for a moment early in an ordinary credit when a player can reasonably want either of two shots. Describe what the player sees before choosing, what each route risks, which opportunity it opens, and what remains possible on a miss. Make at least one consequence persist into the next decision. Let the player influence what they pursue as the game develops. The mechanism belongs to your theme. It might be a physical diversion, a deliberate trade between competing objectives, or an earned change to the next return. There is no need to copy the reference’s selection system.
+
+Replay the same attainable starting situation with different flipper input. Preserve both traces. Mark the first different contact, subsequent ball path, lamp or display response, and how each branch changes what is worth aiming at next. Distinguish a choice that changes play from two switches that award different totals on the way to the same fixed task. If the only plan is always “follow the next flashing light,” revisit the rules or geometry while the table is still easy to reshape.
+
+Then check progression across whole games. Record which opportunities the player could see, attempt, qualify for and complete. Look for interesting mechanisms almost nobody encounters, long waits for mandatory shots, and goals that can be won by accident before they are understood. Use controlled feeds to prove later branches and normal games to judge their reachability. State what the controller actually tried. A scripted playthrough measures that strategy. Do not present its success rate as a human playtest.
+
 ### Lamp logic is part of the rules
 
 Build lamps and switches into the first functional model. Every cue gets an actual ID, surface, function, meaning and test. Make the idle, available, selected, active, earned, warning, blocked, timed-out and reset states legible. Use color, rhythm, motion and shape consistently. Use lit motion along an entire relevant route rather than an unrelated blinking cluster. During play, distinguish a current instruction from ambient lights. A short celebration must hand back the real goal. Never let idle decoration counterfeit a lit objective or obscure the next shot.

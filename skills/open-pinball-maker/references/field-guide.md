@@ -32,7 +32,7 @@ Make a disposable copy of `assets/reference/source/` outside the read-only bundl
 | `native-table-windows.mjs` and `handoff-checks.mjs` | 2,886 side, speed and press combinations. 696 have a tracked first switch. The current progression trace is the full-run comparison. |
 | `rules-audit.mjs`, `kick-return.mjs` | Twelve sets, repeat credit, safety and tilt, plus 100 returns per side with a separate check for failed assisted returns. |
 
-Recreate the test method for your own playfield. Choose your own shots and expected outcomes. Preserve input traces. Tests of switches alone cannot prove a human can hit one. A replay of seeded feeds cannot establish how long normal games last.
+Recreate the test method for your own playfield. Include a paired replay from the same ordinary starting position. Change the input, record which switch the ball reaches first and show what becomes available next. Report which goals an ordinary playthrough actually reaches and what you only proved with fixtures. Choose your own shots and expected outcomes. Preserve input traces. Tests of switches alone cannot prove a human can hit one. A replay of seeded feeds cannot establish how long normal games last.
 
 ## A complete handoff
 

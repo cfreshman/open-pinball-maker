@@ -4607,13 +4607,13 @@
     },
     {
       "path": "references/field-guide.md",
-      "size": 5732,
-      "sha256": "2c3e17a948e54adfdc929ee1368db84f4c19e8aee4717d178a358cb9b93f29a5"
+      "size": 5997,
+      "sha256": "719c22d59576b6f28f5ae62d5c0f2716dda1f09b845a3038ed847dba75b3e499"
     },
     {
       "path": "references/master-prompt.md",
-      "size": 63926,
-      "sha256": "857424badc42d6892ab1c7ce893b81b344504df90ed8bcc0599092f2d3b7c45d"
+      "size": 65565,
+      "sha256": "f4e01628088c2adadcb75c95bf83d240f3e8e176251eda749afbeba2e4079406"
     },
     {
       "path": "scripts/check-view.mjs",
@@ -4657,8 +4657,8 @@
     },
     {
       "path": "SKILL.md",
-      "size": 5135,
-      "sha256": "6fb7ecefa2ec798859352771735f3eb5a1401f6cf678a381a436a3233280be43"
+      "size": 5310,
+      "sha256": "72def5ea9b15c5832990f2ce7404029e22a9165ac16fb64c9a321354a7ba0cdb"
     }
   ]
 }
