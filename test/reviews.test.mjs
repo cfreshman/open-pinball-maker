@@ -56,6 +56,10 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  script('image-tool',provider,'--available','--authorized')
  yes('before-idea')
  const form=readj("reviews/draft.json"), paths=form.evidence
+ const prompt=read(p(paths.prompt),'utf8')
+ assert.match(prompt,/photorealistic/)
+ assert.match(prompt,/pinball machine named "Deep Space"/)
+ for(const value of Object.values(plan))assert(!prompt.includes(value),'Early prompt leaked the builder’s design assumptions')
  assert.equal(digest(p(paths.base)),digest(p('assets/engineering/bases/extra-left.png')))
  assert.match(reject({...study,evidence:paths}),/Missing or empty/)
  cp('assets/player/mission-selection.png',paths.vision)

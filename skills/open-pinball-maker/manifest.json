@@ -4662,8 +4662,8 @@
     },
     {
       "path": "references/ideation.md",
-      "size": 6583,
-      "sha256": "3ebe3f409104a271d5cf5260b343c0e4bbccce7ab36dfa95f7a88eaa7213571a"
+      "size": 7201,
+      "sha256": "779f543b9bce7b835667d8de66f906a3d8cab487428b17fe3902e12033918a0e"
     },
     {
       "path": "references/lower-field.md",
@@ -4672,8 +4672,8 @@
     },
     {
       "path": "references/master-prompt.md",
-      "size": 72868,
-      "sha256": "ff97d4780af985c90d278252e595792593c077fb83f663db439e675d10b493ac"
+      "size": 73397,
+      "sha256": "902bd6dfed1e6a9c95ed2f7db0c0bff1ad139cd141c82772b973b292a2a00d67"
     },
     {
       "path": "references/play-traces.md",
@@ -4732,8 +4732,8 @@
     },
     {
       "path": "scripts/ideation.mjs",
-      "size": 5720,
-      "sha256": "665896e76cf58d667c16bf3d3401b87881b33b998503094621f7890444a593a0"
+      "size": 3945,
+      "sha256": "39b25ac9232e72dab35679701fe20732da5d08f438b2c92c9f9110ff981c14e5"
     },
     {
       "path": "scripts/illustration.mjs",
@@ -4817,8 +4817,8 @@
     },
     {
       "path": "SKILL.md",
-      "size": 9161,
-      "sha256": "ae84d90bdde913fe11b07ab1d89080aba107e490b1fff7d0351bbb9d9d7f2e45"
+      "size": 9690,
+      "sha256": "8874a83789218f493b69da765ef5917c3175951c23654a527f33bd0f551cf4da"
     }
   ]
 }
