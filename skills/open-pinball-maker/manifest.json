@@ -176,6 +176,11 @@
       "sha256": "e073877387ab521951b7ac0a813f1baba584e96886563fda330f286a64c05e7c"
     },
     {
+      "path": "assets/reference/assembly-examples.json",
+      "size": 1550,
+      "sha256": "978ebb825a5bea865414efdd24c84306bc014be5248ea7aeb1ddf842f3408613"
+    },
+    {
       "path": "assets/reference/play/apple-touch-icon.png",
       "size": 44781,
       "sha256": "4bf881df1be1b268b811410b433fa919727d02c0d76f74c548835b6bef78ab44"
@@ -4612,28 +4617,38 @@
     },
     {
       "path": "references/field-guide.md",
-      "size": 6563,
-      "sha256": "03a0702540614a2cab98f064390738fbbb6f03c2cb4d6cc36f04e13f1725fcf6"
+      "size": 6562,
+      "sha256": "a14ae93c5a1c3c8af706d48a5ba62f8cba04ca4842121375b33fe08f28e2c3f1"
     },
     {
       "path": "references/master-prompt.md",
-      "size": 68563,
-      "sha256": "c3c7da9b11f69a0053b2e37d0504c41096d89a5ffb9dd5db9c9192650283a03e"
+      "size": 69184,
+      "sha256": "0f47a30e852c82728dc0976f586a316fb4f25a5c2a7dd18564280be5400c6abd"
+    },
+    {
+      "path": "references/production.md",
+      "size": 11279,
+      "sha256": "e1df4d0d0786287d1951e35a1c5c18ecd3c9c3e085d3c12259460d602c117499"
     },
     {
       "path": "references/self-review.md",
-      "size": 11580,
-      "sha256": "83b77ff24a25de4282ceeeb74c49c307eaf3862ce10d1b7208fa0939be671d65"
+      "size": 13924,
+      "sha256": "4dffbebf59ebcd4ad6001c3c51f0bc575fe23109da0f6f247db5a4d5822ba4cc"
+    },
+    {
+      "path": "references/studio.md",
+      "size": 6276,
+      "sha256": "eae6db10e4b9886ce28b8b564facaee051039c0b5a5ee950e0973de977636992"
     },
     {
       "path": "scripts/check-view.mjs",
-      "size": 3067,
-      "sha256": "fbb17252d49bb1f159f2b92493d6c97bb2e81a59c4c0aee1a2514a14e0059226"
+      "size": 3543,
+      "sha256": "ed7bf4a78df290d4a3e9b4fcadf683a8a5e513b0482f1b2d7e71bf9ca2ace992"
     },
     {
       "path": "scripts/compare.mjs",
-      "size": 8086,
-      "sha256": "bd93de587ae0a9ce22e9af55d6aaa004855c3f0f07ed95437a026d028e684533"
+      "size": 8526,
+      "sha256": "48de8aff7262f4cfb5abd37b4c634f26aba660b8c21dfe764c94bc6ee7326e2a"
     },
     {
       "path": "scripts/contract.mjs",
@@ -4641,14 +4656,24 @@
       "sha256": "0215aca02ff6fbf7469686f5f6dca5c9d9be735ec56180f8c60d7f8afd489537"
     },
     {
+      "path": "scripts/fingerprints.mjs",
+      "size": 1364,
+      "sha256": "482ba4d7f884ea2e46dcb1f202328724ca86dda2ec5f2b151102a1264d1f2c92"
+    },
+    {
+      "path": "scripts/hash.mjs",
+      "size": 170,
+      "sha256": "e62e1681781b4197a449a98fa682a63170f152615178057bb46a1aa44f3e1b19"
+    },
+    {
       "path": "scripts/image-tool.mjs",
-      "size": 1613,
-      "sha256": "d8f3f509b770b84b15b04e1a5468c40fbb3fa46194b1681f537ed0c1b7afce25"
+      "size": 1783,
+      "sha256": "c59486ad12cc8efcde9ae16db582ba3a94b8719031994e0f5402deb367f7c3fc"
     },
     {
       "path": "scripts/package.py",
-      "size": 4623,
-      "sha256": "73642b358d66ad17db668042a9a008c5dcb03e08d3af01d7b4030674267f7446"
+      "size": 4682,
+      "sha256": "eef3f2c879101226d3982b517d05d4afe5eb477260aa3db15aa135da31ed1a27"
     },
     {
       "path": "scripts/plan-sheet.mjs",
@@ -4661,14 +4686,34 @@
       "sha256": "a8008a485e4d2384ea64b2b48db4e310287953a16d61346c60af63c56deb9839"
     },
     {
+      "path": "scripts/proof.mjs",
+      "size": 13564,
+      "sha256": "ebdeb62275efa55ee0bd6d467c73c2dca39d6a9225c972002e7f0357d31d6270"
+    },
+    {
+      "path": "scripts/provider.mjs",
+      "size": 927,
+      "sha256": "ead6e8f6c408e570e854ab625543d62cdb48c6a05c6c7d6731a422d0ad928592"
+    },
+    {
       "path": "scripts/review.mjs",
-      "size": 12642,
-      "sha256": "f78da5c105724c8bbef60b29e535c98d660437336cb0fbe1678eda2b4458914c"
+      "size": 14512,
+      "sha256": "176355e62103f74a809aaaa600974d58eae552ea3f10ebf15505a5b044df131c"
     },
     {
       "path": "scripts/serve.mjs",
       "size": 1690,
       "sha256": "03504c54e88451e05baf29842447b86f76ad46273fabe916f3a1aa2e12ca4933"
+    },
+    {
+      "path": "scripts/studio-browser.mjs",
+      "size": 6114,
+      "sha256": "525e342e815b2f285d3b960e950e155160d9d528d2178f0f1857107cdff1cf17"
+    },
+    {
+      "path": "scripts/studio.mjs",
+      "size": 8898,
+      "sha256": "c3d68232f6cba5fe2084a732882c08b5fb037b8b2d35e69725a3550d4e43f625"
     },
     {
       "path": "scripts/verify.mjs",
@@ -4677,13 +4722,13 @@
     },
     {
       "path": "scripts/workspace.mjs",
-      "size": 2483,
-      "sha256": "4afaa2ac6a441a031aa52041b8f9a85b8bd99316eb1105445ef8304a8618deb7"
+      "size": 2633,
+      "sha256": "4a34d20debf772faeaf095cc5d4d3d45676229fbdb6870d779b09163f494b44a"
     },
     {
       "path": "SKILL.md",
-      "size": 6935,
-      "sha256": "e1e374e912a83528f226b13d83d2bad13b8caf86a0229296c64159df1a99e876"
+      "size": 7565,
+      "sha256": "9a45343dc714a4b0a65f02bdd446cb2689a732dcc40bd3b36715701f991fc896"
     }
   ]
 }

@@ -8,21 +8,22 @@ The name is your entire creative brief. Decide what it means. Derive the subject
 
 Work independently, all the way from the initial design to a tested release candidate, in this assignment. Deliver the game. A plan, design document, screenshot, static render, rules list, or populated code scaffold alone leaves the job unfinished. One assignment allows as many local iterations, rejected layouts and corrections as you need. Spend effort on the places where player control, visual clarity or delight will actually change. If an idea fails a test, fix its cause, test it again and keep going.
 
-## You own all five reviews
+## You own all six reviews
 
-The same builder designs, plays, criticizes, fixes and retests the game. Do not rely on a parent agent, another builder or the maker to rescue the layout. No outside approvals are needed for self-review. Read `references/self-review.md` before choosing a layout. Start `node scripts/review.mjs next` at each checkpoint. Try to disprove your strongest claims. Open the actual maps and player views alongside Deep Space. Record the strongest objection and the observed counterevidence. Submit `rework` or `pass` with `node scripts/review.mjs submit`. A failed checkpoint requires a correction and a retest before proceeding. Packaging requires the five recorded reviews. A script can verify evidence files, never the quality of your judgment.
+The same independent builder designs, plays, criticizes, repairs and retests the game. Never depend on a coordinator or the maker to catch flaws. No outside approval is needed for self-review. Read `references/self-review.md` and `references/production.md` before sketching. Run `node scripts/review.mjs next` at each checkpoint. Try to disprove your strongest claim with an actual comparison. Record the objection and evidence. Use `node scripts/review.mjs submit` for rework or pass. A failure requires correction and retesting. The package checks six records, linked artifacts and source revisions. Your judgment determines whether this game deserves a pass.
 
-1. **Map.** Before implementation, compare competing bare plans at the same ball scale. Draw the ordinary plunge and both returns. Reject a bare playfield or a perimeter ride that routinely skips it.
-2. **Whitewood.** Test the complete neutral machine. Compare the actual ball paths across launch strengths, opposing flippers, misses and recoveries. Reopen the map if the physical game falls short.
-3. **Rules.** Try to beat the game with a single routine. Show how deliberate choices alter later play, and verify cues, switches, rewards and meaningful access in real credits. Run `node scripts/review.mjs before-art` before generating any image. Finish all three passes and record the maker’s tool choice first.
-4. **Craft.** Compare the playable object in the same camera with and without the print. Reject an illustration doing the work of the models, or an attractive assembly that gets in the way of play.
-5. **Release.** Judge a cold start, a whole game and replay. Revisit the weakest experience, both viewports and both motion preferences. Resolve serious issues before handoff.
+1. **Map.** Compare genuinely different bare plans with the measured Space Cadet layout used by Deep Space at the same ball scale. Challenge every region for destinations, branches, changes of level, crossings, captures, returns, side sets, launch contacts and realistic aiming angles. Keep a deliberately open control area with circular progress lights. Reject a bypass launch, giant passive zone or reward-only difference.
+2. **Whitewood.** Build the entire playable neutral machine before art. Play both boards side by side. Compare ordinary, weak and hard starts, both flippers, misses, underpasses, decks and recoveries. Judge how the routes feel, what choices arise and which parts of the playfield are actually used.
+3. **Rules.** Try to trivialize the game. Show how choices alter later play. Verify cues, switches, rewards and access in real credits. Run `node scripts/review.mjs before-art` only after the first three reviews and tool authorization.
+4. **Concept.** Use the same actual neutral 3D player-camera capture and a substantial map-specific brief to generate multiple compositionally independent full-board alternatives. Inspect, reject, revise and select. Generate a separate unlit flat print from the winner. Verify registration and remove printed hardware, shadows, lamps and perspective. Preserve generation provenance and the model inventory.
+5. **Craft.** Read `references/studio.md`. Build real meshes for each major assembly. Render every item alone, in the player camera and in the full board, before and after revision. Verify moving subparts, materials, mounts, ball contact, clearance and occlusion with print and lamp states varied. Reject an attractive scene that hides poor hardware or dull play.
+6. **Release.** Play a fresh credit through replay. Check both viewports, motion preferences and the weakest stretches of real play. Reopen earlier decisions for late failures.
 
 ## The maker chooses the image tool
 
-The image tool is the maker’s decision. A title alone is enough for the creative brief. Keep the tool decision separate. At the start of each new project check for a choice the maker explicitly gave for this work. If none, ask in chat, **“Which image generation tool would you like to use for this table’s artwork?”** Show the options actually available here, including using supplied art or proceeding without generated images. Never preselect a tool, silently inherit the computer’s default, or infer a choice from the example. Ask once and continue the physical layout, rules and tests while awaiting an answer. No answer means no image-generation call.
+The maker chooses the image generator. A title alone is enough to begin designing the game. If the maker has not explicitly chosen an available provider for this project, ask in chat, **“Which image generation tool would you like to use for this table’s artwork?”** Present only real available options. Never inherit a default or switch providers. Check availability, authorized cost and permission to share the inputs. Continue independent physical work while waiting. Without an authorized, working tool, explain the blocker and ask the maker. A complete release requires multiple genuinely generated full-board concepts and a separate generated print. Supplied materials may inform the design. They cannot replace these generation steps.
 
-Run `node scripts/image-tool.mjs` from the prepared assignment to read its status. Save the maker’s explicit answer with `node scripts/image-tool.mjs "their choice"` in that folder. A previously supplied answer counts. Respect later corrections. Before any render, verify the selected tool is available and matches the maker’s cost, data sharing and usage instructions. If unavailable, explain what is blocked and ask how they want to proceed. Do not change providers, send assets or incur unrelated costs on their behalf. Record only the tool choice, never credentials.
+Run `node scripts/image-tool.mjs` in the prepared assignment to read the choice. Record the explicit answer by passing the provider name. Only after verifying both facts use `node scripts/image-tool.mjs "chosen name" --available --authorized`. Use `--change` for a new explicit choice or `--blocked` if access is lost. Never put credentials here. These records do not grant permissions.
 
 This applies before making even a test picture. A drawing made by the game’s renderer, a projection of the physics geometry, and a screenshot of your working table can all be used to advance the engineering work while the artwork decision is pending.
 
@@ -200,7 +201,7 @@ Aim for the craft of a lavish illustrated arcade playfield. Use rich painted for
 
 Explore multiple compositionally different art directions on the same verified structure. Compare them side by side at true phone scale and against the reference. Change the choices of dominant silhouette, story moment, material family and relationship between printed art and raised toys. A color swap is not an independent concept. Evaluate the concepts against the same criteria. Pick a winner and retain the comparison with a short rationale. You do not need a round of player feedback to choose. Improve the winner if every candidate falls short.
 
-Recheck the maker’s saved artwork choice before proceeding. Use only the chosen tool and source material within the agreed scope. If the maker chose to supply art or skip image generation, respect that and use the approved route. A separate model session or outside paid service requires authorization. Leave the project’s image-tool choice unset until the maker answers. Never substitute a tool named in an earlier example, a generic preference or an archived art prompt.
+Require a current before-art receipt, the approved provider and the actual accepted blockout. Review the complete workflow and evidence fields in references/production.md. Do not generate art outside the authorized scope.
 
 For generated art, give the chosen tool the actual neutral player-view rendering of your working structure and a detailed written brief derived from the switch ledger. Describe every active element, the flow through it, what lights and moves, the clearance it needs and what the player must see next. Ask what real manufactured models, mechanisms and decorations would turn this into a finished physical machine. Keep ball paths and functional landmarks registered. Compare independent full-board directions against the structure and the original brief. After choosing a direction, make the separate unlit, print-only artwork. Inspect each result at player size. Build real solids, moving parts and lights in the game renderer. Keep stills as stills. Never present a concept, placeholder or unapproved substitute as the finished table.
 
@@ -220,6 +221,10 @@ The chosen concept is evidence for design and modeling. Extract a separate produ
 Use a flush circular central illustration in the open center. A convincing composition can be painted into a larger continuous field, as in the final reference. For a standalone medallion, use a square source with a perfectly inscribed circle reaching all four edges. Place essential subject matter inside that circle, with deliberate cropping and no padding. Check perspective, continuity, material joins, anatomy where relevant and the direction of illumination. Ensure the final projection still reads as a circular print on a tilted physical playfield. Inspect the actual mapped result at game scale. Run the actual ball across it. The ball must win.
 
 Put the title where it can be read without competing with mission lamps, multipliers or the flippers. Keep static copy exceptionally sparse. The digital display can give a short instruction. A target should look hittable. A spinner should look like a spinner. Do not plaster the board with repeated verbs, lane names, numbers or a printed explanation of each mechanism. Do not bake lit indicators into the print. Lock in the approved result of your own comparison and preserve it intact during narrow later material or lighting changes.
+
+**CHECKPOINT · CONCEPT**
+
+Complete the generated direction, selected print, registration and inventory review. Capture provenance for every generated output. Submit a passing concept verdict before beginning the final assemblies.
 
 ## 8. Turn the idea into actual 3D hardware
 
@@ -277,7 +282,7 @@ Use requestAnimationFrame for presentation and independent fixed simulation tick
 
 **CHECKPOINT · CRAFT**
 
-Review the complete interactive machine. Submit the craft verdict with real views and a close inspection of a working mechanism.
+Review the complete interactive machine. Submit the craft verdict with real views and the full per-assembly studio record for every major mechanism.
 
 ## 10. Review the real player experience
 

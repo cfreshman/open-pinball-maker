@@ -14,7 +14,7 @@ Ask Codex to install the skill from [this directory](https://github.com/cfreshma
 
 > Use $open-pinball-maker to build a game called “Your title”.
 
-A title alone is enough for the design. The skill asks which image generator you want before generating any artwork. It remembers your answer in that project and also supports using supplied art or declining image generation. You can also specify a mood, a physical mechanism, what should happen on a particular shot, or how difficult the game should be. The model designs the table, checks its geometry, builds it in the shared cabinet, then tests and packages it. You can run the same workflow yourself with the [master prompt](skills/open-pinball-maker/references/master-prompt.md). No image service or credentials are bundled.
+A title alone is enough for the design. The skill asks which image generator you want before generating any artwork. The builder can work on the layout while you decide. Finishing the table requires an available, authorized generator for the concept alternatives and a separate playfield print. You can also specify a mood, a physical mechanism, what should happen on a particular shot, or how difficult the game should be. The model designs the table, checks its geometry, builds it in the shared cabinet, then tests and packages it. You can run the same workflow yourself with the [master prompt](skills/open-pinball-maker/references/master-prompt.md). No image service or credentials are bundled.
 
 ## Play Deep Space locally
 
@@ -39,9 +39,9 @@ node scripts/workspace.mjs
 node scripts/image-tool.mjs
 ```
 
-The last command shows the current artwork question or saved choice. Record your answer with `node scripts/image-tool.mjs "your choice"`. Use `--change "new choice"` to revise it. This command only records the choice. It never starts a render.
+The last command shows the artwork question or saved choice. Record the selected tool with `node scripts/image-tool.mjs "your choice"`. Once you have verified availability, authority and cost, include `--available --authorized`. This command only records the choice. It never starts a render. Missing access blocks the art stage.
 
-Read `PROMPT.md` and the [adversarial self-review guide](skills/open-pinball-maker/references/self-review.md). Begin with `node scripts/review.mjs next`. The builder compares competing physical plans, tests the bare machine, challenges the rules, inspects the finished hardware and plays a complete release candidate. Each checkpoint needs a reasoned verdict and observed evidence. A failed review returns to the design, and the package command checks that all five passed.
+Read `PROMPT.md` and the [adversarial self-review guide](skills/open-pinball-maker/references/self-review.md). Begin with `node scripts/review.mjs next`. The builder compares competing physical plans, tests the bare machine, challenges the rules, compares generated art directions, inspects the finished hardware and plays a complete release candidate. Each checkpoint needs a reasoned verdict and observed evidence. A failed review returns to the design, and the package command checks that all six passed.
 
 Implement the game in `project/cartridge/`. The project includes the shared renderer, ball and flipper mechanics, cabinet, sound mixer, controls, source licenses and simulator. The cartridge owns the new geometry, collision events, rules, art, hardware, lamps and animated display. It is executable code. Only load cartridges from sources you trust.
 
@@ -69,7 +69,11 @@ From the prepared assignment run `node scripts/plan-sheet.mjs design/proposal.sv
 
 From the repository root, run `node --test test/reviews.test.mjs` with Node 24. This uses disposable synthetic review records to exercise an out-of-order submission, an unresolved defect, a rejected plan resubmitted unchanged, a revision, a missing image-tool choice, stale evidence, a changed cartridge and reopening an earlier decision. For the clean build and package checks, set `OPM_TEST_PACKAGE=1` before running the same test. That variant needs npm, Python 3.10+ and access to the locked dependencies. Set `OPM_PYTHON` if the interpreter command differs from `python`.
 
-The self-review process belongs to the builder. The journal checks order, presence of evidence, recorded objections and consistency. It cannot determine whether a criticism is honest, a map is interesting or a screenshot was inspected. Those are design judgments. The pre-art check runs when the builder invokes it. The tool does not intercept external services. Packaging verifies the five local reviews.
+The self-review process belongs to the builder. The journal checks order, presence of evidence, recorded objections and consistency. It cannot determine whether a criticism is honest, a map is interesting or a screenshot was inspected. Those are design judgments. The concept check requires a matching pre-art record. The tool does not intercept external services. Packaging verifies the six local reviews.
+
+## Inspect the hardware
+
+Use the [studio](skills/open-pinball-maker/references/studio.md) to render named components from the real cartridge in isolation and in the cabinet. The [production guide](skills/open-pinball-maker/references/production.md) covers evidence, source changes, tool choice, generation receipts and retesting. The full integration test requires Playwright, Chromium and npm. Fixtures use historical example assets and synthetic records solely to test data flow. They make no generator calls.
 
 ## Study the example
 

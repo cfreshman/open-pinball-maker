@@ -74,8 +74,9 @@ def main():
         copy(game/'cartridges/main',out/'cartridge')
         pack(out/'cartridge',out/'cartridge.zip')
         for name in ('design','rules','evidence','HANDOFF.md'): copy(root/name,out/name)
-        for item in (root/'reviews').glob('[0-9]*-*.json'):
-            copy(item,out/'reviews'/item.name)
+        copy(root/'reviews',out/'reviews')
+        copy(root/'artwork.json',out/'artwork.json')
+        run([node,'scripts/review.mjs','verify'],cwd=root,check=True)
         pack(out,work/'portable.zip')
         out.rename(release)
         (work/'portable.zip').rename(release.with_suffix('.zip'))

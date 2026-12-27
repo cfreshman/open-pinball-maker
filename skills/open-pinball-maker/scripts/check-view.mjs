@@ -4,8 +4,10 @@ import {fileURLToPath} from 'node:url'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import assert from 'node:assert/strict'
-import {resolve} from 'node:path'
-const require=createRequire(resolve('package.json'))
+import {resolve,join} from 'node:path'
+import {mkdirSync} from 'node:fs'
+const output=process.argv[3];if(output)mkdirSync(output)
+const require=createRequire(resolve('project/package.json'))
 const {chromium}=require(process.env.OPM_PLAYWRIGHT||'playwright')
 const script=fileURLToPath(new URL('./serve.mjs',import.meta.url))
 const server=spawn(process.execPath,[script,...process.argv.slice(2,3)],{windowsHide:true,stdio:['ignore','pipe','inherit']})
@@ -47,6 +49,10 @@ try{
      else await page.mouse.click(width/2,height/2)
      await page.waitForFunction(()=>document.querySelector('#cabinet').dataset.mode==='ready')
      await locate()
+     if(output&&!fallback&&reducedMotion==='no-preference'&&width!==1366){
+       await page.evaluate(async()=>{const art=new Image();art.src=arcade.views[0].cart.art;await art.decode();await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))})
+       await page.screenshot({path:join(output,scale===3?'phone.png':'desktop.png'),scale:'device'})
+     }
      assert.deepEqual(errors,[])
      console.log('OK',fallback?'2D':'3D',width,height,scale,reducedMotion)
    }finally{await page.close()}

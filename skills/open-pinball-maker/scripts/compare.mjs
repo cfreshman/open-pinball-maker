@@ -4,6 +4,7 @@ import {createRequire} from 'node:module'
 import {fileURLToPath} from 'node:url'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
+import {stamps,digest} from './fingerprints.mjs'
 import {resolve,join} from 'node:path'
 import {existsSync,mkdirSync,writeFileSync as save} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -11,10 +12,12 @@ const root=fileURLToPath(new URL('..',import.meta.url)), out=resolve(process.arg
 const paths=[join(root,'assets/reference/play'),resolve(process.argv[2]||'project/dist')]
 for(const d of paths)assert(existsSync(join(d,'cartridges/main/index.js')),'Missing built cartridge in '+d)
 assert(!existsSync(out),'Choose a fresh evidence directory')
-const require=createRequire(resolve('package.json'))
+const require=createRequire(resolve('project/package.json'))
 const {chromium}=require(process.env.OPM_PLAYWRIGHT||'playwright')
 const browser=await chromium.launch({headless:true,executablePath:process.env.OPM_CHROMIUM||undefined,args:['--mute-audio','--enable-unsafe-swiftshader']})
 const rows=[]
+const source=stamps(resolve(paths[1],'..')).whitewood
+let blockout
 async function inspect(d){
  const server=spawn(process.execPath,[join(root,'scripts/serve.mjs'),d],{windowsHide:true,stdio:['ignore','pipe','inherit']})
  try{
@@ -47,6 +50,7 @@ async function inspect(d){
          return {name:arcade.views[0].cart.title,uri:c.toDataURL('image/webp',.90)}
        })
        result.name=captured.name
+       if(bare&&d===paths[1])blockout=await page.screenshot({type:'png',scale:'device'})
        result[bare?'bare':'printed']=captured.uri
        if(bare)result.trials=await page.evaluate(async()=>{
          const {device,factory}=arcade.views[0],renderer=device.renderer
@@ -122,5 +126,7 @@ function svg(mode,power){
 }
 for(const mode of ['bare','printed'])save(join(out,mode+'.svg'),svg(mode))
 for(const p of powers)save(join(out,'launch-'+Math.round(p*100)+'.svg'),svg('bare',p))
-save(join(out,'trials.json'),JSON.stringify({method:'First ball only, physical launch, no flipper input. Hold the random draw constant per trial. Sample every 16 ms until a downward crossing of Y 1380, loss, return or 15 s. Projection uses 1080 x 2040 glass coordinates. Effect cues are not a complete switch log. Overlaid paths can coincide.',tables:rows.map(({name,trials})=>({name,trials}))},null,1))
+assert.equal(stamps(resolve(paths[1],'..')).whitewood,source,'Changed source during comparison')
+save(join(out,'blockout.png'),blockout)
+save(join(out,'trials.json'),JSON.stringify({source,neutral:digest(join(out,'blockout.png')),launch:digest(join(out,'launch-100.svg')),method:'First ball only, physical launch, no flipper input. Hold the random draw constant per trial. Sample every 16 ms until a downward crossing of Y 1380, loss, return or 15 s. Projection uses 1080 x 2040 glass coordinates. Effect cues are not a complete switch log. Overlaid paths can coincide.',tables:rows.map(({name,trials})=>({name,trials}))},null,1))
 console.log('Open both boards in',out,'. Inspect all five SVGs. These files have no automatic quality verdict.')

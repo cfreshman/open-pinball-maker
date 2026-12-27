@@ -1,0 +1,48 @@
+{
+  "assemblies": [
+    {
+      "id": "greenhouse",
+      "footprint": [
+        22,
+        -95,
+        372,
+        140
+      ],
+      "height": 130,
+      "span": 462,
+      "ball": [
+        194,
+        30,
+        18
+      ],
+      "silhouette": "Low arched conservatory with curved rails and tapered ends.",
+      "materials": "Transparent glazing, brass ribs, painted steel, individual green leaves.",
+      "construction": "Curved transverse ribs join two shaped base rails. Leaves and their central veins sit under the transparent roof.",
+      "mounting": "Pairs of rib feet screw into the plinth beside the shooter arch.",
+      "action": "The strip and service lights face the player. The plants stay inside their cover.",
+      "clearance": "Check the moving ball below the front lip at the end of the shooter arch."
+    },
+    {
+      "id": "receiver",
+      "footprint": [
+        695,
+        -24,
+        152,
+        172
+      ],
+      "height": 200,
+      "span": 352,
+      "ball": [
+        685,
+        125,
+        18
+      ],
+      "silhouette": "Concave reflector on a narrow turned base.",
+      "materials": "Ivory segments, brushed metal, brass rings and a luminous feed.",
+      "construction": "The reflector shell has a separate rear face, elevation hinge, feed arms and mast.",
+      "mounting": "The hinge and antenna pivot on the bolted base.",
+      "action": "The receiver moves as one assembly and the feed lights.",
+      "clearance": "Check the adjacent entry and sight line under the reflector."
+    }
+  ]
+}

@@ -3,12 +3,16 @@ import {readFileSync as read,writeFileSync as write,existsSync as exists,mkdirSy
 import {fileURLToPath} from 'node:url'
 import {dirname,resolve,relative,isAbsolute,sep} from 'node:path'
 import {createHash} from 'node:crypto'
+import {collect,local} from './proof.mjs'
+import {checkProvider} from './provider.mjs'
+import {stamps,digest} from './fingerprints.mjs'
 const root=realpathSync(dirname(fileURLToPath(import.meta.url))+'/..')
 const stages={
  map:{
   compare:'assets/engineering/physical-map.png',
-  evidence:{barePlan:'image',alternativePlan:'image',comparisonSheet:'image',routeLedger:'record'},
+  evidence:{barePlan:'image',alternativePlan:'image',comparisonSheet:'image',routeLedger:'json'},
   prompts:{
+   spatialEconomy:'Which zones are rich in interconnected opportunities? Why is the center open, and how is circular progression legible?',
    physicalDepth:'Where do live routes branch, cross, change height, affect each other or rejoin? Compare the same zones on the reference plan.',
    bypass:'Trace soft, medium and full launches to first flipper contact. Which parts can a ball completely bypass?',
    deadSpace:'Locate the largest bare or passive region in ball diameters. What physical decision does the open space support?',
@@ -17,17 +21,18 @@ const stages={
  },
  whitewood:{
   compare:'assets/process/03-real-player-blockout.png',
-  evidence:{playerBlockout:'image',launchPaths:'image',launchData:'record',flipperTrials:'record'},
+  evidence:{playerBlockout:'capture',launchPaths:'image',launchData:'json',flipperTrials:'json'},
   prompts:{
    ordinaryLaunch:'Do strong launches sail around the perimeter? Compare paths before the first bat across actual spring variations.',
    returnGame:'Trace a deliberate shot from each hand through a mechanism to its next playable return. Where do weak shots and misses go?',
+   feel:'Play both machines. Compare speed, agency, anticipation and flow after a miss and at an overpass.',
    trouble:'Which required shot has the worst practical timing or visibility? Check on a display-rate input grid.',
    coverage:'Which planned regions see no play? Reconcile the observed trajectories with the approved map.'
   }
  },
  rules:{
   compare:'assets/reference/source/reference/MISSIONS.md',
-  evidence:{decisionReplays:'record',wholeGames:'record',liveObjective:'image'},
+  evidence:{decisionReplays:'json',wholeGames:'json',liveObjective:'capture'},
   prompts:{
    decisions:'From one attainable situation, which two player decisions create different future opportunities?',
    repetition:'Can one safe shot, an automatic feed or a single repeated loop solve most of the game? Try it.',
@@ -35,19 +40,29 @@ const stages={
    signals:'Show an intended shot and an adjacent miss. Which ball movements, lamps, sounds and scores tell the difference?'
   }
  },
+ concept:{
+  compare:'assets/process/04-art-directions.png',
+  evidence:{brief:'record',artDirection:'json',inventory:'json'},
+  prompts:{
+    registration:'Where does the generated design deviate from the neutral camera and how did you correct it?',
+    contrast:'Compare independent compositions and identify why each rejected one loses at phone size.',
+    mechanism:'Which proposed forms remain buildable at full ball clearance? Which need revision?',
+    print:'Inspect the unlit print in register. Is the central circle quiet, the copy sparse and all working geometry separate?'
+  }
+ },
  craft:{
-  compare:'assets/player/phone-css.png',
-  evidence:{unprinted:'image',finished:'image',detail:'image'},
+  compare:'assets/player/greenhouse-detail.png',
+  evidence:{assemblyReviews:'json'},
   prompts:{
    silhouette:'Hide the print and display. Which physical forms still express the title and affect play?',
    comparison:'Compare both real player frames at native size. Where is the build visibly weaker in composition, manufactured detail, depth or readability?',
-   clearance:'Inspect the hero mechanism in motion and a ball under, over and behind hardware. What obstructs the next shot?',
+   clearance:'Inspect every major assembly alone, mounted and in motion and a ball under, over and behind hardware. What obstructs the next shot?',
    fidelity:'Which promises of the chosen concept survived in the playable object? Show a specific repair or justify a deliberate departure.'
   }
  },
  release:{
   compare:'assets/player/desktop.png',
-  evidence:{phone:'image',desktop:'image',playthrough:'record',checks:'record'},
+  evidence:{phone:'capture',desktop:'capture',playthrough:'json',checks:'json'},
   prompts:{
    firstCredit:'What can a fresh player understand and choose before the first drain? Play a full credit without debugging or injected state.',
    weakestMoment:'Name the point most likely to make someone stop. Compare it directly to the reference and test the competing explanation.',
@@ -60,6 +75,7 @@ const blockers={
  map:['ordinaryLaunchSkipsPlay','largeUnjustifiedBareZone','mostlyPassivePerimeter','cosmeticDifferencesOnly','noCredibleReturns'],
  whitewood:['commonPlungeBypassesField','unplayableOrTrappedFeed','mandatoryShotOnlyInFixtures','mapAndBallDisagree'],
  rules:['oneRoutineSolvesGame','noMeaningfulPlayerChoice','wrongSwitchEarnsCredit','objectiveUnclear'],
+ concept:['unavailableOrUnauthorizedGenerator','sameComposition','registrationDrift','bakedHardware','busyCenter','missingModelInventory'],
  craft:['printCarriesTheDesign','ballOrDestinationHidden','hardwareHasNoFunction','materialGapAtPlayerSize'],
  release:['unresolvedEarlierObjection','unplayableCreditOrReplay','criticalInputOrStateFailure','materialQualityGap']
 }
@@ -74,36 +90,6 @@ function inside(f,base=root){
 }
 const dir=path('reviews'), draft=path('reviews','draft.json')
 const asText=x=>typeof x==='string'&&!!x.trim()&&!/^(todo|tbd|n\/a|\.\.\.|pass|yes|none|unknown|ok)$/i.test(x.trim())
-function snapshot(){
- const base=path('project','cartridge')
- const entries=[]
- function scan(d){
-   for(const f of files(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){
-     const p=resolve(d,f.name)
-     check(!f.isSymbolicLink(),'Remove links in cartridge')
-     if(f.isDirectory())scan(p)
-     else if(f.isFile())entries.push([relative(base,p).split(sep).join('/'),sha(read(p))])
-   }
- }
- if(exists(base)){inside(base);scan(base)}
- return sha(JSON.stringify(entries))
-}
-function evidence(stage,items){
- const out={}
- for(const [k,kind] of Object.entries(stages[stage].evidence)){
-   const name=items?.[k]
-   check(typeof name==='string'&&/^(design|rules|evidence)\//.test(name)&&!name.includes('..')&&!name.includes('\\'),'Supply '+k+' under design/, rules/ or evidence/')
-   const target=path(name)
-   check(exists(target)&&statSync(target).isFile()&&statSync(target).size,'Missing or empty '+name)
-   inside(target)
-   if(kind==='image')check(/\.(png|jpg|jpeg|webp|svg|avif|pdf)$/i.test(name),'Supply an inspectable image for '+k)
-   const digest=sha(read(target))
-   check(!Object.values(out).some(i=>i.digest===digest),'Use distinct evidence for '+k)
-   check(digest!==sha(read(path(stages[stage].compare))),'Supply your own evidence, not the comparison file')
-   out[k]={name,digest}
- }
- return out
-}
 function validate(item){
  const s=stages[item.stage]
  check(s&&order.includes(item.stage),'Unknown checkpoint')
@@ -123,14 +109,37 @@ function validate(item){
  check(new Set(answers).size===answers.length,'Address each objection independently')
  check(new Set([item.counterevidence,item.strongestObjection,item.action,item.comparison].map(x=>x.trim().toLowerCase())).size===4,'Give distinct findings')
 }
+const fileHash=value=>sha(JSON.stringify(value))
+const failedDir=path('reviews','frozen')
+function freeze(item){
+ const frozen={}
+ const preserve=(key,name)=>{
+   if(typeof name!=='string'||!name||!exists(path(name)))return
+   const src=local(root,name,/^(?:design|evidence|rules|project\/cartridge)\//)
+   const bytes=read(src),d=sha(bytes)
+   if(!exists(failedDir))mkdir(failedDir)
+   inside(failedDir,dir)
+   if(!exists(resolve(failedDir,d)))write(resolve(failedDir,d),bytes,{flag:'wx'})
+   frozen[key]={name,digest:d}
+ }
+ for(const [k,v] of Object.entries(item.evidence||{}))preserve(k,v)
+ for(const [i,v] of (item.additionalFailures||[]).entries())preserve('extra'+i,v)
+ check(Object.keys(frozen).length,'Attach the failure and its actual evidence')
+ if(item.stage==='map')check(frozen.barePlan,'Attach the rejected plan')
+ return frozen
+}
+function activeSource(stage,s){
+ if(stage==='map')return fileHash(json(path('assignment.json')))
+ return s[stage]
+}
 function main(){
  check(exists(path('assignment.json')),'Run in a prepared assignment')
  const [command='status',arg,...words]=process.argv.slice(2)
  check(['status','next','submit','verify','reopen','before-art'].includes(command),'Use status, next, submit, before-art, verify or reopen')
  if(!exists(dir))mkdir(dir)
  inside(dir)
- const reports=files(dir).filter(f=>/^\d+-(map|whitewood|rules|craft|release)\.json$/.test(f)).sort((a,b)=>parseInt(a)-parseInt(b))
- let passed=[],previous={}
+ const reports=files(dir).filter(f=>/^\d+-[a-z]+\.json$/.test(f)).sort((a,b)=>parseInt(a)-parseInt(b))
+ const passed=[],previous={},rejected=new Set()
  const record=item=>write(resolve(dir,String(reports.length+1).padStart(3,'0')+'-'+item.stage+'.json'),JSON.stringify(item,null,2)+'\n',{flag:'wx'})
  for(const [i,name] of reports.entries()){
    inside(resolve(dir,name),dir)
@@ -143,30 +152,67 @@ function main(){
      check(item.stage===order[passed.length],'Skipped checkpoint')
      validate(item)
      if(item.verdict==='pass')passed.push(item)
+     else{
+       check(item.frozen&&Object.keys(item.frozen).length,'Missing frozen evidence')
+       for(const f of Object.values(item.frozen)){
+         check(/^[\da-f]{64}$/.test(f.digest),'Invalid archive digest')
+         const p=resolve(failedDir,f.digest)
+         inside(p,dir)
+         check(digest(p)===f.digest,'Frozen evidence changed')
+       }
+       if(item.stage==='map')rejected.add(item.frozen.barePlan.digest)
+     }
    }
    previous[item.stage]=item
  }
- const stage=order[passed.length], spec=stages[stage]
+ const stage=order[passed.length],spec=stages[stage],source=stamps(path('project'))
  if(command==='reopen'){
    check(order.indexOf(arg)>=0&&order.indexOf(arg)<passed.length&&words.length,'Use reopen <earlier-stage> "reason"')
-   check(!exists(draft),'Set aside the unfinished reviews/draft.json first')
-   record({stage:arg,verdict:'reopen',reason:words.join(' ')})
+   if(exists(draft)){
+     inside(draft,dir)
+     const pending=json(draft)
+     check(pending.stage===stage,'Stale draft from another checkpoint')
+     write(resolve(dir,'superseded-'+reports.length+'.json'),JSON.stringify(pending,null,2)+'\n',{flag:'wx'})
+     unlinkSync(draft)
+   }
+   record({stage:arg,verdict:'reopen',reason:words.join(' '),at:new Date().toISOString()})
    console.log('Reopened',arg,'and invalidated all later passes.')
    return
  }
+ const context=[]
  for(const item of passed){
-   const now=evidence(item.stage,item.evidence)
-   for(const [k,proof] of Object.entries(now))check(item.files?.[k]?.digest===proof.digest,'Changed '+proof.name+'. Reopen '+item.stage)
+   const name=item.stage
+   try{
+     check(item.source===activeSource(name,source),'Reviewed source changed')
+     const current=collect(root,name,item.evidence,stages[name],context,source)
+     check(fileHash(current)===fileHash(item.files),'Evidence changed')
+     if(name==='concept')check(digest(path('reviews/pre-art.json'))===item.preflight,'Pre-art record changed')
+     context.push(item)
+   }catch(e){throw Error('Reopen '+name+': '+e.message)}
  }
  if(command==='before-art'){
    check(passed.length>=3,'Missing self-review: '+stage+'. Correct the physical game before generating artwork.')
-   check(exists(path('artwork.json'))&&String(json(path('artwork.json')).choice||'').trim(),'Ask the maker which tool to use and record the answer before generating art.')
-   console.log('Three pre-art reviews recorded. Respect the saved choice and scope. This check grants no permission or spending authority.')
+   const meta=exists(path('artwork.json'))?json(path('artwork.json')):null
+   check(meta,'Ask the maker which generator to use')
+   const choice=checkProvider(meta)
+   const stamp={rules:passed[2].source,review:passed[2].at,choice:fileHash(meta),blockout:passed[1].files.playerBlockout.digest}
+   const f=path('reviews/pre-art.json')
+   if(exists(f)){
+     inside(f,dir)
+     const {at,...prior}=json(f)
+     if(fileHash(prior)===fileHash(stamp)){
+       console.log('Current pre-art receipt for',choice)
+       return
+     }
+   }
+   check(passed[2].all===source.release,'Source changed before rendering. Reopen the earliest affected checkpoint.')
+   check(passed.length===3,'Reopen concept for a new provider or blockout')
+   write(f,JSON.stringify({...stamp,at:new Date().toISOString()},null,2)+'\n')
+   console.log('Three pre-art reviews recorded. Use only',choice,'within the approved scope.')
    return
  }
  if(!stage){
-   check(passed.at(-1).cartridge===snapshot(),'Cartridge changed. Reopen the earliest affected checkpoint, at least release.')
-   console.log('All five self-reviews recorded. The builder owns the quality judgment.')
+   console.log('All six self-reviews recorded. The builder owns the quality judgment.')
    return
  }
  if(command==='verify')throw Error('Missing self-review: '+stage+'. Run node scripts/review.mjs next')
@@ -176,27 +222,20 @@ function main(){
    const item=json(draft)
    check(item.stage===stage,'Expected '+stage)
    validate(item)
-   const saved={...item,cartridge:snapshot(),at:new Date().toISOString()}
-   delete saved.failedEvidence;delete saved.rejectedPlan;delete saved.files
+   const saved={...item,source:activeSource(stage,source),all:source.release,at:new Date().toISOString()}
+   delete saved.files;delete saved.frozen
    if(item.verdict==='pass'){
-     saved.files=evidence(stage,item.evidence)
+     if(stage!=='map')check(exists(path('project/cartridge/index.ts')),'Build the playable cartridge first')
+     saved.files=collect(root,stage,item.evidence,spec,passed,source)
+     if(stage==='concept')saved.preflight=digest(path('reviews/pre-art.json'))
+     if(stage==='map')check(!rejected.has(saved.files.barePlan.digest),'Revise the rejected layout before passing')
      const prev=previous[stage]
      if(prev?.verdict==='rework'){
        check(asText(item.retest),'Explain what changed and repeat the failed case')
-       check(!prev.failedEvidence||Object.values(saved.files).some(q=>!prev.failedEvidence.includes(q.digest)),'Rework requires changed evidence')
-       if(stage==='map'&&prev.rejectedPlan)check(prev.rejectedPlan!==saved.files.barePlan.digest,'Revise the rejected layout before passing')
+       const old=new Set(Object.values(prev.frozen).map(x=>x.digest))
+       check(Object.values(saved.files).some(q=>!old.has(q.digest)),'Rework requires changed evidence')
      }
-     if(stage==='release')check(exists(path('project/cartridge/index.ts')),'Build the cartridge first')
-   }else{
-     if(stage==='map'){
-       const name=item.evidence?.barePlan
-       check(typeof name==='string'&&/^(design|evidence)\//.test(name),'Attach the rejected physical plan')
-       const p=path(name);inside(p)
-       check(statSync(p).isFile()&&statSync(p).size>0,'Save the rejected physical plan')
-       saved.rejectedPlan=sha(read(p))
-     }
-     try{saved.failedEvidence=Object.values(evidence(stage,item.evidence)).map(e=>e.digest)}catch{}
-   }
+   }else saved.frozen=freeze(item)
    record(saved);unlinkSync(draft)
    console.log(stage,item.verdict,'· next',item.verdict==='rework'?stage:order[passed.length+1]||'package')
    return
@@ -206,11 +245,11 @@ function main(){
  if(command==='next'){
    if(!exists(draft)){
      const blanks=keys=>Object.fromEntries(Object.keys(keys).map(k=>[k,'']))
-     const form={stage,reference:spec.compare,verdict:'',strongestObjection:'',comparison:'',counterevidence:'',action:'',unresolved:[],blockers:Object.fromEntries(blockers[stage].map(f=>[f,null])),findings:blanks(spec.prompts),evidence:blanks(spec.evidence)}
+     const form={stage,reference:spec.compare,verdict:'',strongestObjection:'',comparison:'',counterevidence:'',action:'',unresolved:[],findings:blanks(spec.prompts),blockers:Object.fromEntries(blockers[stage].map(f=>[f,null])),evidence:blanks(spec.evidence),additionalFailures:[]}
      if(previous[stage]?.verdict==='rework')form.retest=''
      write(draft,JSON.stringify(form,null,2)+'\n',{flag:'wx'})
    }
-   console.log('Complete reviews/draft.json after inspecting the actual evidence. Run node scripts/review.mjs submit.')
+   console.log('Inspect the evidence and fill in reviews/draft.json. Use node scripts/review.mjs submit.')
  }
 }
 try{main()}catch(e){console.error(e.message);process.exitCode=1}

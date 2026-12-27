@@ -1,111 +1,182 @@
-// Synthetic records exercise the journal, never game quality or a real assignment.
+// Disposable control fixtures only. No generator, external receipt or game-quality verdict.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
-import {readFileSync as read,writeFileSync as write,existsSync,cpSync,mkdtempSync,rmSync} from 'node:fs'
-import {join} from 'node:path'
+import {readFileSync as read,writeFileSync as write,existsSync,cpSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs'
+import {join,dirname} from 'node:path'
 import {tmpdir} from 'node:os'
 import {fileURLToPath} from 'node:url'
+import {stamps,digest,sha} from '../skills/open-pinball-maker/scripts/fingerprints.mjs'
 const skill=fileURLToPath(new URL('../skills/open-pinball-maker/',import.meta.url))
-test('Fresh title, comparison, rework, five independent decisions and invalidation',t=>{
- const temp=mkdtempSync(join(tmpdir(),'opm-review-'))
+const full=process.env.OPM_TEST_PACKAGE==='1'
+const fields=(keys,what='Test-only observation')=>Object.fromEntries(keys.split(' ').map(k=>[k,what+' '+k]))
+test('A new assignment rejects missing, stale, duplicate and incomplete reviews',t=>{
+ const temp=mkdtempSync(join(tmpdir(),'opm-stage-'))
  t.after(()=>rmSync(temp,{recursive:true,force:true}))
- const assignment=join(temp,'assignment'),at=f=>join(assignment,f)
- function call(root,cmd,args,success=true){
-   const r=spawnSync(process.execPath,[join(root,'scripts',cmd+'.mjs'),...args],{cwd:root,encoding:'utf8'})
-   assert.equal(r.status===0,success,r.stderr+r.stdout)
+ const root=join(temp,'assignment'),p=f=>join(root,f)
+ const run=(cmd,args,cwd=root,ok=true)=>{
+   const r=spawnSync(cmd,args,{cwd,encoding:'utf8'})
+   assert.equal(r.status===0,ok,(r.error||'')+' '+(r.stderr+r.stdout).slice(-950))
    return r.stdout+r.stderr
  }
- const yes=(...a)=>call(assignment,'review',a)
- const no=(...a)=>call(assignment,'review',a,false)
- const readDraft=()=>JSON.parse(read(at('reviews/draft.json')))
- const put=d=>write(at('reviews/draft.json'),JSON.stringify(d))
- call(skill,'prepare',['Deep Space',assignment])
- assert.equal(existsSync(at('artwork.json')),false)
- assert.match(read(at('PROMPT.md'),'utf8'),/Which image generation tool/)
- call(assignment,'workspace',[])
- assert.equal(existsSync(at('project/cartridge/index.ts')),false)
- assert.match(no('verify'),/map/)
- assert.match(no('before-art'),/map/)
- call(assignment,'image-tool',['Fixture generator'])
- assert.match(no('before-art'),/map/)
- const svg=x=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -144 960 1804"><circle cx="'+x+'" cy="125" r="25"/></svg>'
- write(at('design/a.svg'),svg(70));write(at('design/b.svg'),svg(730))
- call(assignment,'plan-sheet',['design/a.svg','design/a.svg'],false)
- call(assignment,'plan-sheet',['design/a.svg','design/b.svg'])
- assert.equal(read(at('design/comparison.svg'),'utf8').match(/<image /g).length,3)
- yes('next')
- const empty=readDraft()
- assert.equal(empty.stage,'map')
- put({...empty,stage:'craft'});assert.match(no('submit'),/Expected map/)
- put(empty);assert.match(no('submit'),/Choose pass/)
- const failed={...empty,verdict:'rework',strongestObjection:'Test failure',comparison:'Test comparison',action:'Test repair'}
- failed.evidence.barePlan='design/a.svg'
- put(failed);yes('submit')
- assert.match(no('verify'),/map/)
- let n=0
- function form(stage){
+ const script=(cmd,...a)=>run(process.execPath,['scripts/'+cmd+'.mjs',...a])
+ const yes=(...a)=>script('review',...a)
+ const no=(...a)=>run(process.execPath,['scripts/review.mjs',...a],root,false)
+ const readj=f=>JSON.parse(read(p(f)))
+ const put=(f,obj)=>{write(p(f),JSON.stringify(obj));return f}
+ const submit=d=>{put('reviews/draft.json',d);return yes('submit')}
+ const reject=d=>{put('reviews/draft.json',d);return no('submit')}
+ const cp=(source,dest)=>{cpSync(p(source),p(dest),{recursive:true});return dest}
+ const prepare=stage=>{
    yes('next')
-   const d=readDraft()
+   const d=readj('reviews/draft.json')
    assert.equal(d.stage,stage)
-   Object.assign(d,{verdict:'pass',strongestObjection:'Fixture objection',comparison:'Fixture comparison',counterevidence:'Fixture counterexample',action:'Fixture review action',retest:'Fixture retest'})
-   for(const key in d.blockers)d.blockers[key]=false
-   for(const key in d.findings)d.findings[key]='Fixture observation '+key
-   for(const key in d.evidence){
-     const f='evidence/'+(++n)+'-'+key+'.svg'
-     write(at(f),svg(n))
-     d.evidence[key]=f
-   }
+   Object.assign(d,{verdict:'pass',strongestObjection:'Test fixture objection',comparison:'Test reference comparison',counterevidence:'Test contrary observation',action:'Test corrective action',retest:'Test repeated inspection'})
+   for(const k in d.blockers)d.blockers[k]=false
+   for(const k in d.findings)d.findings[k]='Test finding '+k
    return d
  }
- const d=form('map')
- d.evidence.barePlan='design/a.svg'
- put(d);assert.match(no('submit'),/Revise the rejected layout/)
- write(at('design/revised.svg'),svg(350))
- d.evidence.barePlan='design/revised.svg'
- d.blockers.ordinaryLaunchSkipsPlay=true
- put(d);assert.match(no('submit'),/ordinaryLaunchSkipsPlay/)
- d.blockers.ordinaryLaunchSkipsPlay=false
- put({...d,unresolved:['Unresolved physical fault']});assert.match(no('submit'),/blocking/)
- put({...d,evidence:{...d.evidence,barePlan:'design/absent.png'}});assert.match(no('submit'),/Missing or empty/)
- put(d);yes('submit')
- assert.match(no('before-art'),/whitewood/)
- put(form('whitewood'));yes('submit')
- assert.match(no('before-art'),/rules/)
- put(form('rules'));yes('submit')
- assert.match(yes('before-art'),/Three pre-art/)
- rmSync(at('artwork.json'))
- assert.match(no('before-art'),/Ask the maker/)
- call(assignment,'image-tool',['No generated images'])
- assert.match(no('verify'),/craft/)
- put(form('craft'));yes('submit')
- write(at('project/cartridge/index.ts'),'// test marker')
- put(form('release'));yes('submit')
- assert.match(yes('verify'),/All five/)
- write(at('project/cartridge/index.ts'),'// marker changed')
- assert.match(no('verify'),/Cartridge changed/)
- yes('reopen','release','test amendment')
- cpSync(join(skill,'assets/reference/source/cartridge'),at('project/cartridge'),{recursive:true})
- put(form('release'));yes('submit')
- assert.match(yes('verify'),/All five/)
- if(process.env.OPM_TEST_PACKAGE==='1'){
-   cpSync(join(skill,'assets/reference/source/reference/MISSIONS.md'),at('rules/MISSIONS.md'))
-   write(at('HANDOFF.md'),'Temporary automated test only')
-   const p=spawnSync(process.env.OPM_PYTHON||'python',['scripts/package.py'],{cwd:assignment,encoding:'utf8'})
-   assert.equal(p.status,0,(p.stdout+p.stderr).slice(-1300))
-   assert(existsSync(at('release.zip')))
-   assert(existsSync(at('release/reviews/001-map.json')))
-   assert(existsSync(at('release/reviews/008-release.json')))
-   assert.deepEqual(read(at('release/cartridge/index.js')),read(at('release/game/cartridges/main/index.js')))
- }
- write(at('design/revised.svg'),svg(600))
- assert.match(no('verify'),/Reopen map/)
- yes('reopen','map','test change to earlier geometry')
+ run(process.execPath,['scripts/prepare.mjs','Deep Space',root],skill)
+ assert(!existsSync(p('artwork.json')))
+ script('workspace')
  assert.match(no('verify'),/map/)
  assert.match(no('before-art'),/map/)
- if(process.env.OPM_TEST_PACKAGE==='1'){
-   const r=spawnSync(process.env.OPM_PYTHON||'python',['scripts/package.py','blocked'],{cwd:assignment,encoding:'utf8'})
-   assert.notEqual(r.status,0);assert.match(r.stderr+r.stdout,/Missing self-review: map/)
-   assert(!existsSync(at('blocked.zip')))
+ const img=(n)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -144 960 1804"><circle cx="'+n+'" cy="125" r="25"/></svg>'
+ write(p('design/a.svg'),img(70));write(p('design/b.svg'),img(730))
+ run(process.execPath,['scripts/plan-sheet.mjs','design/a.svg','design/a.svg'],root,false)
+ const map=prepare('map')
+ assert.match(reject({...map,stage:'craft'}),/Expected map/)
+ assert.match(reject({...map,blockers:{}}),/unexamined/)
+ map.evidence={barePlan:'design/a.svg',alternativePlan:'design/b.svg',comparisonSheet:'design/comparison.svg',routeLedger:'design/ledger.json'}
+ submit({...map,verdict:'rework'})
+ assert.equal(read(p('reviews/frozen/'+sha(img(70))),'utf8'),img(70))
+ const inventory=readj('assets/reference/assembly-examples.json')
+ const regions=Object.fromEntries(['rear','left','center','right','lower'].map(r=>[r,fields('reference proposal destinations branches elevations crossings captureReturn aimWindow weakness',r)]))
+ put('design/ledger.json',{regions,assemblies:inventory.assemblies.map(a=>({id:a.id,role:'Test role '+a.id})),...fields('openCenter circularProgress sideSets ordinaryLaunch weakLaunch hardLaunch')})
+ script('plan-sheet','design/a.svg','design/b.svg')
+ assert.match(reject(map),/rejected layout/)
+ write(p('design/a.svg'),img(420))
+ assert.match(reject(map),/Wrong plan/)
+ map.evidence.comparisonSheet='design/fixed.svg'
+ script('plan-sheet','design/a.svg','design/b.svg',map.evidence.comparisonSheet)
+ assert.match(reject({...map,evidence:{...map.evidence,routeLedger:'design/comparison.svg'}}),/JSON record/)
+ assert.match(reject({...map,blockers:{...map.blockers,ordinaryLaunchSkipsPlay:true}}),/ordinaryLaunchSkipsPlay/)
+ submit(map)
+ assert.equal(read(p('reviews/frozen/'+sha(img(70))),'utf8'),img(70))
+ assert.match(no('before-art'),/whitewood/)
+ cp('assets/reference/source/cartridge','project/cartridge')
+ const model='project/cartridge/assemblies/orbital-hardware.ts'
+ mkdirSync(p('project/cartridge/assemblies'));mkdirSync(p('project/cartridge/rules'))
+ const original=read(p('project/cartridge/orbital-hardware.ts'),'utf8').replaceAll("from './","from '../").replaceAll("from '../engine/","from '../../engine/")
+ write(p(model),original)
+ write(p('project/cartridge/orbital-hardware.ts'),"export {observatory} from './assemblies/orbital-hardware'")
+ write(p('project/cartridge/rules/check.ts'),'// rule marker')
+ const white=prepare('whitewood'), e=white.evidence
+ e.flipperTrials=put('evidence/flips.json',{left:fields('feed success miss window recovery','Left'),right:fields('feed success miss window recovery','Right'),...fields('ordinaryPlay overUnder referenceDifference')})
+ if(full){
+   const npm=process.platform==='win32'?['cmd.exe',['/d','/c','npm','ci','--no-audit','--no-fund']]:['npm',['ci','--no-audit','--no-fund']]
+   run(...npm,p('project'))
+   run(process.execPath,['build.mjs'],p('project'))
+   script('compare','project/dist','evidence/map')
+   Object.assign(e,{playerBlockout:'evidence/map/blockout.png',launchPaths:'evidence/map/launch-100.svg',launchData:'evidence/map/trials.json'})
+ }else{
+   e.playerBlockout=cp('assets/player/phone-3x.png','evidence/neutral.png')
+   e.launchPaths=cp('design/fixed.svg','evidence/curves.svg')
+   const trials=[1,.5,.3].flatMap(power=>[.001,.5,.999].map(spring=>({power,spring,elapsed:16,track:[[0,1,2],[3,4,5]]})))
+   e.launchData=put('evidence/trials.json',{neutral:digest(p(e.playerBlockout)),launch:digest(p(e.launchPaths)),source:stamps(p('project')).whitewood,tables:[{name:'Deep Space',trials},{name:'Fixture',trials}]})
+ }
+ assert.match(reject({...white,evidence:{...e,playerBlockout:'design/a.svg'}}),/actual PNG/)
+ submit(white)
+ const rules=prepare('rules')
+ rules.evidence={decisionReplays:put('rules/paired.json',{start:'Test paired feed',a:fields('input contact return consequence','A'),b:fields('input contact return consequence','B')}),wholeGames:put('evidence/plays.json',[fields('input observed reached missed')]),liveObjective:cp('assets/player/green-objective.png','evidence/observed.png')}
+ assert.match(no('before-art'),/rules/)
+ submit(rules)
+ assert.match(no('before-art'),/Ask the maker/)
+ run(process.execPath,['scripts/image-tool.mjs','No generated images'],root,false)
+ put('artwork.json',{choice:'No generated images',available:true,authorized:true})
+ assert.match(no('before-art'),/maker-selected/)
+ const provider='Protocol fixture'
+ script('image-tool','--change',provider)
+ assert.match(no('before-art'),/availability/)
+ script('image-tool',provider,'--available','--authorized')
+ const mutate=(file,expect,cmd='before-art')=>{
+   const data=read(p(file));write(p(file),Buffer.concat([data,Buffer.from('\n')]))
+   assert.match(no(cmd),expect);write(p(file),data)
+ }
+ mutate('project/cartridge/index.ts',/Reopen whitewood/)
+ mutate('project/cartridge/rules/check.ts',/Reopen rules/)
+ mutate('design/a.svg',/Reopen map/)
+ yes('before-art')
+ const concept=prepare('concept')
+ assert.match(reject({...concept,stage:'craft'}),/Expected concept/)
+ const brief='Test greenhouse launch clearance. Test receiver return, lamp and material notes for protocol fixture only.'
+ write(p('design/brief.md'),brief)
+ const stamp=readj('reviews/pre-art.json')
+ const event=(output,receipt,inputSha256)=>({output,provider,model:'Test only',receipt:'synthetic-'+receipt,generatedAt:new Date().toISOString(),inputSha256,sha256:digest(p(output)),inspection:'Synthetic protocol test, no image generation.'})
+ const a=cp('assets/process/05-selected-direction.png','design/first.png')
+ const b=cp('assets/process/01-structure.png','design/other.png')
+ const art={...fields('registration quietCenter circularImage labelAudit hardwareScale selectionReason revision'),briefSha256:sha(brief),selected:'first',
+   concepts:[{...event(a,'a',stamp.blockout),id:'first',directionPrompt:'Test composition one',composition:'Fixture A',decision:'select'},{...event(b,'b',stamp.blockout),id:'second',directionPrompt:'Test composition two',composition:'Fixture B',decision:'reject'}],
+   print:{...event('project/cartridge/assets/print.png','print',digest(p(a))),prompt:'Fixture extraction',noLamps:true,noHardware:true,noPerspective:true,noCastShadows:true}}
+ concept.evidence={artDirection:put('design/generation.json',art),inventory:put('design/assemblies.json',inventory),brief:'design/brief.md'}
+ const badArt=(change,expected)=>{
+   const copy=structuredClone(art);change(copy);put('design/generation.json',copy)
+   assert.match(reject(concept),expected);put('design/generation.json',art)
+ }
+ badArt(q=>q.concepts.pop(),/multiple independent/)
+ badArt(q=>q.concepts[0].inputSha256='wrong',/Wrong provider or source/)
+ badArt(q=>q.concepts[1].receipt=q.concepts[0].receipt,/Reused receipt/)
+ badArt(q=>q.print.noHardware=false,/noHardware/)
+ badArt(q=>q.print.sha256='wrong',/mismatched image/)
+ put('design/assemblies.json',{assemblies:inventory.assemblies.slice(0,1)})
+ assert.match(reject(concept),/every planned/)
+ put('design/assemblies.json',inventory)
+ submit(concept)
+ mutate('design/generation.json',/Reopen concept/,'verify')
+ mutate('project/cartridge/assets/print.png',/Reopen concept/,'verify')
+ const craft=prepare('craft')
+ craft.evidence.assemblyReviews=put('evidence/parts.json',{assemblies:[{id:'receiver'}]})
+ assert.match(reject(craft),/every assembly/)
+ if(full){
+   // Apply two fixture-only geometry changes, render both, restore and re-render.
+   const study=original.replace('for(let i=1;i<15;i++){','for(let i=1;i<15;i+=2){').replace('for(let j=0;j<16;j++){\n       const a=j*tau/16','for(let j=0;j<16;j+=2){\n       const a=j*tau/16')
+   assert.notEqual(study,original)
+   write(p(model),study)
+   script('studio','--reference','evidence/before')
+   write(p(model),original)
+   script('studio','--reference','evidence/after')
+   const assemblySet=inventory.assemblies.map(({id})=>({id,...fields('silhouette construction mounting materials clearance contact occlusion interaction composition objection revision retest',id),verdict:'pass',before:'evidence/before/'+id+'/render.json',after:'evidence/after/'+id+'/render.json'}))
+   const set=assemblies=>put('evidence/parts.json',{assemblies})
+   set(assemblySet.map(a=>({...a,verdict:'rework'})))
+   assert.match(reject(craft),/rejected assembly/)
+   set(assemblySet.map(a=>({...a,before:a.after})))
+   assert.match(reject(craft),/distinct evidence/)
+   set(assemblySet)
+   submit(craft)
+   mutate('evidence/after/greenhouse/front-on.png',/Reopen craft/,'verify')
+   mutate(model,/Reopen craft/,'verify')
+   script('check-view','project/dist','evidence/final')
+   const release=prepare('release')
+   release.evidence={
+     phone:'evidence/final/phone.png',
+     desktop:'evidence/final/desktop.png',
+     playthrough:put('evidence/playthrough.json',fields('credit launch decision miss recovery end replay')),
+     checks:put('evidence/checks.json',fields('touch keyboard audio pause seats rendering motion limitations'))
+   }
+   submit(release)
+   assert.match(yes('verify'),/All six/)
+   mutate('project/cartridge/credits.html',/Reopen release/,'verify')
+   write(p('HANDOFF.md'),'Disposable integration fixture. Not a design review.')
+   run(process.env.OPM_PYTHON||'python',['scripts/package.py'])
+   assert(existsSync(p('release/reviews/frozen/'+sha(img(70)))))
+   assert(existsSync(p('release/reviews/007-release.json')))
+   assert.deepEqual(read(p('release/cartridge/index.js')),read(p('release/game/cartridges/main/index.js')))
+ }
+ yes('reopen','map','test early change')
+ assert.match(no('verify'),/map/)
+ assert.match(no('before-art'),/map/)
+ if(full){
+   assert.match(run(process.env.OPM_PYTHON||'python',['scripts/package.py','blocked'],root,false),/Missing self-review: map/)
+   assert(!existsSync(p('blocked.zip')))
  }
 })
