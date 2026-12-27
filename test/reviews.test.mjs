@@ -6,6 +6,8 @@ import {readFileSync as read,writeFileSync as write,existsSync,cpSync,mkdirSync,
 import {join,dirname} from 'node:path'
 import {tmpdir} from 'node:os'
 import {fileURLToPath} from 'node:url'
+import {question,spec} from '../skills/open-pinball-maker/scripts/independent-map.mjs'
+import {ideaBrief} from '../skills/open-pinball-maker/scripts/ideation.mjs'
 import {referenceLower,makePlan} from '../skills/open-pinball-maker/scripts/return-ledger.mjs'
 import {timingChart} from '../skills/open-pinball-maker/scripts/timing-chart.mjs'
 import {stamps,digest,sha} from '../skills/open-pinball-maker/scripts/fingerprints.mjs'
@@ -57,6 +59,14 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  yes('before-idea')
  const form=readj("reviews/draft.json"), paths=form.evidence
  const prompt=read(p(paths.prompt),'utf8')
+ const maker="A cartoon, on land. Keep it bright."
+ assert.equal(ideaBrief('Deep Space',plan),prompt)
+ assert.equal(ideaBrief('Deep Space',plan,maker),prompt+'Creative direction supplied by the maker\n'+maker+'\n')
+ const note=join(temp,'maker.txt'),guided=join(temp,'guided')
+ write(note,maker)
+ run(process.execPath,['scripts/prepare.mjs','Another name',guided,note],skill)
+ assert.equal(JSON.parse(read(join(guided,'assignment.json'))).makerBrief,maker)
+ assert(read(join(guided,'PROMPT.md'),'utf8').includes(maker))
  assert.match(prompt,/photorealistic/)
  assert.match(prompt,/pinball machine named "Deep Space"/)
  for(const value of Object.values(plan))assert(!prompt.includes(value),'Early prompt leaked the builder’s design assumptions')
@@ -74,10 +84,15 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  write(p('design/a.svg'),img(70));write(p('design/b.svg'),img(730))
  run(process.execPath,['scripts/plan-sheet.mjs','design/a.svg','design/a.svg'],root,false)
  const map=prepare('map')
+ assert.match(reject(map),/Answer yes or no/)
+ map.matchesDeepSpace='yes'
  assert.match(reject({...map,stage:'craft'}),/Expected map/)
  assert.match(reject({...map,blockers:{}}),/unexamined/)
  map.evidence={barePlan:'design/a.svg',alternativePlan:'design/b.svg',comparisonSheet:'design/comparison.svg',routeLedger:'design/ledger.json'}
- submit({...map,verdict:'rework'})
+ submit({...map,verdict:'pass',matchesDeepSpace:'no'})
+ assert.equal(readj('reviews/002-map.json').verdict,'rework')
+ assert.equal(readj('reviews/002-map.json').matchesDeepSpace,'no')
+ assert.match(yes('status'),/Next: map/)
  assert.equal(read(p('reviews/frozen/'+sha(img(70))),'utf8'),img(70))
  const inventory=readj('assets/reference/assembly-examples.json')
  const regions=Object.fromEntries(['rear','left','center','right','lower'].map(r=>[r,fields('reference proposal destinations branches elevations crossings captureReturn aimWindow weakness',r)]))
@@ -111,7 +126,37 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  invalidLower(d=>d.returnPlans.alternative.pivots[0][0]+=1,/same translated assembly/)
  invalidLower(d=>d.returnPlans.proposal.lanes.find(x=>x.kind==='extra-feed').source.kind='open-deck',/Orphan extra intake/)
 
+ // Disposable receipt fixtures only. No model call and no real quality verdict.
+ assert.match(reject({...map,independent:{verdict:'pass'}}),/Missing independent/)
+ const receiptFor=(design,density)=>{
+   const inputs=[digest(p('assets/engineering/board.svg')),digest(p('design/a.svg'))]
+   const key=sha(JSON.stringify([spec,...inputs]))
+   const base='reviews/independent/'+key+'/'
+   mkdirSync(p(base),{recursive:true})
+   const images=[cp('assets/engineering/bases/ordinary-only.png',base+'deep-space.png'),cp('assets/engineering/bases/extra-left.png',base+'proposal.png')].map(f=>digest(p(f)))
+   write(p(base+'question.txt'),question)
+   return put(base+'result.json',{key,spec,inputs,images,reviewer:'synthetic fixture',answer:{design,density,...fields('comparison counterexample uncertainty')}})
+ }
+ for(const [design,density,x] of [['yes','no',460],['no','yes',504]]){
+   receiptFor(design,density)
+   assert.match(submit(map),/map rework/)
+   assert.match(yes('status'),/Next: map/)
+   assert.match(reject(map),/rejected layout/)
+   write(p('design/a.svg'),img(x))
+   map.evidence.comparisonSheet='design/fixed'+x+'.svg'
+   script('plan-sheet','design/a.svg','design/b.svg',map.evidence.comparisonSheet)
+   assert.match(reject(map),/Missing independent/)
+ }
+ const accepted=receiptFor('yes','yes')
+ const raw=read(p(accepted))
+ write(p(accepted),JSON.stringify({...readj(accepted),answer:{design:'yes'}}))
+ assert.match(reject(map),/Invalid independent/)
+ write(p(accepted),raw)
+ assert.match(yes('independent'),/Independent pass/)
  submit(map)
+ write(p(accepted),Buffer.concat([raw,Buffer.from(' ')]))
+ assert.match(no('status'),/Independent review changed/)
+ write(p(accepted),raw)
  assert.equal(read(p('reviews/frozen/'+sha(img(70))),'utf8'),img(70))
  assert.match(no('before-art'),/whitewood/)
  cp('assets/reference/source/cartridge','project/cartridge')

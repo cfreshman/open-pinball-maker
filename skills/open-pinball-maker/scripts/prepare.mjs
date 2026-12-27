@@ -26,7 +26,7 @@ for(const item of selected){
  mkdirSync(dirname(out),{recursive:true})
  copyFileSync(src,out)
 }
-const meta=Buffer.from(JSON.stringify({title})+'\n')
+const meta=Buffer.from(JSON.stringify(brief?{title,makerBrief:brief}:{title})+'\n')
 writeFileSync(resolve(dest,'assignment.json'),meta)
 selected.push({path:'assignment.json',size:meta.length,sha256:hash(meta)})
 const guide=brief?template.replace(/The name is your entire creative brief.*?Use the exact name/,()=>[

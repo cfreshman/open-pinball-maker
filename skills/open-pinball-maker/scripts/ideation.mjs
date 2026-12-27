@@ -12,20 +12,20 @@ export function startIdea(root,form){
  if(!exists(f))save(f,{...Object.fromEntries(keys.map(k=>[k,''])),returnSource:''})
  form.evidence.idea=config
 }
-export function ideaBrief(title,d){
+export function ideaBrief(title,d,makerBrief=''){
  for(const k of keys)assert(typeof d[k]==='string'&&d[k].trim()&&!/^(none|n\/a|todo|unknown)$/i.test(d[k].trim()),'Describe '+k+' in design/idea.json')
  const layout=layouts[d.template]
  assert(layout?.pivots,'Use ordinary-only, extra-left or extra-right')
  if(layout.outlet)assert(d.returnSource?.trim()&&!/^(none|n\/a|todo|open-deck)$/i.test(d.returnSource),'A raised return needs a real planned supplier')
  else assert(!d.returnSource?.trim(),'Ordinary-only has no dedicated elevated return')
  // The builder's assignment notes guide the choice of base. They are not image instructions.
- return "Show a photorealistic view of a real, physically buildable commercial pinball machine named TITLE. Use the attached 3D cabinet and keep its framing, flippers, slings, launcher and returns in place. Fill the open playfield with an original design inspired by the title. Keep the circular illustration flush in its marked position. Invent the mechanisms, routes, artwork and lights yourself. Everything must fit and work under glass at the scale of the steel ball.".replace('TITLE',()=>JSON.stringify(title))+'\n'
+ return "Show a photorealistic view of a real, physically buildable commercial pinball machine named TITLE. Use the attached 3D cabinet and keep its framing, flippers, slings, launcher and returns in place. Fill the open playfield with an original design inspired by the title. Keep the circular illustration flush in its marked position. Invent the mechanisms, routes, artwork and lights yourself. Everything must fit and work under glass at the scale of the steel ball.".replace('TITLE',()=>JSON.stringify(title))+'\n'+(makerBrief?'Creative direction supplied by the maker\n'+makerBrief+'\n':'')
 }
 export function prepareIdea(root,dir,draft){
  const f=p=>resolve(root,p),form=data(draft)
  assert(form.stage==='ideation','Begin with node scripts/review.mjs next')
- const d=data(f('design/idea.json')),title=data(f('assignment.json')).title
- const brief=ideaBrief(title,d)
+ const d=data(f('design/idea.json')),{title,makerBrief}=data(f('assignment.json'))
+ const brief=ideaBrief(title,d,makerBrief)
  const input=f('assets/engineering/bases/'+d.template+'.png')
  const camera=data(f('assets/engineering/bases/cameras.json'))[d.template]
  assert(camera.webgl2&&camera.sha256===digest(input),'Use a verified 3D player-camera render')

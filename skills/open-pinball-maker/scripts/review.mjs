@@ -3,6 +3,7 @@ import {readFileSync as read,writeFileSync as write,existsSync as exists,mkdirSy
 import {fileURLToPath} from 'node:url'
 import {dirname,resolve,relative,isAbsolute,sep} from 'node:path'
 import {createHash} from 'node:crypto'
+import {independent,checkReceipt} from './independent-map.mjs'
 import {collect,local} from './proof.mjs'
 import {checkProvider} from './provider.mjs'
 import {stamps,digest} from './fingerprints.mjs'
@@ -106,11 +107,16 @@ function inside(f,base=root){
 }
 const dir=path('reviews'), draft=path('reviews','draft.json')
 const asText=x=>typeof x==='string'&&!!x.trim()&&!/^(todo|tbd|n\/a|\.\.\.|pass|yes|none|unknown|ok)$/i.test(x.trim())
+const parityQuestion="Is this map as well designed and as dense in playable opportunities as Deep Space?"
 function validate(item){
  const s=stages[item.stage]
  check(s&&order.includes(item.stage),'Unknown checkpoint')
  check(['pass','rework'].includes(item.verdict),'Choose pass or rework')
  for(const k of ['strongestObjection','comparison','action'])check(asText(item[k]),'Missing '+k)
+ if(item.stage==='map'){
+   check(['yes','no'].includes(item.matchesDeepSpace),'Answer yes or no to the Deep Space comparison')
+   check(item.matchesDeepSpace==='yes'||item.verdict==='rework','No requires map rework')
+ }
  if(item.verdict==='rework')return
  check(item.reference===s.compare,'Use the specified Deep Space reference')
  check(asText(item.counterevidence),'Give contrary evidence or choose rework')
@@ -148,10 +154,10 @@ function activeSource(stage,s){
  if(stage==='map'||stage==='ideation')return fileHash(json(path('assignment.json')))
  return s[stage]
 }
-function main(){
+async function main(){
  check(exists(path('assignment.json')),'Run in a prepared assignment')
  const [command='status',arg,...words]=process.argv.slice(2)
- check(['status','next','submit','verify','reopen','before-idea','before-art'].includes(command),'Use status, next, submit, before-idea, before-art, verify or reopen')
+ check(['status','next','independent','submit','verify','reopen','before-idea','before-art'].includes(command),'Use status, next, independent, submit, before-idea, before-art, verify or reopen')
  if(!exists(dir))mkdir(dir)
  inside(dir)
  const reports=files(dir).filter(f=>/^\d+-[a-z]+\.json$/.test(f)).sort((a,b)=>parseInt(a)-parseInt(b))
@@ -176,7 +182,10 @@ function main(){
          inside(p,dir)
          check(digest(p)===f.digest,'Frozen evidence changed')
        }
-       if(item.stage==='map')rejected.add(item.frozen.barePlan.digest)
+       if(item.stage==='map'){
+         rejected.add(item.frozen.barePlan.digest)
+         if(item.independent)checkReceipt(root,resolve(failedDir,item.frozen.barePlan.digest),dir,item.independent)
+       }
      }
    }
    previous[item.stage]=item
@@ -203,6 +212,10 @@ function main(){
      check(item.source===activeSource(name,source),'Reviewed source changed')
      const current=collect(root,name,item.evidence,stages[name],context,source,buildRoot)
      check(fileHash(current)===fileHash(item.files),'Evidence changed')
+     if(name==='map'){
+       check(item.independent?.verdict==='pass','Missing independent map pass')
+       checkReceipt(root,local(root,item.evidence.barePlan),dir,item.independent)
+     }
      if(name==='concept')check(digest(path('reviews/pre-art.json'))===item.preflight,'Pre-art record changed')
      context.push(item)
    }catch(e){throw Error('Reopen '+name+': '+e.message)}
@@ -233,17 +246,24 @@ function main(){
    console.log('Ideation and three physical reviews recorded. Use only',choice,'within the approved scope.')
    return
  }
+ if(command==='independent')check(stage==='map','Only review the current map')
  if(!stage){
-   console.log('All seven self-reviews recorded. The builder owns the quality judgment.')
+   console.log('All seven self-reviews recorded. The independent map review and builder checks are recorded.')
    return
  }
  if(command==='verify')throw Error('Missing self-review: '+stage+'. Run node scripts/review.mjs next')
- if(command==='submit'){
+ if(command==='submit'||command==='independent'){
    check(exists(draft),'Run node scripts/review.mjs next first')
    inside(draft,dir)
    const item=json(draft)
    check(item.stage===stage,'Expected '+stage)
+   if(stage==='map'&&item.matchesDeepSpace==='no'){
+     item.verdict='rework'
+     console.log('No. Redesign the map, compare it with Deep Space again, and repeat until both criteria are met.')
+   }
    validate(item)
+   delete item.independent
+   if(command==='independent')check(item.verdict==='pass','Resolve your own objections before requesting another review')
    const saved={...item,source:activeSource(stage,source),all:source.release,at:new Date().toISOString()}
    delete saved.files;delete saved.frozen
    if(item.verdict==='pass'){
@@ -257,17 +277,33 @@ function main(){
        const old=new Set(Object.values(prev.frozen).map(x=>x.digest))
        check(Object.values(saved.files).some(q=>!old.has(q.digest)),'Rework requires changed evidence')
      }
+     if(stage==='map'){
+       const plan=local(root,item.evidence.barePlan)
+       saved.independent=command==='independent'?await independent(root,plan,dir):checkReceipt(root,plan,dir)
+       check(digest(plan)===saved.files.barePlan.digest,'Plan changed during independent review')
+       if(saved.independent.verdict!=='pass'){
+         saved.verdict='rework'
+         saved.frozen=freeze(item)
+         delete saved.files
+         console.log('Independent review requires a new map. Preserve this result and retest the fault.')
+       }else if(command==='independent'){
+         console.log('Independent pass. Review the objections before running node scripts/review.mjs submit.')
+         return
+       }
+     }
    }else saved.frozen=freeze(item)
    record(saved);unlinkSync(draft)
-   console.log(stage,item.verdict,'· next',item.verdict==='rework'?stage:order[passed.length+1]||'package')
+   console.log(stage,saved.verdict,'· next',saved.verdict==='rework'?stage:order[passed.length+1]||'package')
    return
  }
  console.log('Next:',stage,'· compare directly with',spec.compare)
  for(const [k,v] of Object.entries(spec.prompts))console.log(k,'-',v)
+ if(stage==='map')console.log(parityQuestion,'Answer yes or no in matchesDeepSpace. After your yes and within authorization, run node scripts/review.mjs independent before submit.')
  if(command==='next'){
    if(!exists(draft)){
      const blanks=keys=>Object.fromEntries(Object.keys(keys).map(k=>[k,'']))
      const form={stage,reference:spec.compare,verdict:'',strongestObjection:'',comparison:'',counterevidence:'',action:'',unresolved:[],findings:blanks(spec.prompts),blockers:Object.fromEntries(blockers[stage].map(f=>[f,null])),evidence:blanks(spec.evidence),additionalFailures:[]}
+     if(stage==='map')form.matchesDeepSpace=''
      if(stage==='ideation')startIdea(root,form)
      if(previous[stage]?.verdict==='rework')form.retest=''
      write(draft,JSON.stringify(form,null,2)+'\n',{flag:'wx'})
@@ -275,4 +311,4 @@ function main(){
    console.log('Inspect the evidence and fill in reviews/draft.json. Use node scripts/review.mjs submit.')
  }
 }
-try{main()}catch(e){console.error(e.message);process.exitCode=1}
+try{await main()}catch(e){console.error(e.message);process.exitCode=1}

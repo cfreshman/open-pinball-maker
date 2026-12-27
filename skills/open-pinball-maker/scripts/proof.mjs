@@ -83,7 +83,8 @@ export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(ro
    const proof=json(read(resolve(root,'reviews/pre-idea.json')))
    const meta=json(read(resolve(root,'artwork.json'))),provider=checkProvider(meta)
    const d=base.idea,art=base.generation
-   const brief=ideaBrief(json(read(resolve(root,'assignment.json'))).title,d)
+   const {title,makerBrief}=json(read(resolve(root,'assignment.json')))
+   const brief=ideaBrief(title,d,makerBrief)
    const camera=json(read(resolve(root,'assets/engineering/bases/cameras.json')))[d.template]
    assert(camera.webgl2&&saved.base.digest===camera.sha256,'Input must be the actual matching 3D player-camera render')
    assert.deepEqual(saved.base.size,[1179,2379])
