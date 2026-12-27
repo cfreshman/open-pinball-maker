@@ -21,6 +21,12 @@ assert(a.pullTravel>0)
 for(const k of ['createRules','advanceBall','build','paint','paintFallback','marquee'])assert.equal(typeof a[k],'function',k)
 for(const k of ['arm','heel','tip','pivot','stroke','rest'])assert(Number.isFinite(a.table[k]),'Missing table.'+k)
 for(const k of ['board','aux','tracks','posts','banks','segments','routes','rollovers','feeds','rubbers','bumpers'])assert(a.table[k]!=null,'Missing table.'+k)
+const f=a.table.lowerField
+assert(f?.layout&&typeof f.advance==='function','Use makeLowerField in cartridge/table.ts')
+for(const [key,num] of Object.entries({pivot:330.6711,arm:111.86,heel:18.66,tip:11.598,rest:124.96,stroke:55.33})){
+ assert(Math.abs(a.table[key]-num)<1e-6,'Keep calibrated '+key)
+}
+assert.equal(a.launchY,1378.311,'Keep plunger in its lane')
 const first=a.createRules(),second=b.createRules()
 assert.notEqual(first,second)
 assert.notEqual(first,a.createRules())
@@ -33,4 +39,3 @@ for(const key of ['art','credits']){
 assert.equal(fileURLToPath(a.credits),resolve(dir,'credits.html'))
 assert(a.creditLine?.trim(),'Provide a brief credit line')
 console.log('API 1 passed:',a.id,a.title)
-

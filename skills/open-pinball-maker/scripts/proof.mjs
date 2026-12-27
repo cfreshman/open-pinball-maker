@@ -3,6 +3,7 @@ import {resolve,relative,isAbsolute,sep,dirname,extname} from 'node:path'
 import assert from 'node:assert/strict'
 import {inflateSync,crc32} from 'node:zlib'
 import {sha,digest,builtStamps} from './fingerprints.mjs'
+import {validateReturns,validateBuiltLower} from './return-ledger.mjs'
 import {timingChart} from './timing-chart.mjs'
 import {checkProvider} from './provider.mjs'
 const json=b=>JSON.parse(b.toString('utf8').replace(/^\uFEFF/,''))
@@ -84,6 +85,7 @@ export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(ro
      words(z,'reference proposal destinations branches elevations crossings captureReturn aimWindow weakness')
    }
    words(ledger,'openCenter circularProgress sideSets ordinaryLaunch weakLaunch hardLaunch')
+   validateReturns(root,ledger)
    keyset(ledger.assemblies,'planned assemblies')
    for(const a of ledger.assemblies)words(a,'role')
    const sheet=read(local(root,items.comparisonSheet),'utf8')
@@ -92,6 +94,7 @@ export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(ro
  }
  if(stage==='whitewood'){
    const data=base.launchData
+   validateBuiltLower(record('map','routeLedger').returnPlans.proposal,data.lowerField)
    assert.deepEqual(saved.playerBlockout.size,[1179,2379],'Capture the neutral board at 393 × 793 and 3×')
    assert(data.tables?.length===2&&data.tables[0].name==='Deep Space','Compare both boards')
    assert(data.neutral===saved.playerBlockout.digest&&data.launch===saved.launchPaths.digest,'Use the matching neutral capture and trajectory plot')

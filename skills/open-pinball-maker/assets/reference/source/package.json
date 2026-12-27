@@ -10,7 +10,8 @@
     "engine": "node build.mjs engine",
     "cartridge": "node build.mjs cartridge",
     "serve": "node serve.mjs dist",
-    "test": "node build.mjs && node test/native-ramp-narrow.mjs && node test/native-mission.mjs && node test/native-table-windows.mjs space && node test/handoff-checks.mjs && node test/rules-audit.mjs space && node test/kick-return.mjs space"
+    "test": "node build.mjs && node test/native-ramp-narrow.mjs && node test/native-mission.mjs && node test/native-table-windows.mjs space && node test/handoff-checks.mjs && node test/rules-audit.mjs space && node test/kick-return.mjs space",
+    "test:lower": "node build.mjs && node test/lower-fields.mjs"
   },
   "dependencies": {
     "@phosphor-icons/core": "2.1.1",

@@ -1,6 +1,7 @@
 export * as THREE from 'three'
 export {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 export * from './geometry'
+export {makeLowerField,buildLowerHardware,fixedLower} from './lower-field'
 export * from './cadet-flipper'
 export * from './contacts'
 export * from './progression'

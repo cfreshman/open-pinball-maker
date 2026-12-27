@@ -6,6 +6,7 @@ import {readFileSync as read,writeFileSync as write,existsSync,cpSync,mkdirSync,
 import {join,dirname} from 'node:path'
 import {tmpdir} from 'node:os'
 import {fileURLToPath} from 'node:url'
+import {referenceLower,makePlan} from '../skills/open-pinball-maker/scripts/return-ledger.mjs'
 import {timingChart} from '../skills/open-pinball-maker/scripts/timing-chart.mjs'
 import {stamps,digest,sha} from '../skills/open-pinball-maker/scripts/fingerprints.mjs'
 const skill=fileURLToPath(new URL('../skills/open-pinball-maker/',import.meta.url))
@@ -53,7 +54,11 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  assert.equal(read(p('reviews/frozen/'+sha(img(70))),'utf8'),img(70))
  const inventory=readj('assets/reference/assembly-examples.json')
  const regions=Object.fromEntries(['rear','left','center','right','lower'].map(r=>[r,fields('reference proposal destinations branches elevations crossings captureReturn aimWindow weakness',r)]))
- put('design/ledger.json',{regions,assemblies:inventory.assemblies.map(a=>({id:a.id,role:'Test role '+a.id})),...fields('openCenter circularProgress sideSets ordinaryLaunch weakLaunch hardLaunch')})
+ const proposal=makePlan('extra-left'), alternative=makePlan('ordinary-only')
+ const extra=proposal.lanes.find(l=>l.kind==='extra-feed')
+ Object.assign(extra,{source:{id:'deck101',kind:'raised-deck',description:'Reference ramp via layer two'},upstream:[[222,701,65],[125,1070,65],extra.mouth],reason:'Dedicated ramp exit',outcome:'Deliver to left flipper'})
+ const lower={fixedLower:referenceLower(root),returnPlans:{proposal,alternative}}
+ put('design/ledger.json',{...lower,regions,assemblies:inventory.assemblies.map(a=>({id:a.id,role:'Test role '+a.id})),...fields('openCenter circularProgress sideSets ordinaryLaunch weakLaunch hardLaunch')})
  script('plan-sheet','design/a.svg','design/b.svg')
  assert.match(reject(map),/rejected layout/)
  write(p('design/a.svg'),img(420))
@@ -62,10 +67,22 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  script('plan-sheet','design/a.svg','design/b.svg',map.evidence.comparisonSheet)
  assert.match(reject({...map,evidence:{...map.evidence,routeLedger:'design/comparison.svg'}}),/JSON record/)
  assert.match(reject({...map,blockers:{...map.blockers,ordinaryLaunchSkipsPlay:true}}),/ordinaryLaunchSkipsPlay/)
+ const validLedger=readj('design/ledger.json')
+ const invalidLower=(fn,expected)=>{const copy=structuredClone(validLedger);fn(copy);put('design/ledger.json',copy);assert.match(reject(map),expected);put('design/ledger.json',validLedger)}
+ invalidLower(d=>d.fixedLower.arm++,/exact Deep Space lower/)
+ invalidLower(d=>{const l=d.returnPlans.alternative.lanes.find(x=>x.kind==='inlane');d.returnPlans.alternative.lanes.push({...l,id:'extra',kind:'extra-feed',mouth:[128,1240,0],upstream:[[128,1000,0],[128,1240,0]],exit:[154,1450,0]})},/Orphan extra intake/)
+ invalidLower(d=>d.returnPlans.proposal.lanes[0].upstream[1]=[999,1240,0],/Connect actual upstream/)
+ invalidLower(d=>d.returnPlans.proposal.lanes[0].clearWidth=30,/36-unit ball/)
+ invalidLower(d=>d.returnPlans.alternative.lanes.pop(),/conventional right outlane/)
+ invalidLower(d=>d.returnPlans.alternative.pivots[0][0]+=1,/same translated assembly/)
+ invalidLower(d=>d.returnPlans.proposal.lanes.find(x=>x.kind==='extra-feed').source.kind='open-deck',/Orphan extra intake/)
+
  submit(map)
  assert.equal(read(p('reviews/frozen/'+sha(img(70))),'utf8'),img(70))
  assert.match(no('before-art'),/whitewood/)
  cp('assets/reference/source/cartridge','project/cartridge')
+ const tableFile=p('project/cartridge/table.ts')
+ write(tableFile,read(tableFile,'utf8')+"\nimport {makeLowerField} from '@kit'\nexport const lowerField=makeLowerField('extra-left','deck101')\n")
  const model='project/cartridge/assemblies/orbital-hardware.ts'
  mkdirSync(p('project/cartridge/assemblies'));mkdirSync(p('project/cartridge/rules'))
  const original=read(p('project/cartridge/orbital-hardware.ts'),'utf8').replaceAll("from './","from '../").replaceAll("from '../engine/","from '../../engine/")
@@ -84,7 +101,7 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    e.playerBlockout=cp('assets/player/phone-3x.png','evidence/neutral.png')
    e.launchPaths=cp('design/fixed.svg','evidence/curves.svg')
    const trials=[1,.5,.3].flatMap(power=>[.001,.5,.999].map(spring=>({power,spring,elapsed:16,track:[[0,1,2],[3,4,5]]})))
-   e.launchData=put('evidence/trials.json',{neutral:digest(p(e.playerBlockout)),launch:digest(p(e.launchPaths)),source:stamps(p('project')).whitewood,tables:[{name:'Deep Space',trials},{name:'Fixture',trials}]})
+   e.launchData=put('evidence/trials.json',{lowerField:{template:'extra-left',pivots:proposal.pivots,supplier:'deck101'},neutral:digest(p(e.playerBlockout)),launch:digest(p(e.launchPaths)),source:stamps(p('project')).whitewood,tables:[{name:'Deep Space',trials},{name:'Fixture',trials}]})
  }
  assert.match(reject({...white,evidence:{...e,playerBlockout:'design/a.svg'}}),/actual PNG/)
  if(full){

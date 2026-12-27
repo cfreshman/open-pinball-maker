@@ -1,6 +1,6 @@
 import {bannerFrame} from './attract'
 import {finish,mill} from '@kit'
-import {cart} from './table'
+import {cart,mainBatX,baseShift} from './table'
 import {rear,lower,board,name,slug,alt,hue,shell} from './table'
 const probe=true
 import {THREE as T} from '@kit'
@@ -171,7 +171,7 @@ export function setup(output:HTMLCanvasElement,art:HTMLImageElement,device:any={
    box(cx,dy,8,span,19,16,ink)
    box(cx,dy+2,18,span+4,7,6,silver)
    box(cx,dy+9,16,span+23,26,32,dark)
-   for(const s of [0,1])for(let j=0;j<3;j++)box(side((native?393:343)+14*j,s),dy+3,24,5,15,4,shadow,.3)
+   for(const s of [0,1])for(let j=0;j<3;j++)box(side((native?393:343)+14*j,s)+baseShift,dy+3,24,5,15,4,shadow,.3)
  }else{
  box(434,1613,19,813,80,42,dark);box(434,1577,44,812,8,7,silver)
  for(let s=0;s<2;s++)for(let j=0;j<8;j++)box(side(65+j*23,s),1614,42,11,36,4,shadow,.27)
@@ -182,7 +182,7 @@ export function setup(output:HTMLCanvasElement,art:HTMLImageElement,device:any={
  fac.visible=false;let lastStatus=''
  // Physically raised flippers, red rubber edge and separate nylon upper.
  const batIndices=aux.length?[0,1,2]:[0,1]
- const bx=(i:number)=>i===2?aux.x:side(pivot,i),by=(i:number)=>i===2?aux.y:batY
+ const bx=(i:number)=>i===2?aux.x:mainBatX(i),by=(i:number)=>i===2?aux.y:batY
  const span=(i:number)=>i===2?aux.length:arm
  const fshadows=batIndices.map(i=>{
    const art=texCanvas(270,108)
@@ -462,7 +462,7 @@ export function setup(output:HTMLCanvasElement,art:HTMLImageElement,device:any={
    }
    for(let i=0;i<2;i++){
      const a=m.bats[i].state.angle
-     if(Math.abs(prevAngles[i]-a)>.0002){prevAngles[i]=a;dirty(i?.42:.137,.655,.334,.25)}
+     if(Math.abs(prevAngles[i]-a)>.0002){prevAngles[i]=a;dirty((i?.42:.137)+baseShift/960,.655,.334,.25)}
      if(Math.abs(prevSpin[i]-m.spins[i])>.025){prevSpin[i]=m.spins[i];dirty(i?.70:.055,.274,.162,.125)}
      const b=m.balls[i],prev=prevBall[i]
      const curr=b&&b.mode!=='cup'?ballRect(b.p.x,b.p.y,b.p.z):null

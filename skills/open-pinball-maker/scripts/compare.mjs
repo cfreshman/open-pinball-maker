@@ -17,7 +17,7 @@ const {chromium}=require(process.env.OPM_PLAYWRIGHT||'playwright')
 const browser=await chromium.launch({headless:true,executablePath:process.env.OPM_CHROMIUM||undefined,args:['--mute-audio','--enable-unsafe-swiftshader']})
 const rows=[]
 const source=stamps(resolve(paths[1],'..')).whitewood
-let blockout
+let blockout,lowerField
 async function inspect(d){
  const server=spawn(process.execPath,[join(root,'scripts/serve.mjs'),d],{windowsHide:true,stdio:['ignore','pipe','inherit']})
  try{
@@ -48,6 +48,11 @@ async function inspect(d){
          const c=document.querySelector('#steel'),d=c.getBoundingClientRect()
          if(c.hidden||d.top<0||d.bottom>innerHeight+1)throw Error('Clipped or missing render')
          return {name:arcade.views[0].cart.title,uri:c.toDataURL('image/webp',.90)}
+       })
+       if(bare&&d===paths[1])lowerField=await page.evaluate(()=>{
+         const f=arcade.views[0].cart.table.lowerField
+         if(!f)return null
+         return {template:f.layout.name,supplier:f.supplier??null,pivots:probe.game.bats.slice(0,2).map(b=>[+b.x.toFixed(4),b.y])}
        })
        result.name=captured.name
        if(bare&&d===paths[1])blockout=await page.screenshot({type:'png',scale:'device'})
@@ -128,5 +133,5 @@ for(const mode of ['bare','printed'])save(join(out,mode+'.svg'),svg(mode))
 for(const p of powers)save(join(out,'launch-'+Math.round(p*100)+'.svg'),svg('bare',p))
 assert.equal(stamps(resolve(paths[1],'..')).whitewood,source,'Changed source during comparison')
 save(join(out,'blockout.png'),blockout)
-save(join(out,'trials.json'),JSON.stringify({source,neutral:digest(join(out,'blockout.png')),launch:digest(join(out,'launch-100.svg')),method:'First ball only, physical launch, no flipper input. Hold the random draw constant per trial. Sample every 16 ms until a downward crossing of Y 1380, loss, return or 15 s. Projection uses 1080 x 2040 glass coordinates. Effect cues are not a complete switch log. Overlaid paths can coincide.',tables:rows.map(({name,trials})=>({name,trials}))},null,1))
+save(join(out,'trials.json'),JSON.stringify({source,lowerField,neutral:digest(join(out,'blockout.png')),launch:digest(join(out,'launch-100.svg')),method:'First ball only, physical launch, no flipper input. Hold the random draw constant per trial. Sample every 16 ms until a downward crossing of Y 1380, loss, return or 15 s. Projection uses 1080 x 2040 glass coordinates. Effect cues are not a complete switch log. Overlaid paths can coincide.',tables:rows.map(({name,trials})=>({name,trials}))},null,1))
 console.log('Open both boards in',out,'. Inspect all five SVGs. These files have no automatic quality verdict.')

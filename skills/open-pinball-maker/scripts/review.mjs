@@ -16,7 +16,8 @@ const stages={
    physicalDepth:'Where do live routes branch, cross, change height, affect each other or rejoin? Compare the same zones on the reference plan.',
    bypass:'Trace soft, medium and full launches to first flipper contact. Which parts can a ball completely bypass?',
    deadSpace:'Locate the largest bare or passive region in ball diameters. What physical decision does the open space support?',
-   alternatives:'Compare the competing layouts and name the concrete weakness of the rejected one.'
+   alternatives:'Compare the competing layouts and name the concrete weakness of the rejected one.',
+   returns:'Show the exact common flippers/slings, then trace each return intake from its real upstream source, level, direction and clearance to its exit for BOTH plans. Why does every additional intake exist?'
   }
  },
  whitewood:{
@@ -72,7 +73,7 @@ const stages={
  }
 }
 const blockers={
- map:['ordinaryLaunchSkipsPlay','largeUnjustifiedBareZone','mostlyPassivePerimeter','cosmeticDifferencesOnly','noCredibleReturns'],
+ map:['ordinaryLaunchSkipsPlay','largeUnjustifiedBareZone','mostlyPassivePerimeter','cosmeticDifferencesOnly','noCredibleReturns','orphanOrDuplicatedIntake','changedLowerMechanism'],
  whitewood:['commonPlungeBypassesField','unplayableOrTrappedFeed','mandatoryShotOnlyInFixtures','mapAndBallDisagree'],
  rules:['oneRoutineSolvesGame','noMeaningfulPlayerChoice','wrongSwitchEarnsCredit','objectiveUnclear'],
  concept:['unavailableOrUnauthorizedGenerator','sameComposition','registrationDrift','bakedHardware','busyCenter','missingModelInventory'],

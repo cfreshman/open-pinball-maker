@@ -1,4 +1,4 @@
-import {cart} from './table'
+import {cart,mainBatX} from './table'
 import {cadetPlan,cadetBall,cadetSweep,cadetSettle} from '@kit'
 import {gravity as acceleration,drag,limit as maximum,reflect} from '@kit'
 
@@ -13,6 +13,7 @@ const vec=(x:number,y:number,z=0)=>new Vertex3D(x,y,z)
 type Source='tray'|'lane'|'deck'|'ramp'|'cup'|'sky'|'trap'|'rail'|'gone'
 let uid=0
 export class Ball{
+ returnRoute?:string
  kicker?:{side:number,since:number,x:number,y:number,roll:number}
  returning=false
  power=1;shotAt=-10000;bat=-1;reachedLower=false;nativeLayer=0;nativeRamp=0;nativePlane:any;nativeHeight=0;nativeHold:any;nativeCooldown=0;nativeInside=new Set<number>()
@@ -26,7 +27,7 @@ export class Ball{
 }
 function bat(index:number,physics:any){
  const sign=index===1||index===2&&aux.side===1?-1:1
- const config={center:index===2?new Vertex2D(aux.x,aux.y):new Vertex2D(side(pivot,index),batY),baseRadius:heel,endRadius:tip,flipperRadius:index===2?aux.length:arm,
+ const config={center:index===2?new Vertex2D(aux.x,aux.y):new Vertex2D(mainBatX(index),batY),baseRadius:heel,endRadius:tip,flipperRadius:index===2?aux.length:arm,
   angleStart:rest*sign*DEG,angleEnd:stroke*sign*DEG,zLow:0,zHigh:R*2}
  // Drive the VPX moving rubber with the same finite-inertia coil used
  // in V1. Torque follows inertia, so the longer bats do not lag.
@@ -35,7 +36,7 @@ function bat(index:number,physics:any){
    rampUp:1.18,elasticity:.78,elasticityFalloff:.12,friction:.7,scatter:0,isEnabled:true,getName:()=>index?'right':'left'}
  const collider=new FlipperHit(config,data,state,events,physics,table)
  collider.calcHitBBox()
- return {length:config.flipperRadius,heel,tip,index,sign,x:index===2?aux.x:side(pivot,index),y:index===2?aux.y:batY,start:rest*DEG,end:stroke*DEG,nextAngle:0,state,collider,mover:collider.getMoverObject(),on:false,until:0}
+ return {length:config.flipperRadius,heel,tip,index,sign,x:index===2?aux.x:mainBatX(index),y:index===2?aux.y:batY,start:rest*DEG,end:stroke*DEG,nextAngle:0,state,collider,mover:collider.getMoverObject(),on:false,until:0}
 }
 export class Machine{
  physics={timeMsec:0,gravity:vec(0,gravity)}
@@ -143,7 +144,7 @@ export class Machine{
   this.rules.top(this,i)
   if(skill)this.emit('award')
  }
- advance(b:Ball){cart.advanceBall(this,b)}
+ advance(b:Ball){if(!cart.table.lowerField?.advance(this,b))cart.advanceBall(this,b)}
  cadetImpact(f:any,b:Ball,gain:number){
    if(gain>0)b.returning=false
    if(gain>4){b.shotAt=this.time;b.bat=f.index}

@@ -37,6 +37,8 @@ The engine build creates the shared room under `dist/engine/`. The cartridge bui
 
 ## The table module
 
+For new builds, start with [the lower-field templates](lower-field.md). Export the selected `lowerField` from the table module. Its origin translates the whole mechanism while the shooter stays fixed. Use the shared lower solver and hardware instead of copying the example’s legacy lower-lane solver. The host passes upper play back to the cartridge.
+
 Export the shared constants from `@kit` as the reference does. Inspect `engine/table.ts` for destructuring, `engine/geometry.ts` for the Design type and `cartridge/table.ts` for an example. The origin is near the upper left of the deck. X points right, Y toward the player and Z up. Width is 960, deck height 1660, center X 480, rear extension 144, ball radius 18, bats at Y 1497. The host owns the shooter and front trough. Build everything between them to your own design.
 
 - Provide `board` and its `slug, name, index, hue, alt, shell, deep, trim, routes`. Match `slug` and `name` to the factory. Board palette fields are CSS colors.
@@ -52,4 +54,3 @@ Rules provide `tick(m), deploy(m), endBall(), hint(m), description(m)`, numeric 
 The scene provides `h.fixed` for batched static meshes, `h.scene` for moving parts, material and geometry helpers, and `h.light(x,y,z,r,color,condition,ring)` for up to 192 shared bulb instances. Custom geometry can use additional lights. Use `h.liveLamps.push((m,t)=>{…})` for dynamic changes and mark affected normalized screen regions with `h.dirty(x,y,w,h)`. Review the active camera, shadows, animated parts and unlit visibility. The `THREE` namespace, geometry helpers and progression code come from `@kit`. All mutable resources belong to a seat or a game instance.
 
 Use the built-in headless model from `test/agency-model.mjs` for deterministic physical tests. Use the real browser for touch, sound, motion, camera, score, game over and accessibility checks. Preserve the QA evidence separately. Never publish a test fixture in place of actual play.
-
