@@ -5,13 +5,17 @@ import {spawn,spawnSync} from 'node:child_process'
 import {once} from 'node:events'
 import assert from 'node:assert/strict'
 import {resolve,join} from 'node:path'
-import {mkdirSync,existsSync,writeFileSync} from 'node:fs'
+import {mkdirSync,existsSync,writeFileSync,readdirSync,statSync} from 'node:fs'
 import {stamps,builtStamps,digest} from './fingerprints.mjs'
 const output=process.argv[3],project=resolve('project'),game=resolve(process.argv[2]||'assets/reference/play')
 let source,build;const cases=[]
 if(output){
  assert.equal(game,join(project,'dist'),'Capture release evidence from project/dist')
  assert(!existsSync(output),'Choose a fresh evidence directory')
+ const assets=join(game,'cartridges/main/assets')
+ if(existsSync(assets))for(const f of readdirSync(assets,{recursive:true})){
+   if(statSync(join(assets,f)).isFile())assert(existsSync(join(project,'cartridge/assets',f)),'Stale built asset '+f+'. Archive project/dist outside the project, then rerun check-view on a clean build.')
+ }
  source=stamps(project).release
  for(const args of [['build.mjs'],['configure.mjs','main']]){
    const r=spawnSync(process.execPath,args,{cwd:project,stdio:'inherit',windowsHide:true});assert.equal(r.status,0,'Build the reviewed project first')
@@ -77,4 +81,3 @@ try{
    writeFileSync(join(output,'capture.json'),JSON.stringify({version:1,tool:'check-view',createdAt:new Date().toISOString(),source,build,cases,views},null,2)+'\n',{flag:'wx'})
  }
 }finally{server.kill();await browser?.close()}
-

@@ -87,16 +87,16 @@ function cli(){
  }
  return ['codex']
 }
-function ask(images){
+export function ask(images,instructions=question,format=schema){
  const cwd=mkdtempSync(join(tmpdir(),'pinball-review-'))
  try{
-  for(const [name,data] of Object.entries({'reference.png':images[0],'proposal.png':images[1],'schema.json':JSON.stringify(schema)}))write(join(cwd,name),data)
+  for(const [name,data] of Object.entries({'reference.png':images[0],'proposal.png':images[1],'schema.json':JSON.stringify(format)}))write(join(cwd,name),data)
   const [exe,...prefix]=cli()
   const args=['exec','--ephemeral','--sandbox','read-only','--skip-git-repo-check','--no-read-memories','--no-subagents','--web-search','disabled','--ignore-user-config','--output-schema','schema.json','--output-last-message','answer.json','--image','reference.png','--image','proposal.png','-']
-  const r=spawnSync(exe,[...prefix,...args],{input:question,cwd,windowsHide:true,encoding:'utf8',maxBuffer:8*1024*1024})
+  const r=spawnSync(exe,[...prefix,...args],{input:instructions,cwd,windowsHide:true,encoding:'utf8',maxBuffer:8*1024*1024})
   if(r.error||r.status!==0)throw Error('Independent Codex CLI review failed. Check installation, sign-in and permissions. '+(r.error?.message||r.stderr?.slice(-450)||r.status))
   const answer=json(join(cwd,'answer.json'))
-  verdict(answer)
+  if(format===schema)verdict(answer)
   return answer
  }finally{rmSync(cwd,{recursive:true,force:true})}
 }

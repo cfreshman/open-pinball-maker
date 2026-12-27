@@ -1,3 +1,4 @@
+import {framing} from './illustration.mjs'
 import {readFileSync as read,existsSync,realpathSync,statSync,lstatSync} from 'node:fs'
 import {resolve,relative,isAbsolute,sep,dirname,extname} from 'node:path'
 import assert from 'node:assert/strict'
@@ -176,6 +177,18 @@ export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(ro
    words(art.print,'prompt')
    assert(Date.parse(art.print.generatedAt)>=Date.parse(chosen.generatedAt),'Choose the concept before producing the print')
    take(art.print,'productionPrint',saved['concept-'+art.selected].digest,true)
+   const circle=art.circle
+   assert(circle&&['generated','supplied'].includes(circle.origin),'Provide a separate circle illustration')
+   words(circle,'output sha256 inspection')
+   const round=put('circle',circle.output,'capture',/^project\/cartridge\/assets\/art\//)
+   assert(round.size[0]===round.size[1]&&round.digest===circle.sha256&&!pixels.has(round.pixels),'Use a distinct square circle file and its actual hash')
+   if(circle.origin==='generated'){
+     words(circle,'provider model receipt generatedAt prompt')
+     assert(circle.provider===provider&&!receipts.has(circle.receipt),'Use the chosen provider and a separate generation for the circle')
+     assert(circle.prompt.includes(framing),'Keep the exact circle prompt')
+     assert(Date.parse(circle.generatedAt)>=Date.parse(proof.at)&&Date.parse(circle.generatedAt)<=Date.now()+60000,'Check circle generation time')
+   }else words(circle,'source')
+   assert(art.print.separateCenter===true,'Inspect the blank registration area and separate center layer')
    for(const k of ['noHardware','noLamps','noPerspective','noCastShadows'])assert(art.print[k]===true,'Inspect the unlit print: '+k)
    assert.deepEqual(keyset(base.inventory.assemblies,'inventory'),keyset(roster,'planned assemblies'),'Cover every planned major assembly')
    for(const a of base.inventory.assemblies){

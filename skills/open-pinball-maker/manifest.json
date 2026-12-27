@@ -151,6 +151,11 @@
       "sha256": "56f7415defc80bb8f8ffcf3b614be24a4f95ef9b407170701a4e60623d7635b6"
     },
     {
+      "path": "assets/player/ready-3x.png",
+      "size": 3161808,
+      "sha256": "7e5dfaffc6605b1e4ab55f97516b372e9cd16f025bae3d8871532e28be416a43"
+    },
+    {
       "path": "assets/process/01-structure.png",
       "size": 197579,
       "sha256": "fc342505f512b6a24aec5da88227c6cdcb2bfd5cd0f5faa153c3b1ca60529c67"
@@ -4662,8 +4667,8 @@
     },
     {
       "path": "references/ideation.md",
-      "size": 10337,
-      "sha256": "30dc2115968926b88cec154313557e9a63dbff3fce09a292cd92165495710d00"
+      "size": 10409,
+      "sha256": "c10fef6f7e190d99636b7c26d9372ff25a5d41a0662fee644fdc1749de4197d9"
     },
     {
       "path": "references/lower-field.md",
@@ -4672,8 +4677,8 @@
     },
     {
       "path": "references/master-prompt.md",
-      "size": 76243,
-      "sha256": "474a3b794ec8049146a65e9384437af2f5acb52885581783d3bb49de602375bd"
+      "size": 76732,
+      "sha256": "3a0140badc6a33264e1aee2432609dff3389f5580ae0958ff63e310a034011a5"
     },
     {
       "path": "references/play-traces.md",
@@ -4682,13 +4687,13 @@
     },
     {
       "path": "references/production.md",
-      "size": 14093,
-      "sha256": "0b2e3853a92f96d131c1df9024cc9ede18bf0b68d3f5109ee853a479c3c50317"
+      "size": 16527,
+      "sha256": "27f75a280b40926c3f53266bc9aa0a78d1bdfef40867e4e5c251c991a6762c7b"
     },
     {
       "path": "references/self-review.md",
-      "size": 22064,
-      "sha256": "1262fa113ddc62a7db12956fcb59b1f1c6a6e621b25d87d71f8012ddcc2c8114"
+      "size": 24007,
+      "sha256": "2bc3c0c8b42aba57b93d16d9c4d4e7602165c6c7f216e88357eec0bea7c1e1c0"
     },
     {
       "path": "references/studio.md",
@@ -4711,9 +4716,14 @@
       "sha256": "e53cae53e3a0d6940d62d49a64e16559ecc7971e62bc184a11571f310454bb6c"
     },
     {
+      "path": "scripts/check-player.mjs",
+      "size": 423,
+      "sha256": "74b42cd471328c308e6f0744f6db69885acfe12502de5c1ebbad6544e6f08c00"
+    },
+    {
       "path": "scripts/check-view.mjs",
-      "size": 4825,
-      "sha256": "fd9560d41fa7ac16722ad21a94701d9cc35d4843067ccdee60af49f3f1cf937c"
+      "size": 5179,
+      "sha256": "07ddf726b345fa5687803b814df8125c5eebb8c34a13edb23c14cbdb2aaa465c"
     },
     {
       "path": "scripts/compare.mjs",
@@ -4742,8 +4752,8 @@
     },
     {
       "path": "scripts/illustration.mjs",
-      "size": 845,
-      "sha256": "fdd05295d54a8f63c984132ffa7e03b00b0ab78ff8aeb0372f853830c876922e"
+      "size": 1297,
+      "sha256": "86464d524d9d1cb0402cef16efd293ffbb3cfaf66139a2f4387972ec3162b283"
     },
     {
       "path": "scripts/image-tool.mjs",
@@ -4752,8 +4762,8 @@
     },
     {
       "path": "scripts/independent-map.mjs",
-      "size": 8529,
-      "sha256": "e127cdde15e5d92d48a63987a8a9dac331a8d4dbdffc32b15af061d1390210ee"
+      "size": 8595,
+      "sha256": "38f693b13cc8585f474a64f210f57437f78111c21358377ca8834c6a8f75947a"
     },
     {
       "path": "scripts/package.py",
@@ -4771,14 +4781,19 @@
       "sha256": "ef9b5b12f97b1f8e08da021fa69a448a0e3b8dac964727a1d0de1ae8a5112817"
     },
     {
+      "path": "scripts/player-review.mjs",
+      "size": 6742,
+      "sha256": "dcf993d9bc6dbdb5bb0f2235efcdbeb38a4f9ad173df44fbaa4eba7579761ac9"
+    },
+    {
       "path": "scripts/prepare.mjs",
       "size": 2817,
       "sha256": "8b10f646c25641e211a294d7aebca367888c5337a6accd8ad2ea848c4d2ee97b"
     },
     {
       "path": "scripts/proof.mjs",
-      "size": 18511,
-      "sha256": "25dec6c0d6cea4ddf11bd0fcb1b6231a917331dd3103ebb5f1eb3dc120ed9003"
+      "size": 19577,
+      "sha256": "11840ff29810225c84cd3c085dca56102d8edb3eacd3ac384143e986399c307a"
     },
     {
       "path": "scripts/provider.mjs",
@@ -4792,8 +4807,8 @@
     },
     {
       "path": "scripts/review.mjs",
-      "size": 18754,
-      "sha256": "dc6eb55e9ed049452e3f669a6ee525cc327cfe9b9b12186eb285264749396ab1"
+      "size": 19466,
+      "sha256": "53cacf448798a8c1f14d590a883ed90652c9b1574eda5cb922aad6a0476b3efa"
     },
     {
       "path": "scripts/serve.mjs",
@@ -4827,8 +4842,8 @@
     },
     {
       "path": "SKILL.md",
-      "size": 10573,
-      "sha256": "14a0dc16e9a392fc46c42f483c187fb4896e228215f5b7e174e115c4dea85d8d"
+      "size": 11236,
+      "sha256": "ebc5f01f14186c47e297ce75143d00db88767ef6dbff93abdbda209f92b8b3df"
     }
   ]
 }

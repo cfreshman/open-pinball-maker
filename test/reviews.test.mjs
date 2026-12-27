@@ -1,3 +1,5 @@
+import {framing} from '../skills/open-pinball-maker/scripts/illustration.mjs'
+import {playerQuestion,spec as playerSpec} from '../skills/open-pinball-maker/scripts/player-review.mjs'
 // Disposable control fixtures only. No generator, external receipt or game-quality verdict.
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -225,9 +227,11 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  const event=(output,receipt,inputSha256)=>({output,provider,model:'Test only',receipt:'synthetic-'+receipt,generatedAt:new Date().toISOString(),inputSha256,sha256:digest(p(output)),inspection:'Synthetic protocol test, no image generation.',physicalReview:'Protocol fixture'})
  const a=cp('assets/process/05-selected-direction.png','design/first.png')
  const b=cp('assets/process/01-structure.png','design/other.png')
- const art={illustration:structuredClone(proposal.illustration),...fields('registration quietCenter circularImage labelAudit hardwareScale selectionReason revision'),briefSha256:sha(brief),selected:'first',
+ mkdirSync(p('project/cartridge/assets/art'),{recursive:true})
+ const image=cp('assets/reference/play/apple-touch-icon.png','project/cartridge/assets/art/fixture.png')
+ const art={circle:{origin:'supplied',source:'Separate disposable image',output:image,sha256:digest(p(image)),inspection:'Test protocol only'},illustration:structuredClone(proposal.illustration),...fields('registration quietCenter circularImage labelAudit hardwareScale selectionReason revision'),briefSha256:sha(brief),selected:'first',
    concepts:[{...event(a,'a',stamp.blockout),id:'first',directionPrompt:'Test composition one',composition:'Fixture A',decision:'select'},{...event(b,'b',stamp.blockout),id:'second',directionPrompt:'Test composition two',composition:'Fixture B',decision:'reject'}],
-   print:{...event('project/cartridge/assets/print.png','print',digest(p(a))),prompt:'Fixture extraction',noLamps:true,noHardware:true,noPerspective:true,noCastShadows:true}}
+   print:{...event('project/cartridge/assets/print.png','print',digest(p(a))),prompt:'Fixture extraction',separateCenter:true,noLamps:true,noHardware:true,noPerspective:true,noCastShadows:true}}
  concept.evidence={artDirection:put('design/generation.json',art),inventory:put('design/assemblies.json',inventory),brief:'design/brief.md'}
  const badArt=(change,expected)=>{
    const copy=structuredClone(art);change(copy);put('design/generation.json',copy)
@@ -238,6 +242,11 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  badArt(q=>q.concepts.pop(),/multiple independent/)
  badArt(q=>q.concepts[0].inputSha256='wrong',/Wrong provider or source/)
  badArt(q=>q.concepts[1].receipt=q.concepts[0].receipt,/Reused receipt/)
+ badArt(q=>delete q.circle,/separate circle/)
+ badArt(q=>q.print.separateCenter=false,/blank registration/)
+ badArt(q=>q.circle.sha256='wrong',/distinct square/)
+ badArt(q=>q.circle={origin:'generated',...event(image,'print','n/a'),prompt:framing},/separate generation/)
+ badArt(q=>q.circle={origin:'generated',...event(image,'independent','n/a'),prompt:'Wrong'},/exact circle/)
  badArt(q=>q.print.noHardware=false,/noHardware/)
  badArt(q=>q.print.sha256='wrong',/mismatched image/)
  put('design/assemblies.json',{assemblies:inventory.assemblies.slice(0,1)})
@@ -267,6 +276,10 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    submit(craft)
    mutate('evidence/after/greenhouse/front-on.png',/Reopen craft/,'verify')
    mutate(model,/Reopen craft/,'verify')
+   const obsolete=p('project/dist/cartridges/main/assets/obsolete.png')
+   write(obsolete,'test fixture')
+   assert.match(run(process.execPath,['scripts/check-view.mjs','project/dist','evidence/not-ready'],root,false),/Stale built asset/)
+   rmSync(obsolete)
    script('check-view','project/dist','evidence/final')
    const release=prepare('release')
    release.evidence={
@@ -282,7 +295,23 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
      put(release.evidence.captureReceipt,{...receipt,[field]:'wrong'});assert.match(reject(release),expected)
    }
    write(p(release.evidence.captureReceipt),good)
+   assert.match(reject(release),/Missing independent player-view/)
+   const ref='assets/player/ready-3x.png',view=release.evidence.phone
+   const identity={spec:playerSpec,source:receipt.source,build:receipt.build,images:[digest(p(ref)),digest(p(view))],receipt:digest(p(release.evidence.captureReceipt))}
+   const key=sha(JSON.stringify(identity)),dir='reviews/player/'+key+'/'
+   mkdirSync(p(dir),{recursive:true})
+   cp(ref,dir+'deep-space.png');cp(view,dir+'candidate.png')
+   write(p(dir+'question.txt'),playerQuestion)
+   const fixture=parity=>put(dir+'result.json',{key,identity,answer:{parity,...fields('comparison counterexample shortfalls')}})
+   fixture('no')
+   assert.match(reject(release),/Independent player-view rework/)
+   fixture('yes')
    submit(release)
+   const acceptedView=read(p(dir+'result.json'))
+   fixture('no')
+   assert.match(no('verify'),/Reopen release/)
+   write(p(dir+'result.json'),acceptedView)
+   mutate(dir+'candidate.png',/Reopen release/,'verify')
    mutate(release.evidence.phone,/Reopen release/,'verify')
    assert.match(yes('verify'),/All seven/)
    mutate('project/cartridge/credits.html',/Reopen release/,'verify')

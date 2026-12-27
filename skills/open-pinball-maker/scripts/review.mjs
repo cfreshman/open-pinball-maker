@@ -1,3 +1,4 @@
+import {playerReview} from './player-review.mjs'
 // A local review journal. The builder judges the game. Code checks order and evidence.
 import {readFileSync as read,writeFileSync as write,existsSync as exists,mkdirSync as mkdir,readdirSync as files,realpathSync,statSync,unlinkSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -216,6 +217,10 @@ async function main(){
        check(item.independent?.verdict==='pass','Missing independent map pass')
        checkReceipt(root,local(root,item.evidence.barePlan),dir,item.independent)
      }
+     if(name==='release'){
+       const player=playerReview(root,dirname(item.evidence.captureReceipt),buildRoot)
+       check(player.verdict==='pass'&&item.player?.receipt===player.receipt,'The independent player-view pass changed')
+     }
      if(name==='concept')check(digest(path('reviews/pre-art.json'))===item.preflight,'Pre-art record changed')
      context.push(item)
    }catch(e){throw Error('Reopen '+name+': '+e.message)}
@@ -262,7 +267,7 @@ async function main(){
      console.log('No. Redesign the map, compare it with Deep Space again, and repeat until both criteria are met.')
    }
    validate(item)
-   delete item.independent
+   delete item.independent;delete item.player
    if(command==='independent')check(item.verdict==='pass','Resolve your own objections before requesting another review')
    const saved={...item,source:activeSource(stage,source),all:source.release,at:new Date().toISOString()}
    delete saved.files;delete saved.frozen
@@ -276,6 +281,10 @@ async function main(){
        check(asText(item.retest),'Explain what changed and repeat the failed case')
        const old=new Set(Object.values(prev.frozen).map(x=>x.digest))
        check(Object.values(saved.files).some(q=>!old.has(q.digest)),'Rework requires changed evidence')
+     }
+     if(stage==='release'){
+       saved.player=playerReview(root,dirname(item.evidence.captureReceipt),buildRoot)
+       check(saved.player.verdict==='pass','Independent player-view rework. Reopen the affected stage, revise and recapture.')
      }
      if(stage==='map'){
        const plan=local(root,item.evidence.barePlan)
@@ -299,6 +308,7 @@ async function main(){
  console.log('Next:',stage,'· compare directly with',spec.compare)
  for(const [k,v] of Object.entries(spec.prompts))console.log(k,'-',v)
  if(stage==='map')console.log(parityQuestion,'Answer yes or no in matchesDeepSpace. After your yes and within authorization, run node scripts/review.mjs independent before submit.')
+ if(stage==='release')console.log('Before a release pass, run node scripts/check-player.mjs with the final evidence directory. Rework either rejection.')
  if(command==='next'){
    if(!exists(draft)){
      const blanks=keys=>Object.fromEntries(Object.keys(keys).map(k=>[k,'']))

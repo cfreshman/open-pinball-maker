@@ -45,6 +45,8 @@ Read `PROMPT.md` and the [adversarial self-review guide](skills/open-pinball-mak
 
 Map approval requires a signed-in Codex CLI with image input and Playwright with Chromium. After a provisional self-review pass, run `node scripts/review.mjs independent` in the assignment. This sends the two bare maps for a read-only model review and can consume model usage. Obtain authorization for the inputs and cost. Either no requires a redesigned layout and another review. See [the independent map check](skills/open-pinball-maker/references/self-review.md#independent-map-decision).
 
+Keep the production backing and circular illustration separate. Use the [exact circle framing](skills/open-pinball-maker/references/production.md#a-separate-circular-illustration). Check the final WebGL phone view independently with `node scripts/check-player.mjs evidence/final` after capturing the game. The same authorization rules apply to this comparison. A no requires rework and a fresh capture.
+
 Implement the game in `project/cartridge/`. The project includes the shared renderer, ball and flipper mechanics, cabinet, sound mixer, controls, source licenses and simulator. The cartridge owns the new geometry, collision events, rules, art, hardware, lamps and animated display. It is executable code. Only load cartridges from sources you trust.
 
 Building uses npm and the pinned dependencies. Packaging also uses Python 3.10+. Read the [field guide](skills/open-pinball-maker/references/field-guide.md) and [cartridge interface](skills/open-pinball-maker/references/cartridge-api.md) for the exact workflow and evidence files.

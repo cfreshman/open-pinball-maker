@@ -6,7 +6,7 @@ export function illustrationFor(layout){
  return {x,y,abovePivots:363.78}
 }
 // Use with a separate square central illustration, inside the cartridge paint() call.
-// If the circle is part of the full flat print, use illustrationFor for its UV registration.
+// The unlit backing and central image remain independent source assets.
 export function paintIllustration(ctx,image,layout,radius=206){
  const {x,y}=illustrationFor(layout)
  if(!(radius>0))throw Error('Use a positive radius')
@@ -15,3 +15,5 @@ export function paintIllustration(ctx,image,layout,radius=206){
  ctx.drawImage(image,x-radius,y-radius,2*radius,2*radius)
  ctx.restore()
 }
+
+export const framing="A perfect circle centered in the square, with diameter equal to the image width and height. Zero padding. The circle must touch the top, bottom, left and right edges at their exact midpoints. The entire subject must fit within the largest inscribed circle of the square image, without any part being cropped. Fill the circle as much as possible. Only the background may extend beyond it. Generate the circle separately from the rest of the backing."

@@ -66,6 +66,18 @@ The artDirection JSON includes the exact `illustration` object from `returnPlans
 
 Every generated record contains `provider` matching the maker's choice, `model`, a distinct real non-secret `receipt` or provider artifact ID, `generatedAt` as UTC ISO time, `inputSha256`, `output` as an assignment-relative path, `sha256` for that exact file and `inspection`. Use a hash of a saved provider receipt or provider-created artifact when only a local file is returned. Keep the original securely. Never record keys or private URLs. Use `node scripts/hash.mjs path/to/file` to read hashes.
 
+### A separate circular illustration
+
+Generate the backing as continuous flat ink. Leave a quiet registration area where the circle will sit. Exclude the center subject from that image. Save the square illustration and backing as independent files and register the circle over the print in the cartridge using the actual template center. Keep working hardware, switches, lamps and the title out of the square. Preserve the original source, including its framing. Test the assembled view with the lamps on and off, and inspect the rim for padding, clipping and double edges.
+
+The maker’s original circle is optional unless the maker requires it. Judge the whole table in the player camera. The central subject should belong to the same scene as the backing and the three-dimensional hardware. Compare palette, light direction, illustration style, materials and recurring shapes at actual phone size. If they clash, change the surrounding design or create a matching independent circle. Keep the failed composite and document the improvement in the registration review.
+
+If the maker supplied a separate original illustration for this game, it may be used directly. Otherwise, have the authorized image tool make a new square image independently of the backing. Describe the chosen subject, then use this exact framing instruction.
+
+> A perfect circle centered in the square, with diameter equal to the image width and height. Zero padding. The circle must touch the top, bottom, left and right edges at their exact midpoints. The entire subject must fit within the largest inscribed circle of the square image, without any part being cropped. Fill the circle as much as possible. Only the background may extend beyond it. Generate the circle separately from the rest of the backing.
+
+In the art-direction JSON set `print.separateCenter` to true only after visually checking the two layers. Include a `circle` record with `origin` equal to `generated` or `supplied`, `output` under `project/cartridge/assets/art/`, its exact `sha256`, and a specific `inspection`. For supplied artwork, identify the maker-provided `source` without private paths. For newly generated artwork, record `provider`, `model`, a separate `receipt`, `generatedAt` and the exact `prompt` including the framing instruction. Only record a supplied original when it really came from the maker. Keep the separate concept and print generation steps in both cases.
+
 The inventory JSON is the `assemblies` array inside `design/assemblies.json`. Follow the [studio guide](studio.md). It must cover the map roster exactly. Each major model gets its own render history.
 
 ### Assembly and release records
