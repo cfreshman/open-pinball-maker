@@ -3,6 +3,7 @@ import {resolve,relative,isAbsolute,sep,dirname,extname} from 'node:path'
 import assert from 'node:assert/strict'
 import {inflateSync,crc32} from 'node:zlib'
 import {sha,digest,builtStamps} from './fingerprints.mjs'
+import {ideaBrief} from './ideation.mjs'
 import {validateReturns,validateBuiltLower} from './return-ledger.mjs'
 import {timingChart} from './timing-chart.mjs'
 import {checkProvider} from './provider.mjs'
@@ -78,13 +79,31 @@ export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(ro
    assert(ids.every(k=>typeof k==='string'&&/^[a-z0-9][a-z0-9_-]*$/.test(k))&&new Set(ids).size===ids.length,'Unique IDs required for '+label)
    return ids.sort()
  }
+ if(stage==='ideation'){
+   const proof=json(read(resolve(root,'reviews/pre-idea.json')))
+   const meta=json(read(resolve(root,'artwork.json'))),provider=checkProvider(meta)
+   const d=base.idea,art=base.generation
+   const brief=ideaBrief(json(read(resolve(root,'assignment.json'))).title,d)
+   const camera=json(read(resolve(root,'assets/engineering/bases/cameras.json')))[d.template]
+   assert(camera.webgl2&&saved.base.digest===camera.sha256,'Input must be the actual matching 3D player-camera render')
+   assert.deepEqual(saved.base.size,[1179,2379])
+   assert(proof.template===d.template&&proof.base===saved.base.digest&&proof.brief===sha(brief)&&proof.brief===saved.prompt.digest&&proof.idea===saved.idea.digest&&proof.choice===hash(meta),'Changed idea or provider. Run before-idea again')
+   words(art,'model receipt inspection physicalReview generatedAt sha256 inputSha256 briefSha256')
+   assert(art.provider===provider&&art.inputSha256===proof.base&&art.briefSha256===proof.brief,'Wrong generator, brief or 3D base')
+   assert(Date.parse(art.generatedAt)>=Date.parse(proof.at)&&Date.parse(art.generatedAt)<=Date.now()+60000,'Check the early generation time')
+   assert(art.sha256===saved.vision.digest&&saved.vision.pixels!==saved.base.pixels&&saved.vision.size[1]>saved.vision.size[0],'Distinct generated portrait required')
+ }
  if(stage==='map'){
+   const idea=record('ideation','idea')
    const ledger=base.routeLedger
+   words(ledger.fromImage,'kept reworked physicalReason')
+   assert(ledger.fromImage.imageSha256===pass('ideation').files.vision.digest,'Trace this map to the selected early visual study')
+   assert(ledger.returnPlans?.proposal?.template===idea.template,'The proposal changed its lower arrangement. Reopen ideation first.')
    for(const zone of ['rear','left','center','right','lower']){
      const z=ledger.regions?.[zone]
      words(z,'reference proposal destinations branches elevations crossings captureReturn aimWindow weakness')
    }
-   words(ledger,'openCenter circularProgress sideSets ordinaryLaunch weakLaunch hardLaunch')
+   words(ledger,'openCenter progressDisplay sideSets ordinaryLaunch weakLaunch hardLaunch')
    validateReturns(root,ledger)
    keyset(ledger.assemblies,'planned assemblies')
    for(const a of ledger.assemblies)words(a,'role')
@@ -121,10 +140,11 @@ export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(ro
    const proof=json(read(resolve(root,'reviews/pre-art.json')))
    assert(proof.rules===pass('rules').source&&proof.blockout===pass('whitewood').files.playerBlockout.digest&&proof.choice===hash(meta)&&proof.review===pass('rules').at,'Run before-art on the current game and approved tool first')
    const art=base.artDirection
+   assert.deepEqual(art.illustration,record('map','routeLedger').returnPlans.proposal.illustration,'The illustration moved off its approved center')
    words(art,'registration quietCenter circularImage labelAudit hardwareScale selectionReason revision')
    const ids=keyset(art.concepts,'full-board concepts')
    assert(ids.length>=2&&ids.includes(art.selected),'Compare multiple independent concepts and choose one')
-   const receipts=new Set(),pixels=new Set([pass('whitewood').files.playerBlockout.pixels])
+   const receipts=new Set([record('ideation','generation').receipt]),pixels=new Set([pass('ideation').files.vision.pixels,pass('whitewood').files.playerBlockout.pixels])
    const take=(r,key,input,print=false)=>{
      words(r,'provider model receipt generatedAt output inputSha256 sha256 inspection')
      assert(r.provider===provider&&r.inputSha256===input,'Wrong provider or source image for '+key)
@@ -137,13 +157,13 @@ export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(ro
    const brief=read(local(root,items.brief),'utf8')
    const roster=record('map','routeLedger').assemblies
    assert(saved.brief.name.match(/\.(?:md|txt)$/i),'Provide a written behavioral brief')
-   for(const term of ['launch','return','clearance','lamp','material'])assert(brief.toLowerCase().includes(term),'Brief is missing '+term)
+   for(const term of ['photorealistic','launch','return','clearance','lamp','material'])assert(brief.toLowerCase().includes(term),'Brief is missing '+term)
    for(const a of roster)assert(brief.includes(a.id),'Explain behavior and clearance for '+a.id+' in the brief')
    words(art,'briefSha256')
    assert(art.briefSha256===saved.brief.digest,'Brief has changed')
    const directions=new Set(),prompts=new Set()
    for(const c of art.concepts){
-     words(c,'composition decision directionPrompt')
+     words(c,'composition decision directionPrompt physicalReview')
      assert(c.decision===(c.id===art.selected?'select':'reject'),'Record each concept decision')
      const k=c.composition.trim().toLowerCase()
      const prompt=c.directionPrompt.toLowerCase().trim()

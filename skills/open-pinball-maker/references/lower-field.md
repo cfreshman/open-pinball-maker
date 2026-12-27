@@ -12,6 +12,10 @@ Use the layout that fits the actual return paths. Start with **ordinary-only**. 
 
 XYZ gives the running surface in board units. The ball center is 18 above it. The 36-unit ball fits the ordinary throats (at least 54.296 units) and the dedicated throat (46.5 units). The playing width between the left wall at 29.4 and the shooter wall at 855 centers on 442.2. The asymmetrical options offset that center by 37.8 in opposite directions. They preserve the original pivot separation of 298.6578. The launcher stays at X 901.256. Do not mirror the plunger or squeeze a new divider against it.
 
+Keep the central illustration flat and centered on the midpoint of the two actual flipper pivots, exactly 363.78 board units above them. That means Y 1133.22 with X 480, 442.2 or 404.4 for extra-left, ordinary-only or extra-right respectively. Use the template’s illustration field. The starting render shows an R206 reference guide. The lights, number of inserts, their positions and logic are yours to design. Never impose the example’s lamp pattern.
+
+The project contains `cartridge/art/registration.mjs`. Use `illustrationFor(lowerField.layout)` when registering the full print. For an isolated illustration use `paintIllustration(ctx,image,lowerField.layout)` on the wood texture. Verify the center in the real camera after projection.
+
 ## How to choose
 
 Trace the real ball backward from each bat. An open deck approach leads into an ordinary inlane. The outlane beside it must lead to a drain or an earned recovery. If two paths have already merged or can share the ordinary inlane, use one. If a raised playfield or wireform needs a separate return all the way down, use the matching extra version. A theme, marker or attractive second opening does not count as a source.

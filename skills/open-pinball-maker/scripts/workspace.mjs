@@ -17,6 +17,8 @@ const pkg=JSON.parse(readFileSync(join(src,'package.json')))
 pkg.scripts.test='node build.mjs && node test/contract.mjs && node --test'
 writeFileSync(join(dest,'package.json'),JSON.stringify(pkg,null,2)+'\n')
 mkdirSync(join(dest,'cartridge/assets'),{recursive:true})
+mkdirSync(join(dest,'cartridge/art'),{recursive:true})
+cpSync(join(root,'scripts/illustration.mjs'),join(dest,'cartridge/art/registration.mjs'))
 cpSync(join(root,'scripts/contract.mjs'),join(dest,'test/contract.mjs'))
 writeFileSync(join(dest,'title.json'),JSON.stringify({title})+'\n')
 writeFileSync(join(dest,'README.md'),'# '+title+'\n\nUse Node 24. Run `npm ci`, `npm test`, then `npm run serve`. For a local build only, run `npm run build`.\n\nThe program uses the Open Pinball Maker API 1 cabinet. See LICENSE and vendor/ for code licenses, and cartridge/credits.html for content and acknowledgments.\n')
@@ -40,6 +42,5 @@ test('full plunge moves the served ball and leaves the other instance at rest',(
 `)
 for(const name of ['design','rules','evidence'])mkdirSync(join(root,name),{recursive:true})
 console.log('Use separate rules/, art/ and assemblies/ modules under cartridge/. Read references/production.md before implementing the entry point.')
-console.log('First checkpoint: run node scripts/review.mjs next and compare bare physical maps before implementing the table.')
+console.log('First checkpoint: run node scripts/review.mjs next and write design/idea.json before drawing a physical map.')
 console.log('Ready:',dest,'\nAuthor cartridge/index.ts, cartridge/credits.html, art in cartridge/assets/ and tests in test/*.test.mjs.')
-

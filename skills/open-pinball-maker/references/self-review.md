@@ -1,4 +1,4 @@
-# Six adversarial self-reviews
+# Seven adversarial self-reviews
 
 The builder reviews its own work during the run. The author of the skill and the maker should never need to notice a bare map, supply the missing design, tune a return or complete a test. Do not recruit another agent or send a request for approval. These are design decisions you must make. The image tool is a separate choice for the maker.
 
@@ -29,7 +29,11 @@ A rework verdict stays on the same step. Run `next` again after the correction. 
 
 The journal checks records. It cannot see a bad design. Inspect the evidence and make a judgment even when every automated check is green. Do not backfill reviews at packaging time. If a host issue prevents a fair trial, preserve the failure, explain the missing capability and continue independent work. Do not silently change the shared cabinet.
 
-## 1 · Map, before implementing a favorite
+## 1 · Ideation and the first generated machine
+
+Follow [ideation](ideation.md) first. Compare possible player actions and choose a lower assembly. Generate the first visual idea on top of the correct 3D render. Identify the strongest idea to keep and one physically suspect assumption to challenge. Do not turn an image into collision geometry by tracing its outlines.
+
+## 2 · Map, before implementing a favorite
 
 Start with competing physical plans. Read [lower-field design rules](lower-field.md): reuse the exact lower flippers and slings, but derive return boundaries and inlets independently for each map. The reference's extra intake is not a default. Reject any rail or extra lane that cannot trace back to its actual upstream mechanism and endpoint. Show real dimensions, reachable ball-center routes, switches, rollover mouths, upper and lower collision surfaces, one-way gates, drops, catches, exits, misses, inlanes and drains. Draw the opening and return routes. Mark every non-obvious height transition. Use no background art, ornamental props or decorative lamps. Include a rejected alternative with genuinely different flow. A mirror or relocation of the same scoop is the same idea.
 
@@ -51,7 +55,7 @@ Each input is a full-board SVG with `viewBox="0 -144 960 1804"` or a PNG at the 
 
 **Reject** an ordinary launch that repeatedly races around the rim and feeds a bat without bringing the upper field into play. Reject a broad empty central or side region justified only by future illustration. Reject a solitary featured shot with passive borders and interchangeable banks when it leaves the rest of the playfield inert. Reject a plan that makes the ball look busy without giving the player distinct opportunities. Redesign the route network. Extra pegs, score multipliers, lamps, or random scattering cannot rescue the same failed plan.
 
-## 2 · Whitewood, before spending on art
+## 3 · Whitewood, before production artwork
 
 Build a fully playable neutral board with every functional collision piece. Use the actual 393 × 793 camera at 3×. Challenge the approved schematic with real balls. Inspect the normal picture, then suppress the print and inspect again.
 
@@ -77,19 +81,19 @@ It records ordinary seeded credits using real spring and delayed flipper control
 
 Look for plateaus in the launch response, repeated empty orbits, dead-end channels and weak shots that fail to roll back. A consistently controlled skill shot is valuable when the player can also choose a meaningfully different result. A noisy bounce through a bare area is still bare. Show contiguous timing ranges and useful returns under modest input error. Test the actual failed feed after each repair. Reopen the map if the lived routes are materially simpler than the diagram.
 
-## 3 · Rules and feedback, before finishing the presentation
+## 4 · Rules and feedback, before finishing the presentation
 
 Make a serious attempt to trivialize the game. Use the safest shot repeatedly, ignore instructions, shoot a neighboring switch and let automatic feeds play without intervention. Compare two controlled replays from the same attainable situation and identify a consequence each leaves for a later shot. A different point total by itself is weak evidence. Compare goals offered versus attempted versus actually reached during ordinary credits. State the strategy, where it stalled and which late branches remain fixture-only. Inspect a real objective in the player view and follow its visual cue to the intended physical entrance.
 
-Reject a disposable sequence of renamed errands, a system with no meaningful choice, or goals carried by accidental repeated contacts. Reopen the physical design if the logic needs opportunities that the board cannot offer. Finish these three reviews before image generation. Immediately before making the first call run `node scripts/review.mjs before-art`. It checks the three verdicts and the recorded tool choice without running a generator. If the tool is unavailable, stop image work and ask the maker. A complete release requires generated artwork. The maker's tool choice can be recorded earlier.
+Reject a disposable sequence of renamed errands, a system with no meaningful choice, or goals carried by accidental repeated contacts. Reopen the physical design if the logic needs opportunities that the board cannot offer. Finish the map, whitewood and rules reviews before production image generation. Immediately before the production concept calls run `node scripts/review.mjs before-art`. It checks the preceding verdicts and the recorded tool choice without running a generator. If the tool is unavailable, stop image work and ask the maker. A complete release requires generated artwork. The maker's tool choice can be recorded earlier.
 
-## 4 · Concept, before production modeling
+## 5 · Concept, before production modeling
 
-Use the [working blockout](../assets/process/03-real-player-blockout.png), [direction study](../assets/process/04-art-directions.png), [selected treatment](../assets/process/05-selected-direction.png) and [print](../assets/process/06-print-only.png) as examples of the sequence. Build the equivalents for this title from its own working table. Use one identical approved neutral player image and common physical brief in multiple independent generations. The brief must cover every named assembly, the reachable shot, the motion and the return. Ask for believable finished constructions that exploit this geometry. Vary the artistic composition, silhouette, materials and spatial hierarchy. Changing color alone fails.
+Use the [working blockout](../assets/process/03-real-player-blockout.png), [direction study](../assets/process/04-art-directions.png), [selected treatment](../assets/process/05-selected-direction.png) and [print](../assets/process/06-print-only.png) as examples of the sequence. Build the equivalents for this title from its own working table. Require photorealistic manufactured hardware with believable joints, supports and paths. Use one identical approved neutral player image and common physical brief in multiple independent generations. The brief must cover every named assembly, the reachable shot, the motion and the return. Ask for believable finished constructions that exploit this geometry. Vary the artistic composition, silhouette, materials and spatial hierarchy. Changing color alone fails.
 
-Reject any direction that disguises passive space or promises a path the working model cannot deliver. Compare alternatives at player size before selection. Revise as required. Only then generate a separate flat print without baked hardware, lamps, cast shadows or perspective. Project it on the working board and verify the central circular image, quiet aiming space, sparse labels and registration under small hardware. Inspect the print with the working pieces hidden and restored. Preserve actual render provenance, matching inputs and a complete inventory in the [production records](production.md). If the provider cannot deliver, pause the art step and ask. Never pass with missing artwork.
+Reject any direction that disguises passive space or promises a path the working model cannot deliver. Compare alternatives at player size before selection. Revise as required. Only then generate a separate flat print without baked hardware, lamps, cast shadows or perspective. Project it on the working board and verify the central circular image, quiet aiming space, sparse labels and registration under small hardware. Keep the central illustration flat and centered on the midpoint of the two actual flipper pivots, exactly 363.78 board units above them. That means Y 1133.22 with X 480, 442.2 or 404.4 for extra-left, ordinary-only or extra-right respectively. Use the template’s illustration field. The starting render shows an R206 reference guide. The lights, number of inserts, their positions and logic are yours to design. Never impose the example’s lamp pattern. Inspect the print with the working pieces hidden and restored. Preserve actual render provenance, matching inputs and a complete inventory in the [production records](production.md). If the provider cannot deliver, pause the art step and ask. Never pass with missing artwork.
 
-## 5 · Craft, after the real machine is assembled
+## 6 · Craft, after the real machine is assembled
 
 Follow [the assembly studio workflow](studio.md) on every major ID, including small gameplay-critical gates, catches, lamps, secondary targets and return hardware. Judge an isolated front, side and oblique rendering before returning to the player close-up and whole machine. Compare before and after at identical size. Check a stationary ball and real contact and motion, with print and lighting both enabled and disabled. Reject a model if the structure only reads from one angle, its mount floats, or the camera loses the ball or necessary cue. Judge composition and hardware together at each revision.
 
@@ -97,7 +101,7 @@ Place an after-credit view, the powered board with the print hidden, and the fin
 
 Reject a great poster surrounded by generic rails, empty expanses masked by a logo, miniature props with no physical story, cues pointing at the wrong entrance or a ball lost in highlights. Fix the model, route or materials responsible. Preserve both the before and after evidence.
 
-## 6 · Release, with the sales pitch removed
+## 7 · Release, with the sales pitch removed
 
 Build the exact candidate in a clean folder. Play a full credit and replay with ordinary input. Try both controls at once, missed plunges, cancellation, pause, sound, lost focus, changing seats and late-game recovery. Inspect desktop and phone, with both OS motion settings. Compare the weakest stretch of ordinary play and the weakest visual area directly with Deep Space. Ask whether an unfamiliar player has a good reason to launch again. A demo, successful fixture, large test suite or polished concept is insufficient evidence.
 

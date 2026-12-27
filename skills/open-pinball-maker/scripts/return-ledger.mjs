@@ -1,4 +1,5 @@
 // Shared reference lower mechanism, and plan-specific return connectivity checks.
+import {illustrationFor} from './illustration.mjs'
 import {layouts} from '../assets/reference/source/engine/lower-data.mjs'
 import {readFileSync as read} from 'node:fs'
 import {fileURLToPath,pathToFileURL} from 'node:url'
@@ -20,7 +21,7 @@ const key=p=>JSON.stringify(p)
 export function makePlan(template='ordinary-only'){
  const v=layouts[template]
  assert(v?.lanes,'Choose ordinary-only, extra-left or extra-right')
- return {template,axis:v.axis,pivots:v.pivots,lanes:v.lanes.map(l=>{
+ return {template,illustration:illustrationFor(v),axis:v.axis,pivots:v.pivots,lanes:v.lanes.map(l=>{
    const extra=l.kind==='extra-feed',lost=l.kind==='outlane'
    const mouth=extra?v.outlet.port:[l.x,1201,0]
    const exit=lost?[v.axis,1639.455,0]:[v.pivots[l.bat][0],1497,0]
@@ -68,6 +69,7 @@ export function validateReturns(root,ledger){
 
    const expected=makePlan(plan.template)
    assert(plan.template&&plan.axis===expected.axis,'Use the template centerline for '+name)
+   assert.deepEqual(plan.illustration,expected.illustration,'Center the illustration above the actual flipper midpoint')
    assert.deepEqual(plan.pivots,expected.pivots,'Keep both pivots on the same translated assembly')
    assert.equal(lanes.length,expected.lanes.length,'No orphan intakes or missing return lanes')
    for(const a of expected.lanes){

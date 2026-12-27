@@ -36,13 +36,13 @@ Recreate the test method for your own playfield. Include a paired replay from th
 
 ## Independent critique
 
-Use [the six self-reviews](self-review.md) from the first map onward. After the workspace is ready, run `node scripts/review.mjs next`. The plan sheet tool compares equal-scale bare diagrams. The comparison tool captures the working candidate beside the example and projects measured launch paths. Follow the Playwright setup below for the automated capture, and add manual evidence from actual play. The builder must inspect it directly.
+Use [the seven self-reviews](self-review.md) from [ideation](ideation.md) onward. After the workspace is ready, run `node scripts/review.mjs next`. The plan sheet tool compares equal-scale bare diagrams. The comparison tool captures the working candidate beside the example and projects measured launch paths. Follow the Playwright setup below for the automated capture, and add manual evidence from actual play. The builder must inspect it directly.
 
 ## A complete handoff
 
 In a prepared assignment run `node scripts/workspace.mjs` once. The editable project contains the common host, a headless simulator, a contract check and one starter plunge test. It begins with no game art or logic in its cartridge. Put handmade tests in `project/test/*.test.mjs`. Add your own license and content details to `project/cartridge/credits.html` and build notes to `project/README.md`. Place your design, rules, test evidence and HANDOFF.md next to the project.
 
-After six passing self-reviews, use `python scripts/package.py` from the assignment root. It checks the shared files, rebuilds in a fresh directory using the locked npm dependencies, runs tests, creates `release/game/source.zip`, exports the same cartridge in `release/cartridge/` and `release/cartridge.zip`, and wraps the complete delivery in `release.zip`. For a later pass, use a new folder name such as `python scripts/package.py release-2`. Inspect the output yourself, including the source and credits links. This tool packages trusted inputs. Inspect files for personal material and third-party rights before sharing.
+After seven passing self-reviews, use `python scripts/package.py` from the assignment root. It checks the shared files, rebuilds in a fresh directory using the locked npm dependencies, runs tests, creates `release/game/source.zip`, exports the same cartridge in `release/cartridge/` and `release/cartridge.zip`, and wraps the complete delivery in `release.zip`. For a later pass, use a new folder name such as `python scripts/package.py release-2`. Inspect the output yourself, including the source and credits links. This tool packages trusted inputs. Inspect files for personal material and third-party rights before sharing.
 
 The kit contains code and artwork under different terms. See [Credits](credits.md).
 

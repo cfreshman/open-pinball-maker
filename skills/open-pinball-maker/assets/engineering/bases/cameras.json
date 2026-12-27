@@ -1,0 +1,92 @@
+{
+  "ordinary-only": {
+    "template": "ordinary-only",
+    "axis": 442.2,
+    "pivots": [
+      [
+        292.8711,
+        1497
+      ],
+      [
+        591.5289,
+        1497
+      ]
+    ],
+    "illustration": {
+      "x": 442.2,
+      "y": 1133.22,
+      "abovePivots": 363.78
+    },
+    "viewport": [
+      393,
+      793,
+      3
+    ],
+    "glass": [
+      1179,
+      2227
+    ],
+    "webgl2": true,
+    "sha256": "d7caf36c8a8f0ef673632fde925e6441082c59fb4d19214474830fc48c4c726f"
+  },
+  "extra-left": {
+    "template": "extra-left",
+    "axis": 480,
+    "pivots": [
+      [
+        330.6711,
+        1497
+      ],
+      [
+        629.3289,
+        1497
+      ]
+    ],
+    "illustration": {
+      "x": 480,
+      "y": 1133.22,
+      "abovePivots": 363.78
+    },
+    "viewport": [
+      393,
+      793,
+      3
+    ],
+    "glass": [
+      1179,
+      2227
+    ],
+    "webgl2": true,
+    "sha256": "cc883198732b7431580c6095588b851de914fc516961368b7b4faf1a1e45d6ac"
+  },
+  "extra-right": {
+    "template": "extra-right",
+    "axis": 404.4,
+    "pivots": [
+      [
+        255.0711,
+        1497
+      ],
+      [
+        553.7289,
+        1497
+      ]
+    ],
+    "illustration": {
+      "x": 404.4,
+      "y": 1133.22,
+      "abovePivots": 363.78
+    },
+    "viewport": [
+      393,
+      793,
+      3
+    ],
+    "glass": [
+      1179,
+      2227
+    ],
+    "webgl2": true,
+    "sha256": "93d599c59cb5df2d3f18fc535bf57b88b842f024d49141bf31acc5d0e0e60e1b"
+  }
+}

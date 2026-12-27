@@ -2,6 +2,8 @@
 
 Run all commands from the prepared assignment. The builder makes each judgment. A report describes visible results, failed experiments and fixes. Never fabricate a render, receipt, user choice, observation or pass. No model comparison or image call runs inside these scripts.
 
+Start with [ideation](ideation.md). Select the lower arrangement and generate the full-table visual study from the real 3D player view before mapping. In the map ledger include fromImage as described there. Keep that early image distinct from the later concepts and production print.
+
 ## Prepare the project
 
 Use Node 24, npm and Python 3.10+. The visual inspection scripts require Playwright and Chromium. Resolve the module from your project or set `OPM_PLAYWRIGHT` to an installed Playwright or Playwright Core directory and `OPM_CHROMIUM` to a Chromium executable. You can use an isolated tooling directory. Leave the host and its lockfile alone.
@@ -12,6 +14,7 @@ Before writing the entry point decide where later changes belong. Prewire your r
 
 | Pass | Bound inputs and effect of a change |
 | --- | --- |
+| Ideation | Idea, choice, exact rendered lower assembly, brief and early generated image. |
 | Map | Assignment identity, plans, comparison sheet and route ledger. Changes require a new map review. |
 | Whitewood | Every unclassified source file including `index.ts`, table and solver, except later-stage folders and credits. A change invalidates all gameplay and downstream reviews. |
 | Rules | All whitewood inputs plus `rules/`. A rule change requires renewed decisions, art review and later passes. |
@@ -30,8 +33,8 @@ Use `node scripts/review.mjs next` to obtain the current questions and slots. JS
 Use `barePlan`, `alternativePlan` and `comparisonSheet` as specified in the [review guide](self-review.md). A plan-sheet export embeds the selected and alternative images beside the measured reference. The routeLedger JSON includes the following.
 
 - `regions` keyed by `rear`, `left`, `center`, `right`, `lower`. Each has `reference`, `proposal`, `destinations`, `branches`, `elevations`, `crossings`, `captureReturn`, `aimWindow` and `weakness`. Compare actual routes, name where a property is absent and explain its effect. Describe intended windows here, then measure them on the working prototype.
-- `openCenter`, `circularProgress`, `sideSets`, `ordinaryLaunch`, `weakLaunch`, `hardLaunch` and an `assemblies` array of objects with `id` and `role`. Additionally merge the `fixedLower` object from `node scripts/return-ledger.mjs` into this JSON and fill `returnPlans.proposal.lanes` and `returnPlans.alternative.lanes` as specified in [lower-field design rules](lower-field.md). Select the actual layout of each plan with `node scripts/return-ledger.mjs ordinary-only ordinary-only`, replacing either argument with `extra-left` or `extra-right` only for a connected elevated return. Preserve the canonical hardware in both drawings and verify the actual bat centers with compare.mjs. Append the detailed switch ledger including coordinates, trigger, physical exit, visual destination, score, lamp and failure mode.
-- Compare rich upper and side networks with a deliberate open central aiming fan and legible circular progress lamps. Avoid both an inert center and clutter for its own sake. Map differences must be physical. Compare practical angles, path length, branching and meaningful consequences with the Deep Space measurement of the Space Cadet layout. Counts alone cannot pass a board.
+- `openCenter`, `progressDisplay`, `sideSets`, `ordinaryLaunch`, `weakLaunch`, `hardLaunch` and an `assemblies` array of objects with `id` and `role`. Additionally merge the `fixedLower` object from `node scripts/return-ledger.mjs` into this JSON and fill `returnPlans.proposal.lanes` and `returnPlans.alternative.lanes` as specified in [lower-field design rules](lower-field.md). Select the actual layout of each plan with `node scripts/return-ledger.mjs ordinary-only ordinary-only`, replacing either argument with `extra-left` or `extra-right` only for a connected elevated return. Preserve the canonical hardware in both drawings and verify the actual bat centers with compare.mjs. Append the detailed switch ledger including coordinates, trigger, physical exit, visual destination, score, lamp and failure mode.
+- Compare rich upper and side networks with a deliberate open central aiming fan and a circular illustration centered above the flipper gap. Choose your own lamps. Avoid both an inert center and clutter for its own sake. Map differences must be physical. Compare practical angles, path length, branching and meaningful consequences with the Deep Space measurement of the Space Cadet layout. Counts alone cannot pass a board.
 
 ### Whitewood and rules
 
@@ -47,9 +50,15 @@ Ask which available image generator the maker wants. Use its real name. Record t
 
 After all three physical passes run `node scripts/review.mjs before-art`. Keep the resulting pre-art record. It binds the generator, rules decision and blockout. Assemble a substantial behavioral brief in Markdown or text. Mention every major assembly ID and explain each function, launch, return, clearance, lamp and material in the real map. The brief must match the neutral board. No instructions based on a previous title's decorative arrangement.
 
+Keep the central illustration flat and centered on the midpoint of the two actual flipper pivots, exactly 363.78 board units above them. That means Y 1133.22 with X 480, 442.2 or 404.4 for extra-left, ordinary-only or extra-right respectively. Use the template’s illustration field. The starting render shows an R206 reference guide. The lights, number of inserts, their positions and logic are yours to design. Never impose the example’s lamp pattern.
+
+Include this physical requirement in the common brief for all full-machine concepts.
+
+> Create a photorealistic view of a real, physically buildable commercial pinball machine under glass. The imagined world lives in flat printed ink, translucent inserts, molded miniatures, physical mechanisms and controlled light. Every object occupies space. Bolt heavy parts to bases. Support raised decks, hinge moving doors and mount shafts and pivots. Show rails with real entries and exits, traversable slopes, room under each crossing and full ball clearance at every throat. Respect gravity, the depth under the glass, the ball diameter and sight lines. No free-floating objects, levitating features, smoke, open flames or scenery growing out of the game. Depict those effects only as ink, shaped plastic or practical illumination. Preserve the marked flush circular illustration centered directly above the gap between the bats. Its contents belong to this title. Design the lamps for this game.
+
 Use the approved generator on that same exact image and common brief in independent full-board calls. Vary silhouette, construction, focal hierarchy and lighting. Review all results side by side. Retain rejected outputs. If none meets the benchmark, revise and generate again within scope. Make a separate print-only call from the selected direction. Check its physical projection, central circular illustration and quiet aiming region, sparse small labels, and registration with the hardware.
 
-The artDirection JSON has three parts.
+The artDirection JSON includes the exact `illustration` object from `returnPlans.proposal`. For each concept add `physicalReview` naming its credible construction and the weakest mount, ball clearance or transition. The remaining fields are grouped below.
 
 - `briefSha256` for the common brief, `selected` for the chosen ID, and observations in `registration`, `quietCenter`, `circularImage`, `labelAudit`, `hardwareScale`, `selectionReason`, `revision`. Record why the winner survived and where you changed it.
 - `concepts`, an array with a separate record for each independently generated direction. Give each a unique `id`, `composition`, `directionPrompt` and `decision` equal to select or reject. Use the actual blockout hash for each input.

@@ -41,7 +41,7 @@ node scripts/image-tool.mjs
 
 The last command shows the artwork question or saved choice. Record the selected tool with `node scripts/image-tool.mjs "your choice"`. Once you have verified availability, authority and cost, include `--available --authorized`. This command only records the choice. It never starts a render. Missing access blocks the art stage.
 
-Read `PROMPT.md` and the [adversarial self-review guide](skills/open-pinball-maker/references/self-review.md). Begin with `node scripts/review.mjs next`. The builder compares competing physical plans, tests the bare machine, challenges the rules, compares generated art directions, inspects the finished hardware and plays a complete release candidate. Each checkpoint needs a reasoned verdict and observed evidence. A failed review returns to the design, and the package command checks that all six passed.
+Read `PROMPT.md` and the [adversarial self-review guide](skills/open-pinball-maker/references/self-review.md). Begin with `node scripts/review.mjs next`. The builder chooses an idea, renders its lower cabinet in 3D and uses the chosen image generator to imagine the whole playfield. It then compares competing physical plans, tests the bare machine, challenges the rules, compares generated art directions, inspects the finished hardware and plays a complete release candidate. Each checkpoint needs a reasoned verdict and observed evidence. A failed review returns to the design, and the package command checks that all seven passed.
 
 Implement the game in `project/cartridge/`. The project includes the shared renderer, ball and flipper mechanics, cabinet, sound mixer, controls, source licenses and simulator. The cartridge owns the new geometry, collision events, rules, art, hardware, lamps and animated display. It is executable code. Only load cartridges from sources you trust.
 
@@ -61,6 +61,10 @@ node scripts/serve.mjs release/game
 
 The standalone game contains exactly the same payload as `release/cartridge.zip`. The full archive includes editable source, credits, rules, a design record and playtest evidence. Use a fresh folder for each independent design. Keep private briefs and builds out of this repository.
 
+## Begin with the idea
+
+[The first study](skills/open-pinball-maker/references/ideation.md) uses a real 3D player view with room to invent the hardware. The builder translates that picture into working geometry. A second rendering of the playable prototype guides the production art.
+
 ## Choose the flipper arrangement
 
 [See the three lower fields](skills/open-pinball-maker/references/lower-field.md). Use one inlane on each side unless a separate raised return supplies an additional opening. The two flippers and slings shift as a unit. Use the current host for these cartridges so the physical bat positions, player view and shot timing all agree.
@@ -75,7 +79,7 @@ From the prepared assignment run `node scripts/plan-sheet.mjs design/proposal.sv
 
 From the repository root, run `node --test test/reviews.test.mjs` with Node 24. This uses disposable synthetic review records to exercise an out-of-order submission, an unresolved defect, a rejected plan resubmitted unchanged, a revision, a missing image-tool choice, stale evidence, a changed cartridge and reopening an earlier decision. For the clean build and package checks, set `OPM_TEST_PACKAGE=1` before running the same test. That variant needs npm, Python 3.10+ and access to the locked dependencies. Set `OPM_PYTHON` if the interpreter command differs from `python`.
 
-The self-review process belongs to the builder. The journal checks order, presence of evidence, recorded objections and consistency. It cannot determine whether a criticism is honest, a map is interesting or a screenshot was inspected. Those are design judgments. The concept check requires a matching pre-art record. The tool does not intercept external services. Packaging verifies the six local reviews.
+The self-review process belongs to the builder. The journal checks order, presence of evidence, recorded objections and consistency. It cannot determine whether a criticism is honest, a map is interesting or a screenshot was inspected. Those are design judgments. The concept check requires a matching pre-art record. The tool does not intercept external services. Packaging verifies the seven local reviews.
 
 ## Inspect the hardware
 

@@ -23,4 +23,4 @@ if(args.length){
  writeFileSync(file,JSON.stringify(state,null,2)+'\n',{mode:0o600})
 }
 console.log(JSON.stringify(!state?.choice?{status:'awaiting-maker',question,next:'Continue physical work. Wait for an answer before generating art.'}:
- {...state,status:state.available&&state.authorized?'selected':'blocked',next:state.available&&state.authorized?'Run node scripts/review.mjs before-art before generating artwork.':'Pause art. Check tool availability and cost authorization. Ask the maker if unavailable. Never substitute.'}))
+ {...state,status:state.available&&state.authorized?'selected':'blocked',next:state.available&&state.authorized?'Run node scripts/review.mjs before-idea for the first visual study, or before-art for production.':'Pause art. Check tool availability and cost authorization. Ask the maker if unavailable. Never substitute.'}))

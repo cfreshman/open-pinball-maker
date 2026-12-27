@@ -7,12 +7,24 @@ import {collect,local} from './proof.mjs'
 import {checkProvider} from './provider.mjs'
 import {stamps,digest} from './fingerprints.mjs'
 const root=realpathSync(dirname(fileURLToPath(import.meta.url))+'/..')
+import {startIdea,prepareIdea} from './ideation.mjs'
 const stages={
+ ideation:{
+   compare:'assets/engineering/lower-fields.svg',
+   evidence:{idea:'json',base:'capture',prompt:'record',vision:'capture',generation:'json'},
+   prompts:{
+    construction:'Which parts are manufactured, how are they mounted, and can a real ball negotiate these transitions?',
+    intent:'What would the player do, and how does the machine physically answer?',
+    bottom:'Which return network makes this lower arrangement appropriate?',
+    potential:'What did the generated picture suggest about actual height, routes, art and working hardware?',
+    doubts:'Which details look impossible or need a different position?'
+   }
+ },
  map:{
   compare:'assets/engineering/physical-map.png',
   evidence:{barePlan:'image',alternativePlan:'image',comparisonSheet:'image',routeLedger:'json'},
   prompts:{
-   spatialEconomy:'Which zones are rich in interconnected opportunities? Why is the center open, and how is circular progression legible?',
+   spatialEconomy:'Which zones are rich in interconnected opportunities? Why is the center open, and is the illustration centered above the bats and is progression legible?',
    physicalDepth:'Where do live routes branch, cross, change height, affect each other or rejoin? Compare the same zones on the reference plan.',
    bypass:'Trace soft, medium and full launches to first flipper contact. Which parts can a ball completely bypass?',
    deadSpace:'Locate the largest bare or passive region in ball diameters. What physical decision does the open space support?',
@@ -73,10 +85,11 @@ const stages={
  }
 }
 const blockers={
+ ideation:['imaginaryHardware','noPhysicalIdea','unjustifiedLane','notA3DBase','missingGeneratedStudy','weakVisualDirection'],
  map:['ordinaryLaunchSkipsPlay','largeUnjustifiedBareZone','mostlyPassivePerimeter','cosmeticDifferencesOnly','noCredibleReturns','orphanOrDuplicatedIntake','changedLowerMechanism'],
  whitewood:['commonPlungeBypassesField','unplayableOrTrappedFeed','mandatoryShotOnlyInFixtures','mapAndBallDisagree'],
  rules:['oneRoutineSolvesGame','noMeaningfulPlayerChoice','wrongSwitchEarnsCredit','objectiveUnclear'],
- concept:['unavailableOrUnauthorizedGenerator','sameComposition','registrationDrift','bakedHardware','busyCenter','missingModelInventory'],
+ concept:['unbuildableHardware','unavailableOrUnauthorizedGenerator','sameComposition','registrationDrift','bakedHardware','busyCenter','missingModelInventory'],
  craft:['printCarriesTheDesign','ballOrDestinationHidden','hardwareHasNoFunction','materialGapAtPlayerSize'],
  release:['unresolvedEarlierObjection','unplayableCreditOrReplay','criticalInputOrStateFailure','materialQualityGap']
 }
@@ -130,13 +143,13 @@ function freeze(item){
  return frozen
 }
 function activeSource(stage,s){
- if(stage==='map')return fileHash(json(path('assignment.json')))
+ if(stage==='map'||stage==='ideation')return fileHash(json(path('assignment.json')))
  return s[stage]
 }
 function main(){
  check(exists(path('assignment.json')),'Run in a prepared assignment')
  const [command='status',arg,...words]=process.argv.slice(2)
- check(['status','next','submit','verify','reopen','before-art'].includes(command),'Use status, next, submit, before-art, verify or reopen')
+ check(['status','next','submit','verify','reopen','before-idea','before-art'].includes(command),'Use status, next, submit, before-idea, before-art, verify or reopen')
  if(!exists(dir))mkdir(dir)
  inside(dir)
  const reports=files(dir).filter(f=>/^\d+-[a-z]+\.json$/.test(f)).sort((a,b)=>parseInt(a)-parseInt(b))
@@ -192,12 +205,17 @@ function main(){
      context.push(item)
    }catch(e){throw Error('Reopen '+name+': '+e.message)}
  }
+ if(command==='before-idea'){
+   check(stage==='ideation'&&exists(draft),'Run node scripts/review.mjs next at ideation. Reopen ideation to change the early study.')
+   prepareIdea(root,dir,draft)
+   return
+ }
  if(command==='before-art'){
-   check(passed.length>=3,'Missing self-review: '+stage+'. Correct the physical game before generating artwork.')
+   check(passed.length>=4,'Missing self-review: '+stage+'. Correct the physical game before generating artwork.')
    const meta=exists(path('artwork.json'))?json(path('artwork.json')):null
    check(meta,'Ask the maker which generator to use')
    const choice=checkProvider(meta)
-   const stamp={rules:passed[2].source,review:passed[2].at,choice:fileHash(meta),blockout:passed[1].files.playerBlockout.digest}
+   const stamp={rules:passed[3].source,review:passed[3].at,choice:fileHash(meta),blockout:passed[2].files.playerBlockout.digest}
    const f=path('reviews/pre-art.json')
    if(exists(f)){
      inside(f,dir)
@@ -207,14 +225,14 @@ function main(){
        return
      }
    }
-   check(passed[2].all===source.release,'Source changed before rendering. Reopen the earliest affected checkpoint.')
-   check(passed.length===3,'Reopen concept for a new provider or blockout')
+   check(passed[3].all===source.release,'Source changed before rendering. Reopen the earliest affected checkpoint.')
+   check(passed.length===4,'Reopen concept for a new provider or blockout')
    write(f,JSON.stringify({...stamp,at:new Date().toISOString()},null,2)+'\n')
-   console.log('Three pre-art reviews recorded. Use only',choice,'within the approved scope.')
+   console.log('Ideation and three physical reviews recorded. Use only',choice,'within the approved scope.')
    return
  }
  if(!stage){
-   console.log('All six self-reviews recorded. The builder owns the quality judgment.')
+   console.log('All seven self-reviews recorded. The builder owns the quality judgment.')
    return
  }
  if(command==='verify')throw Error('Missing self-review: '+stage+'. Run node scripts/review.mjs next')
@@ -227,7 +245,7 @@ function main(){
    const saved={...item,source:activeSource(stage,source),all:source.release,at:new Date().toISOString()}
    delete saved.files;delete saved.frozen
    if(item.verdict==='pass'){
-     if(stage!=='map')check(exists(path('project/cartridge/index.ts')),'Build the playable cartridge first')
+     if(stage!=='map'&&stage!=='ideation')check(exists(path('project/cartridge/index.ts')),'Build the playable cartridge first')
      saved.files=collect(root,stage,item.evidence,spec,passed,source,buildRoot)
      if(stage==='concept')saved.preflight=digest(path('reviews/pre-art.json'))
      if(stage==='map')check(!rejected.has(saved.files.barePlan.digest),'Revise the rejected layout before passing')
@@ -248,6 +266,7 @@ function main(){
    if(!exists(draft)){
      const blanks=keys=>Object.fromEntries(Object.keys(keys).map(k=>[k,'']))
      const form={stage,reference:spec.compare,verdict:'',strongestObjection:'',comparison:'',counterevidence:'',action:'',unresolved:[],findings:blanks(spec.prompts),blockers:Object.fromEntries(blockers[stage].map(f=>[f,null])),evidence:blanks(spec.evidence),additionalFailures:[]}
+     if(stage==='ideation')startIdea(root,form)
      if(previous[stage]?.verdict==='rework')form.retest=''
      write(draft,JSON.stringify(form,null,2)+'\n',{flag:'wx'})
    }

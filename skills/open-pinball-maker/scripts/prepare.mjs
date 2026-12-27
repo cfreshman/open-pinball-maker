@@ -40,6 +40,5 @@ writeFileSync(resolve(dest,'PROMPT.md'),job)
 selected.push({path:'PROMPT.md',size:job.length,sha256:hash(job)})
 writeFileSync(resolve(dest,'manifest.json'),JSON.stringify({files:selected},null,2)+'\n')
 console.log(resolve(dest,'PROMPT.md'))
-console.log('Read references/self-review.md. Your first checkpoint is the physical map.')
+console.log('Read references/self-review.md. Your first checkpoint is ideation. Read references/ideation.md.')
 console.log('Artwork choice pending. Ask in chat unless already answered: Which image generation tool would you like to use for this table’s artwork?')
-

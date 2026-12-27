@@ -41,6 +41,29 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  run(process.execPath,['scripts/prepare.mjs','Deep Space',root],skill)
  assert(!existsSync(p('artwork.json')))
  script('workspace')
+ assert.match(no('verify'),/ideation/)
+ assert.match(no('before-art'),/ideation/)
+ const study=prepare('ideation')
+ const plan={...fields('premise playerAction mechanism consequence choice bottomReason visualDirection'),template:'extra-left',returnSource:'Test raised platform'}
+ put('design/idea.json',plan)
+ assert.match(no('before-idea'),/Ask the maker/)
+ const provider='Protocol fixture'
+ run(process.execPath,['scripts/image-tool.mjs','No generated images'],root,false)
+ put('artwork.json',{choice:'No generated images',available:true,authorized:true})
+ assert.match(no('before-idea'),/maker-selected/)
+ script('image-tool','--change',provider)
+ assert.match(no('before-idea'),/availability/)
+ script('image-tool',provider,'--available','--authorized')
+ yes('before-idea')
+ const form=readj("reviews/draft.json"), paths=form.evidence
+ assert.equal(digest(p(paths.base)),digest(p('assets/engineering/bases/extra-left.png')))
+ assert.match(reject({...study,evidence:paths}),/Missing or empty/)
+ cp('assets/player/mission-selection.png',paths.vision)
+ const receipt={...readj(paths.generation),model:'Fixture model',receipt:'synthetic-only-early',generatedAt:new Date().toISOString(),sha256:digest(p(paths.vision)),inspection:'File handling test only',physicalReview:'Fixture-only physical review'}
+ put(paths.generation,{...receipt,inputSha256:'wrong-camera'})
+ assert.match(reject({...study,evidence:paths}),/Wrong generator/)
+ put(paths.generation,receipt)
+ submit({...study,evidence:paths})
  assert.match(no('verify'),/map/)
  assert.match(no('before-art'),/map/)
  const img=(n)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -144 960 1804"><circle cx="'+n+'" cy="125" r="25"/></svg>'
@@ -58,7 +81,7 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  const extra=proposal.lanes.find(l=>l.kind==='extra-feed')
  Object.assign(extra,{source:{id:'deck101',kind:'raised-deck',description:'Reference ramp via layer two'},upstream:[[222,701,65],[125,1070,65],extra.mouth],reason:'Dedicated ramp exit',outcome:'Deliver to left flipper'})
  const lower={fixedLower:referenceLower(root),returnPlans:{proposal,alternative}}
- put('design/ledger.json',{...lower,regions,assemblies:inventory.assemblies.map(a=>({id:a.id,role:'Test role '+a.id})),...fields('openCenter circularProgress sideSets ordinaryLaunch weakLaunch hardLaunch')})
+ put('design/ledger.json',{...lower,fromImage:{...fields('kept reworked physicalReason'),imageSha256:receipt.sha256},regions,assemblies:inventory.assemblies.map(a=>({id:a.id,role:'Test role '+a.id})),...fields('openCenter progressDisplay sideSets ordinaryLaunch weakLaunch hardLaunch')})
  script('plan-sheet','design/a.svg','design/b.svg')
  assert.match(reject(map),/rejected layout/)
  write(p('design/a.svg'),img(420))
@@ -69,6 +92,8 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  assert.match(reject({...map,blockers:{...map.blockers,ordinaryLaunchSkipsPlay:true}}),/ordinaryLaunchSkipsPlay/)
  const validLedger=readj('design/ledger.json')
  const invalidLower=(fn,expected)=>{const copy=structuredClone(validLedger);fn(copy);put('design/ledger.json',copy);assert.match(reject(map),expected);put('design/ledger.json',validLedger)}
+ invalidLower(d=>d.fromImage.imageSha256="other",/Trace this map/)
+ invalidLower(d=>d.returnPlans.proposal.illustration.x++,/Center the illustration/)
  invalidLower(d=>d.fixedLower.arm++,/exact Deep Space lower/)
  invalidLower(d=>{const l=d.returnPlans.alternative.lanes.find(x=>x.kind==='inlane');d.returnPlans.alternative.lanes.push({...l,id:'extra',kind:'extra-feed',mouth:[128,1240,0],upstream:[[128,1000,0],[128,1240,0]],exit:[154,1450,0]})},/Orphan extra intake/)
  invalidLower(d=>d.returnPlans.proposal.lanes[0].upstream[1]=[999,1240,0],/Connect actual upstream/)
@@ -126,14 +151,7 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  rules.evidence={decisionReplays:put('rules/paired.json',{start:'Test paired feed',a:fields('input contact return consequence','A'),b:fields('input contact return consequence','B')}),wholeGames:put('evidence/plays.json',[fields('input observed reached missed')]),liveObjective:cp('assets/player/green-objective.png','evidence/observed.png'),creditTrace:e.playTrace,creditChart:e.playChart}
  assert.match(no('before-art'),/rules/)
  submit(rules)
- assert.match(no('before-art'),/Ask the maker/)
- run(process.execPath,['scripts/image-tool.mjs','No generated images'],root,false)
- put('artwork.json',{choice:'No generated images',available:true,authorized:true})
- assert.match(no('before-art'),/maker-selected/)
- const provider='Protocol fixture'
- script('image-tool','--change',provider)
- assert.match(no('before-art'),/availability/)
- script('image-tool',provider,'--available','--authorized')
+ assert.match(no('before-idea'),/Reopen ideation/)
  const mutate=(file,expect,cmd='before-art')=>{
    const data=read(p(file));write(p(file),Buffer.concat([data,Buffer.from('\n')]))
    assert.match(no(cmd),expect);write(p(file),data)
@@ -144,13 +162,13 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  yes('before-art')
  const concept=prepare('concept')
  assert.match(reject({...concept,stage:'craft'}),/Expected concept/)
- const brief='Test greenhouse launch clearance. Test receiver return, lamp and material notes for protocol fixture only.'
+ const brief='Photorealistic test greenhouse launch clearance. Test receiver return, lamp and material notes for protocol fixture only.'
  write(p('design/brief.md'),brief)
  const stamp=readj('reviews/pre-art.json')
- const event=(output,receipt,inputSha256)=>({output,provider,model:'Test only',receipt:'synthetic-'+receipt,generatedAt:new Date().toISOString(),inputSha256,sha256:digest(p(output)),inspection:'Synthetic protocol test, no image generation.'})
+ const event=(output,receipt,inputSha256)=>({output,provider,model:'Test only',receipt:'synthetic-'+receipt,generatedAt:new Date().toISOString(),inputSha256,sha256:digest(p(output)),inspection:'Synthetic protocol test, no image generation.',physicalReview:'Protocol fixture'})
  const a=cp('assets/process/05-selected-direction.png','design/first.png')
  const b=cp('assets/process/01-structure.png','design/other.png')
- const art={...fields('registration quietCenter circularImage labelAudit hardwareScale selectionReason revision'),briefSha256:sha(brief),selected:'first',
+ const art={illustration:structuredClone(proposal.illustration),...fields('registration quietCenter circularImage labelAudit hardwareScale selectionReason revision'),briefSha256:sha(brief),selected:'first',
    concepts:[{...event(a,'a',stamp.blockout),id:'first',directionPrompt:'Test composition one',composition:'Fixture A',decision:'select'},{...event(b,'b',stamp.blockout),id:'second',directionPrompt:'Test composition two',composition:'Fixture B',decision:'reject'}],
    print:{...event('project/cartridge/assets/print.png','print',digest(p(a))),prompt:'Fixture extraction',noLamps:true,noHardware:true,noPerspective:true,noCastShadows:true}}
  concept.evidence={artDirection:put('design/generation.json',art),inventory:put('design/assemblies.json',inventory),brief:'design/brief.md'}
@@ -158,6 +176,8 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    const copy=structuredClone(art);change(copy);put('design/generation.json',copy)
    assert.match(reject(concept),expected);put('design/generation.json',art)
  }
+ badArt(q=>q.illustration.y+=15,/moved off/)
+ badArt(q=>q.concepts[0].physicalReview='',/physicalReview/)
  badArt(q=>q.concepts.pop(),/multiple independent/)
  badArt(q=>q.concepts[0].inputSha256='wrong',/Wrong provider or source/)
  badArt(q=>q.concepts[1].receipt=q.concepts[0].receipt,/Reused receipt/)
@@ -207,12 +227,12 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    write(p(release.evidence.captureReceipt),good)
    submit(release)
    mutate(release.evidence.phone,/Reopen release/,'verify')
-   assert.match(yes('verify'),/All six/)
+   assert.match(yes('verify'),/All seven/)
    mutate('project/cartridge/credits.html',/Reopen release/,'verify')
    write(p('HANDOFF.md'),'Disposable integration fixture. Not a design review.')
    run(process.env.OPM_PYTHON||'python',['scripts/package.py'])
    assert(existsSync(p('release/reviews/frozen/'+sha(img(70)))))
-   assert(existsSync(p('release/reviews/007-release.json')))
+   assert(existsSync(p('release/reviews/008-release.json')))
    assert.deepEqual(read(p('release/cartridge/index.js')),read(p('release/game/cartridges/main/index.js')))
  }
  yes('reopen','map','test early change')
