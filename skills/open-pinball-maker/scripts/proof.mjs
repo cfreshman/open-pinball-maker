@@ -96,7 +96,7 @@ export function collect(root,stage,items,spec,passed,source,buildRoot=resolve(ro
  if(stage==='map'){
    const idea=record('ideation','idea')
    const ledger=base.routeLedger
-   words(ledger.fromImage,'kept reworked physicalReason')
+   words(ledger.fromImage,'kept reworked physicalReason discarded densityRepair')
    assert(ledger.fromImage.imageSha256===pass('ideation').files.vision.digest,'Trace this map to the selected early visual study')
    assert(ledger.returnPlans?.proposal?.template===idea.template,'The proposal changed its lower arrangement. Reopen ideation first.')
    for(const zone of ['rear','left','center','right','lower']){

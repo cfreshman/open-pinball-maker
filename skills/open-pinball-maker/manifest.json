@@ -4662,8 +4662,8 @@
     },
     {
       "path": "references/ideation.md",
-      "size": 7201,
-      "sha256": "779f543b9bce7b835667d8de66f906a3d8cab487428b17fe3902e12033918a0e"
+      "size": 9300,
+      "sha256": "15e1ec4df0fea61ce4b05c9f7fdd72da6b3b4717964db95c96b04ee4505646af"
     },
     {
       "path": "references/lower-field.md",
@@ -4672,8 +4672,8 @@
     },
     {
       "path": "references/master-prompt.md",
-      "size": 73397,
-      "sha256": "902bd6dfed1e6a9c95ed2f7db0c0bff1ad139cd141c82772b973b292a2a00d67"
+      "size": 75583,
+      "sha256": "fcc153d9c324ad33b7fbfbe9c4b76a62b680b3f606253a04a9b13083dd79855f"
     },
     {
       "path": "references/play-traces.md",
@@ -4682,13 +4682,13 @@
     },
     {
       "path": "references/production.md",
-      "size": 13904,
-      "sha256": "b5091817466d1981f184fbb408ae797ee786b682370737eabd2ac09a47ab6201"
+      "size": 14093,
+      "sha256": "0b2e3853a92f96d131c1df9024cc9ede18bf0b68d3f5109ee853a479c3c50317"
     },
     {
       "path": "references/self-review.md",
-      "size": 16687,
-      "sha256": "1bd039b93a81ddd704b8929a91b5e3f40c598fbda8e7b618d1faa98a593ff3c7"
+      "size": 18650,
+      "sha256": "9ce394cffd08a0487bf5fe88cbcbba67fa25fc0b40a0c48793924c9b25150ad7"
     },
     {
       "path": "references/studio.md",
@@ -4767,8 +4767,8 @@
     },
     {
       "path": "scripts/proof.mjs",
-      "size": 18448,
-      "sha256": "b18d17f048ea9c2d7bf0390288a4dde1ed708ef6941ad17298ed369fcdc3450c"
+      "size": 18472,
+      "sha256": "06df03e81788c64b4683fd9d9ac9430b9c3d44da21d66b7bfad13efe77ed4f0b"
     },
     {
       "path": "scripts/provider.mjs",
@@ -4782,8 +4782,8 @@
     },
     {
       "path": "scripts/review.mjs",
-      "size": 16187,
-      "sha256": "161ba2c11090341495b5bcea765197791e3a5d3bf9ffa71a54bd70669ca58195"
+      "size": 16574,
+      "sha256": "54ee5b4641be73a0ed5e8c20210165f91f0059319cf36d292e5c8e70634b36b4"
     },
     {
       "path": "scripts/serve.mjs",
@@ -4817,8 +4817,8 @@
     },
     {
       "path": "SKILL.md",
-      "size": 9690,
-      "sha256": "8874a83789218f493b69da765ef5917c3175951c23654a527f33bd0f551cf4da"
+      "size": 9913,
+      "sha256": "694f9c95a34381d0592580cbff23f08427675c18959f75d60e4e9ec3f5084d97"
     }
   ]
 }

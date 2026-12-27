@@ -45,6 +45,14 @@ node scripts/plan-sheet.mjs design/proposal.svg design/alternative.svg design/co
 
 Each input is a full-board SVG with `viewBox="0 -144 960 1804"` or a PNG at the matching ratio. Inspect the resulting sheet at full resolution. Use the generated sheet for the evidence slot so the source diagrams can be checked. Keep annotations outside the actual ball space. Save a separate route ledger linking physical action to consequence.
 
+### Edit the generated picture before turning it into a map
+
+Treat the study as a source of physical ideas. Discard generated labels, pseudo-text, random numbers, fake buttons, decorative arrows, meaningless lights and any implied rules. Never infer a game objective from a caption. Name a switch, action or state independently in the rules first. Add a short player-facing legend only when that specific action needs it. Keep any title or wording the maker explicitly required. Reject disconnected rails, false holes, impossible supports, obstructed gates, implausible scale and any other picture detail that cannot work in a manufactured machine. A shape earns a place by what a ball can do there.
+
+**Match Deep Space’s playable density even when the study is sparse.** Compare unprinted layouts at identical ball scale across the rear, both flanks, central aiming area and lower approaches. Trace the same actions in each. How many distinct things are worth aiming at from each hand? What changes when you reach them? What can you do on the return, a weak shot, a miss or a second visit? Compare accessible mechanisms, meaningful switches, branching routes, captures, layered crossings and recoveries together. A repeated bank, bonus multiplier or decorative post cannot stand in for missing play.
+
+If a region is thin, redesign the geometry. Reclaim space under a bridge, split a passive return into distinct playable opportunities, develop a reachable side assembly, or rearrange the landing so it feeds another decision. Pick the solution that belongs to this table. Protect full ball clearance, sight lines, the standard lower assembly and the circular illustration's open aiming fan. Keep the center quiet while enriching its surroundings. A strong visual theme never excuses a thin route network. Rework the map until the comparison holds, then verify the extra opportunities with physical feeds and normal play. No numerical quota determines parity.
+
 **Walk the board from the player's perspective.**
 
 1. Trace a weak launch, a normal launch and a hard launch with no input. Mark the first meaningful interaction and everything each route misses. Try to skirt the entire game along a perimeter wall.

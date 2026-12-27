@@ -24,6 +24,8 @@ const stages={
   compare:'assets/engineering/physical-map.png',
   evidence:{barePlan:'image',alternativePlan:'image',comparisonSheet:'image',routeLedger:'json'},
   prompts:{
+   mockupCleanup:'Which generated text, fake controls, decorative marks or physically impossible shapes did you discard? Name the real purpose of any retained cue.',
+   densityParity:'Where did the picture fall short of Deep Space? Show added playable decisions and real routes at equal ball scale in each affected region.',
    spatialEconomy:'Which zones are rich in interconnected opportunities? Why is the center open, and is the illustration centered above the bats and is progression legible?',
    physicalDepth:'Where do live routes branch, cross, change height, affect each other or rejoin? Compare the same zones on the reference plan.',
    bypass:'Trace soft, medium and full launches to first flipper contact. Which parts can a ball completely bypass?',
@@ -86,7 +88,7 @@ const stages={
 }
 const blockers={
  ideation:['imaginaryHardware','noPhysicalIdea','unjustifiedLane','notA3DBase','missingGeneratedStudy','weakVisualDirection'],
- map:['ordinaryLaunchSkipsPlay','largeUnjustifiedBareZone','mostlyPassivePerimeter','cosmeticDifferencesOnly','noCredibleReturns','orphanOrDuplicatedIntake','changedLowerMechanism'],
+ map:['unjustifiedGeneratedDetails','belowReferencePlayableDensity','ordinaryLaunchSkipsPlay','largeUnjustifiedBareZone','mostlyPassivePerimeter','cosmeticDifferencesOnly','noCredibleReturns','orphanOrDuplicatedIntake','changedLowerMechanism'],
  whitewood:['commonPlungeBypassesField','unplayableOrTrappedFeed','mandatoryShotOnlyInFixtures','mapAndBallDisagree'],
  rules:['oneRoutineSolvesGame','noMeaningfulPlayerChoice','wrongSwitchEarnsCredit','objectiveUnclear'],
  concept:['unbuildableHardware','unavailableOrUnauthorizedGenerator','sameComposition','registrationDrift','bakedHardware','busyCenter','missingModelInventory'],

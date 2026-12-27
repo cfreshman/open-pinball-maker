@@ -85,7 +85,7 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  const extra=proposal.lanes.find(l=>l.kind==='extra-feed')
  Object.assign(extra,{source:{id:'deck101',kind:'raised-deck',description:'Reference ramp via layer two'},upstream:[[222,701,65],[125,1070,65],extra.mouth],reason:'Dedicated ramp exit',outcome:'Deliver to left flipper'})
  const lower={fixedLower:referenceLower(root),returnPlans:{proposal,alternative}}
- put('design/ledger.json',{...lower,fromImage:{...fields('kept reworked physicalReason'),imageSha256:receipt.sha256},regions,assemblies:inventory.assemblies.map(a=>({id:a.id,role:'Test role '+a.id})),...fields('openCenter progressDisplay sideSets ordinaryLaunch weakLaunch hardLaunch')})
+ put('design/ledger.json',{...lower,fromImage:{...fields('kept reworked physicalReason discarded densityRepair'),imageSha256:receipt.sha256},regions,assemblies:inventory.assemblies.map(a=>({id:a.id,role:'Test role '+a.id})),...fields('openCenter progressDisplay sideSets ordinaryLaunch weakLaunch hardLaunch')})
  script('plan-sheet','design/a.svg','design/b.svg')
  assert.match(reject(map),/rejected layout/)
  write(p('design/a.svg'),img(420))
@@ -94,8 +94,13 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  script('plan-sheet','design/a.svg','design/b.svg',map.evidence.comparisonSheet)
  assert.match(reject({...map,evidence:{...map.evidence,routeLedger:'design/comparison.svg'}}),/JSON record/)
  assert.match(reject({...map,blockers:{...map.blockers,ordinaryLaunchSkipsPlay:true}}),/ordinaryLaunchSkipsPlay/)
+ for(const k of ['unjustifiedGeneratedDetails','belowReferencePlayableDensity']){
+   assert.match(reject({...map,blockers:{...map.blockers,[k]:true}}),new RegExp(k))
+ }
  const validLedger=readj('design/ledger.json')
  const invalidLower=(fn,expected)=>{const copy=structuredClone(validLedger);fn(copy);put('design/ledger.json',copy);assert.match(reject(map),expected);put('design/ledger.json',validLedger)}
+ invalidLower(d=>delete d.fromImage.discarded,/discarded/)
+ invalidLower(d=>delete d.fromImage.densityRepair,/densityRepair/)
  invalidLower(d=>d.fromImage.imageSha256="other",/Trace this map/)
  invalidLower(d=>d.returnPlans.proposal.illustration.x++,/Center the illustration/)
  invalidLower(d=>d.fixedLower.arm++,/exact Deep Space lower/)

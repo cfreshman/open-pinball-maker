@@ -2,7 +2,7 @@
 
 Run all commands from the prepared assignment. The builder makes each judgment. A report describes visible results, failed experiments and fixes. Never fabricate a render, receipt, user choice, observation or pass. No model comparison or image call runs inside these scripts.
 
-Start with [ideation](ideation.md). Select the lower arrangement and generate the full-table visual study from the real 3D player view before mapping. In the map ledger include fromImage as described there. Keep that early image distinct from the later concepts and production print.
+Start with [ideation](ideation.md). Select the lower arrangement and generate the full-table visual study from the real 3D player view before mapping. In the map ledger include fromImage as described there, including discarded and densityRepair. Keep generated text and unsupported shapes out of the design. Verify playable density against Deep Space even when the early image underestimates it. Keep that early image distinct from the later concepts and production print.
 
 ## Prepare the project
 
