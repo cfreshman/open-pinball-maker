@@ -2,8 +2,8 @@
   "files": [
     {
       "path": "agents/openai.yaml",
-      "size": 233,
-      "sha256": "2916f7d3472e88e489039b6789752523dddddee9b4de2a431e0f2cbe0b3ede31"
+      "size": 224,
+      "sha256": "aa3518d0412800b92b24cb5bf03017731d7016fb219e2d076b2f118061a0167d"
     },
     {
       "path": "assets/engineering/approach-trials.json",
@@ -4682,8 +4682,8 @@
     },
     {
       "path": "SKILL.md",
-      "size": 7171,
-      "sha256": "e24ed994eb8d87ef1b29b5468ebe9ff0127dad8d56b01a8f0473193e6c3c6813"
+      "size": 6935,
+      "sha256": "e1e374e912a83528f226b13d83d2bad13b8caf86a0229296c64159df1a99e876"
     }
   ]
 }

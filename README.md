@@ -1,8 +1,6 @@
 # Open Pinball Maker
 
-Give a pinball machine a title. Make the shot you’d want to play again.
-
-Open Pinball Maker is a Codex skill for building original 3D browser pinball games. It includes **Deep Space**, a working example you can play, take apart and measure. A new project starts with an empty cartridge and a tested cabinet. The maker supplies the name and as much creative direction as they like.
+Do you remember 3D Pinball Space Cadet?
 
 <p align="center">
   <img src="skills/open-pinball-maker/assets/player/phone-css.png" alt="Deep Space from the player's seat, showing the illustrated deck, scoring panel, flippers and plunger" width="31%">

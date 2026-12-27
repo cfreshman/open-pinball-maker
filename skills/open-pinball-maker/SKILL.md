@@ -1,6 +1,6 @@
 ---
 name: open-pinball-maker
-description: Build, test, or revise an original playable 3D browser pinball table and portable cartridge from a title or a creative brief. Use for new pinball games, custom playfield design, physical shot tuning, mission logic, lamp choreography, and Open Pinball Maker cartridge packaging.
+description: "Do you remember 3D Pinball Space Cadet?"
 ---
 
 # Open Pinball Maker
