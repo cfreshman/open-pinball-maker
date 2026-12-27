@@ -40,7 +40,9 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    for(const k in d.findings)d.findings[k]='Test finding '+k
    return d
  }
- run(process.execPath,['scripts/prepare.mjs','Deep Space',root],skill)
+ const guide=join(temp,'direction.txt')
+ write(guide,'A guided example with a moonlit sky.')
+ run(process.execPath,['scripts/prepare.mjs','Deep Space',root,...(full?[guide]:[])],skill)
  assert(!existsSync(p('artwork.json')))
  script('workspace')
  assert.match(no('verify'),/ideation/)
@@ -60,8 +62,8 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
  const form=readj("reviews/draft.json"), paths=form.evidence
  const prompt=read(p(paths.prompt),'utf8')
  const maker="A cartoon, on land. Keep it bright."
- assert.equal(ideaBrief('Deep Space',plan),prompt)
- assert.equal(ideaBrief('Deep Space',plan,maker),prompt+'Creative direction supplied by the maker\n'+maker+'\n')
+ assert.equal(ideaBrief('Deep Space',plan,full?read(guide,'utf8'):''),prompt)
+ assert.equal(ideaBrief('Deep Space',plan,maker),ideaBrief('Deep Space',plan)+'Creative direction supplied by the maker\n'+maker+'\n')
  const note=join(temp,'maker.txt'),guided=join(temp,'guided')
  write(note,maker)
  run(process.execPath,['scripts/prepare.mjs','Another name',guided,note],skill)
@@ -128,6 +130,7 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
 
  // Disposable receipt fixtures only. No model call and no real quality verdict.
  assert.match(reject({...map,independent:{verdict:'pass'}}),/Missing independent/)
+ assert.match(question,/Deep Space has exactly two flippers/)
  const receiptFor=(design,density)=>{
    const inputs=[digest(p('assets/engineering/board.svg')),digest(p('design/a.svg'))]
    const key=sha(JSON.stringify([spec,...inputs]))
@@ -284,9 +287,14 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    assert.match(yes('verify'),/All seven/)
    mutate('project/cartridge/credits.html',/Reopen release/,'verify')
    write(p('HANDOFF.md'),'Disposable integration fixture. Not a design review.')
+   const originalTitle=read(p('project/title.json'))
+   put('project/title.json',{title:'Changed'})
+   assert.match(run(process.env.OPM_PYTHON||'python',['scripts/package.py'],root,false),/assigned title changed/)
+   write(p('project/title.json'),originalTitle)
    run(process.env.OPM_PYTHON||'python',['scripts/package.py'])
+   assert.deepEqual(readj('release/source/title.json'),{title:'Deep Space'})
    assert(existsSync(p('release/reviews/frozen/'+sha(img(70)))))
-   assert(existsSync(p('release/reviews/008-release.json')))
+   assert(existsSync(p('release/reviews/010-release.json')))
    assert.deepEqual(read(p('release/cartridge/index.js')),read(p('release/game/cartridges/main/index.js')))
  }
  yes('reopen','map','test early change')

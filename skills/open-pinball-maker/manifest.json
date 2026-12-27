@@ -4752,13 +4752,13 @@
     },
     {
       "path": "scripts/independent-map.mjs",
-      "size": 8132,
-      "sha256": "b48d606dc72cf48619b4347050cf568005524911d26c7581a251afe2640e7207"
+      "size": 8529,
+      "sha256": "e127cdde15e5d92d48a63987a8a9dac331a8d4dbdffc32b15af061d1390210ee"
     },
     {
       "path": "scripts/package.py",
-      "size": 4873,
-      "sha256": "ea12a4f5bbe851198b289328fe3b6bbfbea2a6b022ff60d8f49f3ebb08209a0e"
+      "size": 4945,
+      "sha256": "6a77cd361d0f491311de6f03466f68b5430b63e103a0bd53027b7a07fd59181a"
     },
     {
       "path": "scripts/plan-sheet.mjs",

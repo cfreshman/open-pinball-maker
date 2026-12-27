@@ -44,7 +44,8 @@ def main():
     run([node,'scripts/review.mjs','verify'],cwd=root,check=True)
     release=root/(sys.argv[1] if len(sys.argv)>1 else 'release')
     check(release.parent==root and not release.exists() and not release.with_suffix('.zip').exists() and release.suffix=='','Choose a new simple release folder name, e.g. release-2.')
-    check(json.loads((src/'title.json').read_text())==json.loads((root/'assignment.json').read_text()),'The assigned title changed.')
+    assigned=json.loads((root/'assignment.json').read_text(encoding='utf-8'))
+    check(json.loads((src/'title.json').read_text(encoding='utf-8'))=={'title':assigned['title']},'The assigned title changed.')
     for item in ('engine','vendor','assets','index.html','table.css','LICENSE','build.mjs','serve.mjs','configure.mjs','package-lock.json','test/agency-model.mjs'):
         a,b=ref/item,src/item
         if a.is_file(): check(digest(a)==digest(b),'Shared file changed: '+item)
@@ -85,4 +86,3 @@ def main():
     print('Verified',release.with_suffix('.zip'))
     print('Preview with node scripts/serve.mjs '+release.name+'/game')
 if __name__=='__main__': main()
-
