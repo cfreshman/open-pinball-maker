@@ -15,12 +15,15 @@ assert(out.endsWith('.json')&&!existsSync(out)&&!existsSync(out.replace(/\.json$
 const source=stamps(project),build=builtStamps(join(project,'dist'))
 const targets=targetsFile?JSON.parse(readFileSync(targetsFile,'utf8')):null
 process.chdir(project)
-const {Machine,Ball,board,pivot,arm,batY,rest,R}=await import(pathToFileURL(join(project,'test/agency-model.mjs')))
+const {Machine,Ball,board,arm,batY,rest,R}=await import(pathToFileURL(join(project,'test/agency-model.mjs')))
 const round=(n)=>Math.round(n*100)/100
 const point=b=>b?{x:round(b.p.x),y:round(b.p.y),z:round(b.p.z),vx:round(b.v.x),vy:round(b.v.y),mode:b.mode,layer:b.nativeLayer}:null
 const rng=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)
-const sideFor=b=>b.p.x<480?0:1
-const cue=b=>b.mode==='deck'&&b.inPlay&&b.nativeLayer===0&&b.lift<R&&b.v.y>.5&&b.p.y>batY-220&&b.p.y<batY-30&&Math.abs(b.p.x-(sideFor(b)?960-pivot:pivot))<arm+R*2
+const pivots=new Machine().bats.slice(0,2).map(f=>f.x)
+const axis=(pivots[0]+pivots[1])/2
+const sideFor=b=>b.p.x<axis?0:1
+const along=(b,s)=>s?pivots[1]-b.p.x:b.p.x-pivots[0]
+const cue=b=>b.mode==='deck'&&b.inPlay&&b.nativeLayer===0&&b.lift<R&&b.v.y>.5&&b.p.y>batY-220&&b.p.y<batY-30&&Math.abs(along(b,sideFor(b)))<arm+R*2
 const body=(m,b)=>({t:m.time,round:m.round,ball:point(b),score:m.score})
 const nearest=m=>m.balls.filter(b=>b.mode!=='gone').sort((a,b)=>Math.abs(a.p.y-batY)-Math.abs(b.p.y-batY))[0]
 function observe(m){
@@ -51,8 +54,8 @@ function credit(seed,power){
    // Observe at 60-ish display cadence, not every physics tick; no nudges or injected state.
    if(t%16===0)for(const b of m.balls){
      if(!cue(b))continue
-     const side=sideFor(b),x=side?960-b.p.x:b.p.x
-     const targetY=batY+Math.max(0,x-pivot)*Math.tan((rest-90)*Math.PI/180)-R-15
+     const side=sideFor(b),x=along(b,side)
+     const targetY=batY+Math.max(0,x)*Math.tan((rest-90)*Math.PI/180)-R-15
      const approach=(targetY-b.p.y)/Math.max(.1,b.v.y*.1)
      if(m.time-(lastCue.get(b.id)??-1000)>300){lastCue.set(b.id,m.time);feeds.push({seed,power,t:m.time,round:m.round,side,...point(b),origin:'observed ordinary credit (state reconstructed only for timing sweep)'})}
      if(!m.ready&&!had[side]&&pending[side]===null&&approach<=45&&approach>=-30){
@@ -70,7 +73,7 @@ function trial(feed,pressAt,delta=0){
  m.balls=[b];b.inPlay=true;m.started=true;m.random=rng(feed.seed??42);if(typeof m.rules.deploy==='function')m.rules.deploy(m)
  let stop='observation limit',pressPosition=null
  for(let t=0;t<6500;t++){
-   if(t===pressAt){pressPosition=round((feed.side?960-pivot-b.p.x:b.p.x-pivot)/(2*R));o.press(feed.side,true)}
+   if(t===pressAt){pressPosition=round(along(b,feed.side)/(2*R));o.press(feed.side,true)}
    if(t===pressAt+95)o.press(feed.side,false)
    m.step();o.sample()
    if(!m.balls.includes(b)||b.mode==='gone'){stop='drain';break}
@@ -120,7 +123,7 @@ const targetCoverage=targets?[...new Set(Object.values(targets))].map(target=>{
  const count=fixture=>sweeps.filter(s=>s.feed.origin.startsWith('artificial')===fixture).flatMap(s=>s.variants.flatMap(v=>v.trials)).filter(t=>t.destination===target).length
  return {target,ordinary:ordinary.length,ordinaryAfterContact,observedSweep:count(false),fixtureSweep:count(true)}
 }):[]
-const report={version:1,source,build,board:board.slug,method:{ordinary:'real Machine serve, drag/launch, 16ms observation, reproducible delayed buttons, no injected balls or nudges',sweep:'artificial fresh Machine and Ball reconstructed from ordinary approach or explicit fixture; no claim of live progression; ±0.2 ball-radius x perturbation, 95ms hold, sampled intervals not continuous proof',targets:targets??'raw rule/selected flash cues, not a verified destination taxonomy; supply --targets to name actual physical choices',horizon,step,seeds,ballDiameter:2*R},credits,sweeps,targetCoverage}
+const report={version:1,source,build,board:board.slug,method:{ordinary:'real Machine serve, drag/launch, 16ms observation, reproducible delayed buttons, no injected balls or nudges',sweep:'artificial fresh Machine and Ball reconstructed from ordinary approach or explicit fixture; no claim of live progression; ±0.2 ball-radius x perturbation, 95ms hold, sampled intervals not continuous proof',targets:targets??'raw rule/selected flash cues, not a verified destination taxonomy; supply --targets to name actual physical choices',horizon,step,seeds,pivots,axis,ballDiameter:2*R},credits,sweeps,targetCoverage}
 writeFileSync(out,JSON.stringify(report)+'\n',{flag:'wx'})
 writeFileSync(out.replace(/\.json$/,'-timing.svg'),timingChart(report),{flag:'wx'})
 console.log('Saved',out,'; inspect events, paths and failed/competing timing bands; no automatic quality verdict.')

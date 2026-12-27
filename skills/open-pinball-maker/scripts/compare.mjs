@@ -88,7 +88,7 @@ async function inspect(d){
              m.step()
              if(!m.balls.includes(b)||b.mode==='gone'){record.stop='drain';break}
              if(b.mode==='lane'){record.stop='shooter return';break}
-             if(b.inPlay&&b.mode==='deck'&&b.v.y>0&&b.p.y>=1380){record.stop=b.p.x<480?'left approach':'right approach';break}
+             if(b.inPlay&&b.mode==='deck'&&b.v.y>0&&b.p.y>=1380){record.stop=b.p.x<(m.bats[0].x+m.bats[1].x)/2?'left approach':'right approach';break}
            }
            record.elapsed=m.time;record.lastX=Math.round(b.p.x);cases.push(record)
          }

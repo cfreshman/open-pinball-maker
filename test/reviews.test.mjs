@@ -108,6 +108,9 @@ test('A new assignment rejects missing, stale, duplicate and incomplete reviews'
    put('design/targets.json',{'rule:pop':'Pop bank'})
    script('play-trace','--targets','design/targets.json','--out','evidence/trace.json','--seeds','44423','--credit-ms','60000','--feeds-per-side','1','--step-ms','20')
    e.playTrace='evidence/trace.json';e.playChart='evidence/trace-timing.svg'
+   const builtTrace=readj(e.playTrace)
+   assert.deepEqual(builtTrace.method.pivots.map(x=>+x.toFixed(4)),proposal.pivots.map(p=>p[0]))
+   assert.equal(builtTrace.method.axis,proposal.axis)
    const trace=readj(e.playTrace)
    assert(trace.credits.some(g=>g.controls.some(c=>c.action==='plunge')))
    assert(trace.credits.some(g=>g.contacts.some(c=>c.powered)))

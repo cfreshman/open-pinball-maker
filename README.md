@@ -61,6 +61,12 @@ node scripts/serve.mjs release/game
 
 The standalone game contains exactly the same payload as `release/cartridge.zip`. The full archive includes editable source, credits, rules, a design record and playtest evidence. Use a fresh folder for each independent design. Keep private briefs and builds out of this repository.
 
+## Choose the flipper arrangement
+
+[See the three lower fields](skills/open-pinball-maker/references/lower-field.md). Use one inlane on each side unless a separate raised return supplies an additional opening. The two flippers and slings shift as a unit. Use the current host for these cartridges so the physical bat positions, player view and shot timing all agree.
+
+<img src="skills/open-pinball-maker/assets/engineering/lower-fields.svg" width="380" alt="Three lower playfields at the same scale">
+
 ## Compare two designs
 
 From the prepared assignment run `node scripts/plan-sheet.mjs design/proposal.svg design/alternative.svg` to compare the two diagrams with the physical reference. After the prototype plays, `node scripts/compare.mjs project/dist evidence/first-layout` renders the actual cabinets side by side, with and without playfield printing, and plots three launch strengths. The runtime comparison uses Playwright and Chromium. Both tools supply evidence for the builder to inspect. Neither gives an automatic quality score.
@@ -85,4 +91,3 @@ Use the [studio](skills/open-pinball-maker/references/studio.md) to render named
 ## Credits
 
 Created by Cyrus Freshman. The program is licensed under [GPL-2.0-only](LICENSE). The reference uses components from VPDB / VPX-JS, adapted mechanics and mission behavior from SpaceCadetPinball, CC0 functional data from Open Cadet, Three.js and Phosphor Icons. See [credits and media terms](skills/open-pinball-maker/references/credits.md) for authors, exact source revisions, notices and artwork provenance. The software license does not cover the example art.
-
