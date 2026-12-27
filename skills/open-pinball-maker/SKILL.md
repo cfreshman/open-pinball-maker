@@ -11,6 +11,12 @@ Turn a name into a game with a physical identity and a shot a player will want t
 
 A title alone is sufficient. Do not ask for ideas, art, a palette or a list of features. If the maker supplies direction, keep it. Preserve the distinction between a requirement, an example and a suggestion. For work on an existing cartridge, read its source and preserve its intent. For a new title, use only the materials provided here and any explicitly supplied by the maker. Leave unrelated projects alone.
 
+## Ask about artwork before generating it
+
+The image tool is the maker’s decision. A title alone is enough for the creative brief. Keep the tool decision separate. At the start of each new project check for a choice the maker explicitly gave for this work. If none, ask in chat, **“Which image generation tool would you like to use for this table’s artwork?”** Show the options actually available here, including using supplied art or proceeding without generated images. Never preselect a tool, silently inherit the computer’s default, or infer a choice from the example. Ask once and continue the physical layout, rules and tests while awaiting an answer. No answer means no image-generation call.
+
+Run `node scripts/image-tool.mjs` from the prepared assignment to read its status. Save the maker’s explicit answer with `node scripts/image-tool.mjs "their choice"` in that folder. A previously supplied answer counts. Respect later corrections. Before any render, verify the selected tool is available and matches the maker’s cost, data sharing and usage instructions. If unavailable, explain what is blocked and ask how they want to proceed. Do not change providers, send assets or incur unrelated costs on their behalf. Record only the tool choice, never credentials.
+
 ## Create a private workspace
 
 Resolve the skill root from this file. Use absolute paths for the destination and any optional brief. Run the following from the skill root. A parent directory for the new assignment must already exist. Use Node 24 with npm and Python 3.10 or newer. Serving the reference needs only Node.
@@ -22,7 +28,7 @@ node scripts/prepare.mjs "EXACT TITLE" "/path/to/new-assignment"
 
 For additional direction, pass a UTF-8 text file as the final argument to the second command. Put only the supplied creative direction in that file. The script creates a portable assignment without copying the skill wrapper or other projects. Never edit the installed skill when building a table.
 
-In the new folder read `PROMPT.md` in full. This is the populated version of [the master prompt](references/master-prompt.md). Study [the evidence guide](references/field-guide.md) and [the cartridge interface](references/cartridge-api.md). Run `node scripts/serve.mjs` to play the example. Use `node scripts/workspace.mjs` to create the private project once. Resume that directory on later iterations.
+In the new folder, check the artwork choice with `node scripts/image-tool.mjs`. If the maker has answered, save the answer there. On a later explicit correction use `node scripts/image-tool.mjs --change "new choice"`. Read `PROMPT.md` in full. This is the populated version of [the master prompt](references/master-prompt.md). Study [the evidence guide](references/field-guide.md) and [the cartridge interface](references/cartridge-api.md). Run `node scripts/serve.mjs` to play the example. Use `node scripts/workspace.mjs` to create the private project once. Resume that directory on later iterations.
 
 ## Build and critique
 

@@ -16,7 +16,7 @@ Ask Codex to install the skill from [this directory](https://github.com/cfreshma
 
 > Use $open-pinball-maker to build a game called “Your title”.
 
-A title alone is enough. You can also specify a mood, a physical mechanism, what should happen on a particular shot, or how difficult the game should be. The model designs the table, checks its geometry, builds it in the shared cabinet, then tests and packages it. You can run the same workflow yourself with the [master prompt](skills/open-pinball-maker/references/master-prompt.md). No image service or credentials are bundled.
+A title alone is enough for the design. The skill asks which image generator you want before generating any artwork. It remembers your answer in that project and also supports using supplied art or declining image generation. You can also specify a mood, a physical mechanism, what should happen on a particular shot, or how difficult the game should be. The model designs the table, checks its geometry, builds it in the shared cabinet, then tests and packages it. You can run the same workflow yourself with the [master prompt](skills/open-pinball-maker/references/master-prompt.md). No image service or credentials are bundled.
 
 ## Play Deep Space locally
 
@@ -38,7 +38,10 @@ From the skill folder, provide one title and a fresh directory. Add a UTF-8 text
 node scripts/prepare.mjs "Your title" ../../../my-table
 cd ../../../my-table
 node scripts/workspace.mjs
+node scripts/image-tool.mjs
 ```
+
+The last command shows the current artwork question or saved choice. Record your answer with `node scripts/image-tool.mjs "your choice"`. Use `--change "new choice"` to revise it. This command only records the choice. It never starts a render.
 
 Read `PROMPT.md`. Implement the game in `project/cartridge/`. The project includes the shared renderer, ball and flipper mechanics, cabinet, sound mixer, controls, source licenses and simulator. The cartridge owns the new geometry, collision events, rules, art, hardware, lamps and animated display. It is executable code. Only load cartridges from sources you trust.
 

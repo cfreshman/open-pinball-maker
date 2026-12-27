@@ -4612,8 +4612,8 @@
     },
     {
       "path": "references/master-prompt.md",
-      "size": 61790,
-      "sha256": "3e8e1bafaf51888c7e1c1787ea002ae534d2c8e5ab3ada78bd18f1e8f56530ff"
+      "size": 63926,
+      "sha256": "857424badc42d6892ab1c7ce893b81b344504df90ed8bcc0599092f2d3b7c45d"
     },
     {
       "path": "scripts/check-view.mjs",
@@ -4626,14 +4626,19 @@
       "sha256": "0215aca02ff6fbf7469686f5f6dca5c9d9be735ec56180f8c60d7f8afd489537"
     },
     {
+      "path": "scripts/image-tool.mjs",
+      "size": 1530,
+      "sha256": "688b8921f04adefa9fb0a1da03aacdb329bc47f4e20fb098f4933a9a6b87869a"
+    },
+    {
       "path": "scripts/package.py",
       "size": 4450,
       "sha256": "bcc0e8a35b0cd72102853578d1bb8088e2b4145aa73eed968cbedecd7dd4070e"
     },
     {
       "path": "scripts/prepare.mjs",
-      "size": 2523,
-      "sha256": "0448a32af1f5b5254b995b13aa2d13d59d506ced125c9a6e04fcb1829e83d89c"
+      "size": 2677,
+      "sha256": "b96f9bd2dc7b3c80312440d22f27ab4e19e9f6c5aa99b75672a7350190344fc5"
     },
     {
       "path": "scripts/serve.mjs",
@@ -4652,8 +4657,8 @@
     },
     {
       "path": "SKILL.md",
-      "size": 3648,
-      "sha256": "7df27b032d81a86792321c74f9dd0c86209a2b78dc233194b1aa2fafa64c8fbe"
+      "size": 5135,
+      "sha256": "6fb7ecefa2ec798859352771735f3eb5a1401f6cf678a381a436a3233280be43"
     }
   ]
 }
